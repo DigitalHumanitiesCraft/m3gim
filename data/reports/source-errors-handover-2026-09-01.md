@@ -164,6 +164,18 @@ Der Ortsindex führt Städte. Die Verknüpfungstabelle trägt daneben Spielstät
 |---|---|---|---|
 | Box 1, `UAKUG/NIM_005` Folio 21 (Zeile 1911) und Box 2, `UAKUG/NIM_016` Folio 14 (Zeile 340) | Ortsname | `Ottobeuern` gegen `Ottobeuren` in Box 2 Zeilen 344 und 358 | Auf `Ottobeuren` vereinheitlichen, das ist die Form des Ortsindex. Die beiden Schreibungen stehen heute als zwei Einträge im Ortsregister, und `Ottobeuern` trägt weder Kennung noch Koordinaten |
 
+### Namensformen und Rollen aus der Abnahmelektüre vom 2026-11-18 (geprüft 2026-12-09)
+
+| Fundstelle | Feld | Ist-Wert | Zu tun |
+|---|---|---|---|
+| Box 1, `UAKUG/NIM_007` Folio 2 (Zeile 2946), `UAKUG/NIM_11` Folio 13 (Zeile 3536); Folio 18 und 19 (Zeilen 3582, 3592) | name | `Taubmann, Martin Hugo` und `Taubman, Martin` neben der Indexform `Taubman, Martin Hugo` (Personenindex P241, „Agent Wien“, etwa Box 1 Zeilen 2985, 3351, Box 2 Zeile 353) | Auf die Indexform vereinheitlichen, sofern die Quelle dieselbe Person nennt. Die Zeilen 3582 und 3592 tragen die Rolle `agent:in` wie P241. Jede Schreibform erscheint heute als eigene Person im Register |
+| Box 1, `UAKUG/NIM_007` Folio 2 (Zeile 2955) | name | `Taubmann, Frau` gegen die Indexform `Taubman, Frau` (P240) | Auf die Indexform vereinheitlichen |
+| Box 1, `UAKUG/NIM_004` Folio 22 (Zeile 534) und Folio 23 (Zeile 542); Personenindex P268 | name | `Cox, Warren` gegen `Warren, Cox`; der Index führt nur `Warren, Cox` („Agent?“). Die Objekttitel (Objekttabelle Zeilen 63 und 64) nennen den Adressaten `Cox` | Namensfolge anhand der Briefe prüfen. Ist `Cox` der Nachname, Index und Zeile 542 auf `Cox, Warren` setzen |
+| Box 1, `UAKUG/NIM_004` Folio 23 (Zeile 541) | rolle | `Malaniuk, Ira` als `adressat:in`, der Objekttitel lautet „Brief von Ira Malaniuk an Cox“ | Rolle am Brief prüfen, vermutlich `verfasser:in` wie in Folio 22 (Zeile 533) |
+| Box 5, `UAKUG/NIM_137` Folio 12_9 (Zeile 853) | typ | `institution` mit dem Namen `Bayreuth` | Prüfen, ob der Ort oder die Festspiele gemeint sind, und Typ oder Namen entsprechend setzen. Der Eintrag steht heute als Institution `Bayreuth` neben dem Ort |
+
+Die Kurzform `Tristan` neben `Tristan und Isolde` ist oben unter den Werktiteln in Kurzform geführt; die Abnahmelektüre bestätigt diesen Punkt.
+
 ## Personenindex (`M3GIM-Personenindex.xlsx`)
 
 | Fundstelle | Feld | Ist-Wert | Zu tun |
