@@ -3180,8 +3180,9 @@
         ],
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 5",
           "m3gim-ontology:xlsxRow": 366
@@ -4438,8 +4439,9 @@
           "name": "Potsdam",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 4,
@@ -4454,8 +4456,9 @@
           "name": "Salzburg",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 5,
@@ -7937,8 +7940,9 @@
           },
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 104
@@ -9287,8 +9291,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 134
@@ -9302,8 +9307,9 @@
           "name": "Prinzregententheater",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 135
@@ -10155,8 +10161,9 @@
         ],
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 1",
           "m3gim-ontology:xlsxRow": 160
@@ -12216,8 +12223,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 207
@@ -12233,8 +12241,9 @@
         "name": "Italien",
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 1",
           "m3gim-ontology:xlsxRow": 205
@@ -13473,8 +13482,9 @@
         ],
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 1",
           "m3gim-ontology:xlsxRow": 245
@@ -16062,8 +16072,9 @@
           "name": "Prinzregententheater",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 346
@@ -16281,8 +16292,9 @@
         ],
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 1",
           "m3gim-ontology:xlsxRow": 345
@@ -16987,8 +16999,9 @@
         "name": "Strasbourg",
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 1",
           "m3gim-ontology:xlsxRow": 366
@@ -17971,8 +17984,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 409
@@ -19571,8 +19585,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 454
@@ -20090,8 +20105,9 @@
           "name": "Théâtre royal de la Monnaie",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 494
@@ -24090,8 +24106,9 @@
         "name": "Salzburg",
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 1",
           "m3gim-ontology:xlsxRow": 604
@@ -30492,8 +30509,9 @@
           },
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 801
@@ -31369,8 +31387,9 @@
           "name": "Cuvilliéstheater",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 835
@@ -31425,8 +31444,9 @@
         ],
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 1",
           "m3gim-ontology:xlsxRow": 839
@@ -32143,8 +32163,9 @@
           "name": "Graz",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 843
@@ -62695,8 +62716,9 @@
           "name": "Teatro Colon",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 2939
@@ -64045,8 +64067,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 2977
@@ -67922,8 +67945,9 @@
           "name": "Palais Pallavicini",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3013
@@ -69598,8 +69622,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3100
@@ -70290,8 +70315,9 @@
         ],
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 1",
           "m3gim-ontology:xlsxRow": 3102
@@ -70596,8 +70622,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3125
@@ -71177,8 +71204,9 @@
         ],
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 1",
           "m3gim-ontology:xlsxRow": 3126
@@ -72090,8 +72118,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3173
@@ -72140,8 +72169,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3174
@@ -72872,8 +72902,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3198
@@ -72922,8 +72953,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3199
@@ -73758,8 +73790,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3225
@@ -73808,8 +73841,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3226
@@ -77000,8 +77034,9 @@
           "name": "Paris",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3371
@@ -77392,8 +77427,9 @@
           "name": "Brüssel",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3381
@@ -79793,8 +79829,9 @@
           },
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3474
@@ -83837,8 +83874,9 @@
           },
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3549
@@ -83983,8 +84021,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3550
@@ -84203,8 +84242,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3546
@@ -84258,8 +84298,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3547
@@ -85053,8 +85094,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3573
@@ -85872,8 +85914,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3586
@@ -86019,8 +86062,9 @@
           },
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3601
@@ -86262,8 +86306,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3598
@@ -86317,8 +86362,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 1",
             "m3gim-ontology:xlsxRow": 3599
@@ -87611,8 +87657,9 @@
           "name": "Südfrankreich",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 7",
             "m3gim-ontology:xlsxRow": 20
@@ -87627,8 +87674,9 @@
           "name": "Norditalien",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 7",
             "m3gim-ontology:xlsxRow": 21
@@ -90691,8 +90739,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 2",
             "m3gim-ontology:xlsxRow": 358
@@ -93203,8 +93252,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 2",
             "m3gim-ontology:xlsxRow": 41,
@@ -94964,8 +95014,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 2",
             "m3gim-ontology:xlsxRow": 107
@@ -95937,8 +95988,9 @@
         "name": "Wuppertal",
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 2",
           "m3gim-ontology:xlsxRow": 134
@@ -96248,8 +96300,9 @@
         ],
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 2",
           "m3gim-ontology:xlsxRow": 147
@@ -100615,8 +100668,9 @@
         ],
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 4",
           "m3gim-ontology:xlsxRow": 86
@@ -104513,8 +104567,9 @@
         ],
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 4",
           "m3gim-ontology:xlsxRow": 275
@@ -105920,8 +105975,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 4",
             "m3gim-ontology:xlsxRow": 334
@@ -107796,8 +107852,9 @@
         "name": "Graz",
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 5",
           "m3gim-ontology:xlsxRow": 865
@@ -111562,8 +111619,9 @@
         ],
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 5",
           "m3gim-ontology:xlsxRow": 13
@@ -114392,8 +114450,9 @@
           },
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 5",
             "m3gim-ontology:xlsxRow": 112
@@ -118495,8 +118554,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 5",
             "m3gim-ontology:xlsxRow": 264
@@ -119640,8 +119700,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 5",
             "m3gim-ontology:xlsxRow": 305
@@ -120851,8 +120912,9 @@
         ],
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 5",
           "m3gim-ontology:xlsxRow": 366
@@ -121471,8 +121533,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 5",
             "m3gim-ontology:xlsxRow": 353
@@ -122408,8 +122471,9 @@
           ],
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 5",
             "m3gim-ontology:xlsxRow": 828
@@ -125004,8 +125068,9 @@
         ],
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 5",
           "m3gim-ontology:xlsxRow": 1314
@@ -127926,8 +127991,9 @@
           "name": "Radiotelevisione italiana",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 6",
             "m3gim-ontology:xlsxRow": 15
@@ -127972,8 +128038,9 @@
         "name": "Turin",
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 6",
           "m3gim-ontology:xlsxRow": 13
@@ -128334,8 +128401,9 @@
           "name": "Opéra Garnier",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 6",
             "m3gim-ontology:xlsxRow": 44
@@ -130383,8 +130451,9 @@
           "name": "Opéra Garnier",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 6",
             "m3gim-ontology:xlsxRow": 98
@@ -131142,8 +131211,9 @@
           "name": "Opéra Garnier",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 6",
             "m3gim-ontology:xlsxRow": 125
@@ -131669,8 +131739,9 @@
           "name": "Opéra Garnier",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 6",
             "m3gim-ontology:xlsxRow": 142
@@ -132320,8 +132391,9 @@
           "name": "Opéra Garnier",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 6",
             "m3gim-ontology:xlsxRow": 167
@@ -132422,8 +132494,9 @@
           "name": "Paris",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 6",
             "m3gim-ontology:xlsxRow": 164
@@ -132711,8 +132784,9 @@
           "name": "Opéra Garnier",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 6",
             "m3gim-ontology:xlsxRow": 181
@@ -133275,8 +133349,9 @@
           "name": "Theatre Royale de la Monnaie",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 6",
             "m3gim-ontology:xlsxRow": 223
@@ -133291,8 +133366,9 @@
         "name": "Brüssel",
         "role": {
           "@id": "m3gim-vocab:performancePlace",
-          "skos:prefLabel": "auffuehrungsort"
+          "skos:prefLabel": "aufführungsort"
         },
+        "m3gim-ontology:derivedFromRole": "auffuehrungsort",
         "m3gim-ontology:xlsxSource": {
           "m3gim-ontology:xlsxSheet": "Box 6",
           "m3gim-ontology:xlsxRow": 221
@@ -133761,8 +133837,9 @@
           "name": "Theatre Royale de la Monnaie",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 6",
             "m3gim-ontology:xlsxRow": 238
@@ -134661,8 +134738,9 @@
           "name": "Theatre Royale de la Monnaie",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 6",
             "m3gim-ontology:xlsxRow": 275
@@ -134733,8 +134811,9 @@
           "name": "Brüssel",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 6",
             "m3gim-ontology:xlsxRow": 273
@@ -135351,8 +135430,9 @@
           "name": "Theatre Royale de la Monnaie",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 6",
             "m3gim-ontology:xlsxRow": 296
@@ -136786,8 +136866,9 @@
           "name": "Theatre Royale de la Monnaie",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 6",
             "m3gim-ontology:xlsxRow": 364
@@ -136848,8 +136929,9 @@
           "name": "Brüssel",
           "role": {
             "@id": "m3gim-vocab:performancePlace",
-            "skos:prefLabel": "auffuehrungsort"
+            "skos:prefLabel": "aufführungsort"
           },
+          "m3gim-ontology:derivedFromRole": "auffuehrungsort",
           "m3gim-ontology:xlsxSource": {
             "m3gim-ontology:xlsxSheet": "Box 6",
             "m3gim-ontology:xlsxRow": 361
@@ -138698,7 +138780,7 @@
       "@id": "m3gim-vocab:destinationPlace",
       "@type": "skos:Concept",
       "skos:prefLabel": "zielort",
-      "skos:definition": "Ort, zu dem eine Reise führt.",
+      "skos:definition": "Ort, zu dem eine Reise führt oder an den ein Korrespondenzstück gerichtet ist.",
       "skos:inScheme": {
         "@id": "m3gim-vocab:annotationRoles"
       },
@@ -138755,7 +138837,7 @@
       "@id": "m3gim-vocab:employer",
       "@type": "skos:Concept",
       "skos:prefLabel": "arbeitgeber",
-      "skos:definition": "Institution, bei der ein Engagement bestand.",
+      "skos:definition": "Person oder Institution, bei der ein Engagement bestand.",
       "skos:inScheme": {
         "@id": "m3gim-vocab:agentRoles"
       }
@@ -138865,7 +138947,7 @@
       "@id": "m3gim-vocab:mentioned",
       "@type": "skos:Concept",
       "skos:prefLabel": "erwähnt",
-      "skos:definition": "Entität, die im Dokument genannt wird, ohne dass eine bestimmtere Rolle erschließbar ist.",
+      "skos:definition": "Im Dokument genannt, ohne dass eine bestimmtere Rolle erschließbar ist.",
       "skos:inScheme": {
         "@id": "m3gim-vocab:relationQualifiers"
       },
@@ -138877,7 +138959,7 @@
       "@id": "m3gim-vocab:organizer",
       "@type": "skos:Concept",
       "skos:prefLabel": "veranstalter",
-      "skos:definition": "Institution, die eine Veranstaltung ausrichtet.",
+      "skos:definition": "Person oder Institution, die eine Veranstaltung ausrichtet.",
       "skos:inScheme": {
         "@id": "m3gim-vocab:agentRoles"
       }
@@ -138907,8 +138989,8 @@
     {
       "@id": "m3gim-vocab:performancePlace",
       "@type": "skos:Concept",
-      "skos:prefLabel": "auffuehrungsort",
-      "skos:definition": "Ort, an dem eine Aufführung stattfand. Der Wert steht auch an Institutionen, die dann als Ortsvertreter dienen.",
+      "skos:prefLabel": "aufführungsort",
+      "skos:definition": "Ort oder Haus, an dem eine Aufführung stattfand.",
       "skos:inScheme": {
         "@id": "m3gim-vocab:annotationRoles"
       }
@@ -139119,7 +139201,7 @@
       "@id": "m3gim-vocab:sender",
       "@type": "skos:Concept",
       "skos:prefLabel": "absender",
-      "skos:definition": "Person, die ein Korrespondenzstück abgesendet hat.",
+      "skos:definition": "Person oder Institution, die ein Korrespondenzstück abgesendet hat.",
       "skos:inScheme": {
         "@id": "m3gim-vocab:agentRoles"
       }
@@ -197990,7 +198072,7 @@
       }
     }
   ],
-  "m3gim-ontology:exportDate": "2026-09-09T09:51:20.093045",
+  "m3gim-ontology:exportDate": "2026-12-09T09:22:48.254483",
   "m3gim-ontology:recordCount": 1007,
   "m3gim-ontology:recordSetCount": 19,
   "m3gim-ontology:approvedManualMatches": 186,

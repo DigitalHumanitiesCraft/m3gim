@@ -745,7 +745,7 @@ m3gim-vocab:addressee a skos:Concept ;
 m3gim-vocab:sender a skos:Concept ;
     skos:prefLabel "absender"@de ;
     skos:altLabel "sender"@en ;
-    skos:definition "Person, die ein Korrespondenzstück abgesendet hat."@de ;
+    skos:definition "Person oder Institution, die ein Korrespondenzstück abgesendet hat."@de ;
     skos:inScheme m3gim-vocab:agentRoles .
 
 m3gim-vocab:recipient a skos:Concept ;
@@ -963,13 +963,13 @@ m3gim-vocab:audienceMember a skos:Concept ;
 m3gim-vocab:employer a skos:Concept ;
     skos:prefLabel "arbeitgeber"@de ;
     skos:altLabel "employer"@en ;
-    skos:definition "Institution, bei der ein Engagement bestand."@de ;
+    skos:definition "Person oder Institution, bei der ein Engagement bestand."@de ;
     skos:inScheme m3gim-vocab:agentRoles .
 
 m3gim-vocab:organizer a skos:Concept ;
     skos:prefLabel "veranstalter"@de ;
     skos:altLabel "organizer"@en ;
-    skos:definition "Institution, die eine Veranstaltung ausrichtet."@de ;
+    skos:definition "Person oder Institution, die eine Veranstaltung ausrichtet."@de ;
     skos:inScheme m3gim-vocab:agentRoles .
 
 m3gim-vocab:educationalInstitution a skos:Concept ;
@@ -1124,9 +1124,11 @@ m3gim-vocab:departure a skos:Concept ;
     skos:inScheme m3gim-vocab:annotationRoles .
 
 m3gim-vocab:performancePlace a skos:Concept ;
-    skos:prefLabel "auffuehrungsort"@de ;
-    skos:altLabel "performance place"@en ;
-    skos:definition "Ort, an dem eine Aufführung stattfand. Der Wert steht auch an Institutionen, die dann als Ortsvertreter dienen."@de ;
+    skos:prefLabel "aufführungsort"@de ;
+    skos:altLabel "auffuehrungsort"@de , "performance place"@en ;
+    skos:definition "Ort oder Haus, an dem eine Aufführung stattfand."@de ;
+    skos:editorialNote "Die Quelle führt die Umschrift auffuehrungsort. Sie bleibt als altLabel auflösbar, die Anzeige liest die Schreibung mit Umlaut."@de ;
+    skos:editorialNote "Der Wert steht auch an Institutionen, die dann als Ortsvertreter dienen."@de ;
     skos:editorialNote "Der Name behält die Ortsendung, weil der Begriff keinen Datumszwilling hat, mit dem er zusammenfallen könnte, und weil performance bereits vergeben ist."@de ;
     skos:inScheme m3gim-vocab:annotationRoles .
 
@@ -1136,7 +1138,7 @@ m3gim-vocab:destinationPlace a skos:Concept ;
     skos:editorialNote "Der Rang steht am Ende der Reihe, weil die abgeloeste Handtabelle des Frontends fuer diesen Begriff keinen fuehrte und er dort hinter jedem gefuehrten Rang sortierte. Die Uebernahme haelt das Verhalten fest, statt eine Reihenfolge zu setzen, die niemand entschieden hat."@de ;
     skos:prefLabel "zielort"@de ;
     skos:altLabel "destination place"@en ;
-    skos:definition "Ort, zu dem eine Reise führt."@de ;
+    skos:definition "Ort, zu dem eine Reise führt oder an den ein Korrespondenzstück gerichtet ist."@de ;
     skos:inScheme m3gim-vocab:annotationRoles .
 
 m3gim-vocab:contractPlace a skos:Concept ;
@@ -1326,7 +1328,7 @@ m3gim-vocab:mentioned a skos:Concept ;
     m3gim-ontology:datingScope m3gim-vocab:mentionedDating ;
     skos:prefLabel "erwähnt"@de ;
     skos:altLabel "mentioned"@en ;
-    skos:definition "Entität, die im Dokument genannt wird, ohne dass eine bestimmtere Rolle erschließbar ist."@de ;
+    skos:definition "Im Dokument genannt, ohne dass eine bestimmtere Rolle erschließbar ist."@de ;
     skos:editorialNote "Der Wert trennt den Fall erfasste Nennung von dem Fall keine Rolle erfasst. Wo die Quelle keine Rolle führt, bleibt der Knoten rollenlos."@de ;
     skos:inScheme m3gim-vocab:relationQualifiers .
 
