@@ -38,6 +38,12 @@ This section carries what the next session needs. Accepted future work lives in 
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
 
+### 2026-12-09 Findings of the third reading fixed on `ui-variant-r2`
+
+- Changed (`11ee3d2`, `cadfcef`, `5c6ffae`): performancePlace is labelled `aufführungsort`, the source spelling stays an altLabel; role definitions of erwähnt, absender, veranstalter, arbeitgeber, zielort and aufführungsort fit persons, institutions, places and periods; reader tooltips name Projektregister or Wikidata without sheet and row (E-285), exports keep the source cell; places without date show no dash; below 700 px the seven tabs stand in a second band row without horizontal scroll; start line says Mezzosopranistin; no convolute opens at start, lifting the auto-open of E-206; Korb status moved to the Verwaltung foot.
+- Density measured with `pruefansicht/tools/check_ui_density.cjs` via `NODE_PATH` to an existing Playwright install; per-view budgets stand as a proposal in `design.md` awaiting the operator.
+- Open: `maskenbidner` keeps the source typo by editorial note, unlike aufführungsort; the taller phone band leaves little height with the filter column open; repo CLAUDE.md asks German commit messages with a different trailer than the commits carry.
+
 ### 2026-12-09 Third acceptance reading of `ui-variant-r2` with folded filter column
 
 - Found: a fresh reader did not accept. With the filter column folded, desktop views still exceed about 70 text elements (Bestand, Namen, Zeit, Verteilung clearly, Orte slightly), counted by the reader's own DOM count because `check_ui_density.cjs` in pruefansicht failed with MODULE_NOT_FOUND. The detail still shows the raw role label `AUFFUEHRUNGSORT` and a source-row reference (`Organisationsindex Zeile 20`, against E-285); role tooltips are generic or wrong for periods, institutions as senders and letter addresses; on phones Korb and Verteilung lie beyond the visible tab bar. Back navigation, start line, facets behind the Filter control, tab names and the detail without stacked boxes passed; all five scholar tasks were solvable.
