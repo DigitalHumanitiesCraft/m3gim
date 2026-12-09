@@ -32,36 +32,22 @@ This section carries what the next session needs. Accepted future work lives in 
 - Not accepted, 2026-11-18: the interface variant 0.10.0 on the branch `ui-variant` (`258ce91`, pushed, not merged, not published) stays at status built. The fresh acceptance reader of 2026-11-18 (entry below) did not accept it. Its material findings, unfixed: density limits exceeded in six of seven views, the start view names neither subject nor first step, provenance and Wikidata values sit in tooltips that show internal field names, raw identifiers and an internal working note, facets sit behind closed disclosures, the phone bar shows icons without words, the detail repeats the row and stacks boxes, browser back leaves the application, and the views are named by technique with `Orte` twice. Next step: the user decides whether a further round builds against these findings; each fix is followed by a new fresh reader. To look at it on screen, run `python -m http.server 8010 --bind 127.0.0.1 --directory docs` in a checkout of `ui-variant` and open http://127.0.0.1:8010/.
 - Waiting on the project lead, 2026-11-15: whether the filter column starts folded at every width (branch `ui-variant-sidebar`, `1cfbdf1`, pushed, built on `ui-variant` before `258ce91`) or stays open above 1200 pixels as the project team knows it. The acceptance reader names the closed facets as a material finding in either form.
 - Finding for the user, 2026-11-15: the site served from `main` runs the untagged commit `3f75a46` on top of tag `v0.9-rc.1` while naming 0.9-rc.1. The next version is 0.10.0 with a three-place tag, which the user sets.
-- Data findings noticed by the acceptance reader, 2026-11-18, unchecked: possible person duplicates (`Taubman, Martin Hugo` and `Taubman, Martin`, `Cox, Warren` and `Warren, Cox`), `Tristan` beside `Tristan und Isolde`, `Bayreuth` twice in the 1953 chronicle, a publication date 2000 for `Elektra`, and a BibTeX link count of six beside five row numbers. They belong to [`../data/reports/source-errors-handover-2026-09-01.md`](../data/reports/source-errors-handover-2026-09-01.md) once checked.
+- Follow-ups of the data check of 2026-12-09 (entry below): extend `identityOf` in `docs/js/views/chronik-timeline-data.js` to read `m3gim-ontology:authorityReference`, with a test, so Bayreuth no longer appears twice in the 1953 chronicle; decide whether the BibTeX evidence note counts a location and its place-date annotation from the same row once; rerun the Wikidata enrichment so values coarser than a year leave cache and dataset (AF-11).
 - Unchecked by a person: the scholarly validation of tasks T1 to T10 and acceptance scenario A12 remains open as recorded in [plan.md](plan.md) § Remaining acceptance.
-- To a vault session, received 2026-09-03: process the cross-project method experience below into the Promptotyping method document in the Obsidian vault. Source: the method-experience block formerly in the decision register of this journal, preserved below in its original German wording. The repository session has not verified any integration, and a search of the vault on 2026-11-14 found none of its sentences. Next action: a vault session checks whether the content is already integrated in other words, transfers any remaining value and then removes this point.
-
-  > #### Was funktioniert hat
-  >
-  > - Promptotyping-Dokumente als Source of Truth → Code-Generierung
-  > - Synthetische Daten entkoppeln Frontend- von Datenarbeit
-  > - Design-System als CSS Custom Properties vorab definiert
-  > - Offline-first ueberlebt Funding-Gaps
-  > - Iterative Vis-Entwicklung (Partitur → Patterns fuer Matrix/Kosmos)
-  >
-  > #### Iteration-2-Erkenntnisse
-  >
-  > - Data-first statt UI-first
-  > - Modularisierung von Anfang an
-  > - User Testing frueher
-  > - Evaluation-driven Priorisierung (schwach abgedeckte Forschungsfragen früh benennen)
-  > - Controlled Vocabulary Enforcement bei Datenerfassung
-  > - Der Datenintegritätskern verträgt keinen großen autonomen Lauf. Der Lauf vom 2026-06-17 lieferte die Loader-Absorption (E-95) und blieb bei Test-Welle und Modell-Features stecken; die Empfehlung des Implementierungsplans lautet seither, seriell und human-guided umzusetzen.
-  > - Agenten-Selbstberichte gelten erst nach Gegenprüfung am realen Dateistand. Ein Verify-Agent meldete für denselben Lauf einen Totalverlust der Daten, den die direkte Prüfung der Sheet-Provenance widerlegte; seine Annahme, der Record-Identifier trage kein Folio, war falsch.
-  >
-  > #### Positive Ueberraschungen aus Datenanalyse
-  >
-  > - Erschliessungstiefe bei den feinerschlossenen Konvoluten (NIM_003/004/005/006/007) uebertrifft Erwartungen
-  > - Gender-inklusives Rollen-Vokabular mit substanziellem `:in`-Anteil
-  > - Hoher Personen-Kategorien-Abdeckungsgrad — Matrix bekommt direkt Daten
-  > - Werk-Verknuepfungen ermoeglichen substantiellen Rollen-Kosmos
 
 ## Entries
+
+### 2026-12-09 Data findings of the 2026-11-18 acceptance reading checked
+
+- Trigger: six data findings noticed by the acceptance reader, listed under Open.
+- Found: `Taubman`/`Taubmann`/`Taubman, Martin` and `Cox, Warren`/`Warren, Cox` are source spelling variants beside the index forms P241 and P268; Box 1 row 541 gives Malaniuk as `adressat:in` of her own letter. `Tristan` was already listed. The double `Bayreuth` in the 1953 chronicle is an interface defect: `identityOf` ignores `m3gim-ontology:authorityReference`; Box 5 row 853 also records `Bayreuth` as an institution. Elektra's publication date 2000 is Wikidata P577 at century precision, which `extract_claim_value` cut to a year. The BibTeX count of six beside five rows counts row 543 twice, as location and as place-date annotation.
+- Decided: time values coarser than a year are dropped in enrichment (AF-11). Source findings go to the source-error handover.
+- Changed: scripts/enrich-wikidata.py, tests/test_39_date_validity.py, data/reports/reconciliation-register.md, data/reports/source-errors-handover-2026-09-01.md.
+- Evidence: test_39 passes with a century case; Node suite passes; the Python suite keeps its long-standing source-data failures.
+
+### 2026-12-09 Method experience handed to the vault
+
+- The method-experience block received 2026-09-03 was checked against the vault. Its transferable finding, that the data integrity core does not tolerate a large autonomous run and agent reports count only after checking the real file state, now stands in the vault document Promptotyping Methodenerweiterungen, section Agenten und Rollensimulation. The remaining points were project-specific or already covered. The point leaves Open.
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
 
