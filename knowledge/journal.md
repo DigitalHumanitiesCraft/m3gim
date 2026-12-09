@@ -39,6 +39,13 @@ This section carries what the next session needs. Accepted future work lives in 
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
 
+### 2026-12-09 Second curation pass on the remaining documents
+
+- Trigger: curation commission of 2026-12-09 covering the documents the first pass left out, checked against code, data and the vault convention Konvention Promptotyping Documents.
+- Found: [research-framework.md](research-framework.md) still said the Chronik carries the Bayreuth literature span as editorial context, which E-301 removed, and named Epic 1 differently from the specification. [recording-guide.md](recording-guide.md) placed the role lists in data.md instead of `Typ-Rolle.csv`, showed a date column the link table does not have, pointed to currency defaults E-301 prohibits and named the status field `erfassungsstatus` instead of `Bearbeitungsstand`. [architecture.md](architecture.md) claimed a removal proposal for `assemble-verknuepfungen.py` that § Open does not carry and kept a Bestand paragraph under Module layout. [INDEX.md](INDEX.md) typed plan.md as declarative and testing.md as declarative against the convention. The plan's statement that Zürich has no admitted coordinates holds: no Zürich place node in `docs/data/m3gim.jsonld` carries `geo:lat` or `authorityReference`.
+- Changed: the documents named above, data.md (box count and impossible-date count made qualitative).
+- Evidence: `python -m pytest tests/test_45_knowledge_integrity.py -q` passes; the link-table header of `Box_1.csv` and the object-table header of `M3GIM-Objekte.csv`.
+
 ### 2026-12-09 Knowledge base curated against the repository
 
 - Trigger: curation commission of 2026-12-09, against the project, with no grounding against outside sources.
@@ -56,7 +63,10 @@ Entries stand newest first. The register of decisions with their reasons follows
 
 ### 2026-12-09 Method experience handed to the vault
 
-- The method-experience block received 2026-09-03 was checked against the vault. Its transferable finding, that the data integrity core does not tolerate a large autonomous run and agent reports count only after checking the real file state, now stands in the vault document Promptotyping Methodenerweiterungen, section Agenten und Rollensimulation. The remaining points were project-specific or already covered. The point leaves Open.
+- Trigger: the method-experience block received 2026-09-03, listed under Open.
+- Found: its transferable finding is that the data integrity core does not tolerate a large autonomous run and that agent reports count only after checking the real file state. The remaining points were project-specific or already covered.
+- Changed: the finding now stands in the vault document Promptotyping Methodenerweiterungen, section Agenten und Rollensimulation. The point leaves Open.
+- Evidence: vault commit `eed72ea`.
 
 ### 2026-11-18 Acceptance reader on `ui-variant`
 

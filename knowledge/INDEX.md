@@ -13,7 +13,7 @@ template:
   alias: https://dhcraft.org/Promptotyping/#promptotyping-document-index
 status: active
 created: 2026-02-19
-updated: 2026-11-15
+updated: 2026-12-09
 language: en
 version: 0.9
 authors: [Christopher Pollin]
@@ -31,18 +31,18 @@ This page is the entry point into the knowledge base of the project. It orders t
 |---|---|---|---|---|
 | [INDEX.md](INDEX.md) | Declarative | Navigation | What lies here, how is it read, which terms are constitutive? | with every change to the contents of the folder |
 | [specification.md](specification.md) | Declarative | Charter and specification | What must the application achieve, and which decisions remain open? | with a change to identity, requirements or scope |
-| [plan.md](plan.md) | Declarative | Implementation plan | What is next, what did users verify, and which improvements remain proposals? | with an accepted scope clarification, integrated change or new verification result |
+| [plan.md](plan.md) | Process | Planning | What is next, what did users verify, and which acceptance remains? | with an accepted scope clarification, integrated change or new verification result |
 | [data.md](data.md) | Declarative | Source material and spec-first anchor | What is the source material, how does the cataloguing team record it, and what is defective in it? | with a new data export or a changed recording |
 | [data-model.md](data-model.md) | Declarative | Domain knowledge | How is the material formally modelled, and where does the model stop? | with a change to [`vocab/m3gim.ttl`](../vocab/m3gim.ttl), to the model or to the recording convention |
 | [recording-guide.md](recording-guide.md) | Action | Recording convention | How does the cataloguing team enter records, links, uncertainty and provenance? | with an agreed change to partner-side recording |
 | [research-framework.md](research-framework.md) | Declarative | Domain knowledge | Which theory, research questions, personas and use cases carry the project? | when research questions, personas or use cases are sharpened |
 | [architecture.md](architecture.md) | Declarative | Architecture | How does the data pipeline run, and how is the static SPA built? | with a change to `scripts/`, `docs/js/` or the data flow |
 | [design.md](design.md) | Declarative | Design | How does the application look, and how does it behave? | with a change to the design stance or the design system |
-| [testing.md](testing.md) | Declarative | Quality assurance | What is guaranteed, and how is it checked? | with a change to the test suite or the TDD workflow |
+| [testing.md](testing.md) | Action | Quality assurance | What is guaranteed, and how is it checked? | with a change to the test suite or the TDD workflow |
 | [journal.md](journal.md) | Process | Provenance | How did the project arrive here, and why was it decided this way? | after transitions that belong together, and with every decision in the decision register |
-| [journal-archive.md](journal-archive.md) | Process | Provenance archive | Which earlier decision was superseded or lapsed? | retain existing decision references; use Git for superseded prose |
+| [journal-archive.md](journal-archive.md) | Process | Provenance archive | Which earlier decision was superseded or lapsed? | appended verbatim when the journal is condensed, never rewritten |
 
-The type column follows the three document types of Promptotyping. Declarative documents state what holds about material, model, requirements, design and checks, `journal.md` records what is open and how the project arrived here, and the agent instruction documents are [`../CLAUDE.md`](../CLAUDE.md) with [`../AGENTS.md`](../AGENTS.md) routing to it. The partner-facing recording guide instructs people, not agents, and is listed as Action because it prescribes how recording is done. Every document carries the same schema `version`, raised together when the knowledge base is refactored.
+The type column follows the three document types of Promptotyping. Declarative documents state what holds about material, model, requirements and design. The process documents are `journal.md`, which records what is open and how the project arrived here, and `plan.md`, which carries accepted work ahead. The agent instruction documents are [`../CLAUDE.md`](../CLAUDE.md) with [`../AGENTS.md`](../AGENTS.md) routing to it, and `testing.md`, which prescribes how results are checked. The partner-facing recording guide instructs people, not agents, and is listed as Action because it prescribes how recording is done. Every document carries the same schema `version`, raised together when the knowledge base is refactored.
 
 The data findings live operationally under `data/reports/`. The errors that can be fixed at the source stand in the handover list [`source-errors-handover-2026-09-01.md`](../data/reports/source-errors-handover-2026-09-01.md), the Wikidata alignment in the [`reconciliation-register.md`](../data/reports/reconciliation-register.md).
 
