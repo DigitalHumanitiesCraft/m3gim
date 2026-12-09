@@ -79,11 +79,13 @@ export function filterStrip(inventories, localChips, { provenanceLegend = false 
     const undo = el('button', { type: 'button', className: 'filter-history__button',
       'aria-label': 'Letzte Filteränderung rückgängig',
       dataset: { tip: 'Letzte Filteränderung rückgängig', tipPos: 'bottom-right' },
-      onClick: undoFilter }, '↶');
+      // Drawn arrows rather than text glyphs: a glyph counted as one more
+      // text style in the strip (density check, 2026-12-09).
+      onClick: undoFilter }, el('span', { 'aria-hidden': 'true', html: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-4"/></svg>' }));
     const redo = el('button', { type: 'button', className: 'filter-history__button',
       'aria-label': 'Letzte Filteränderung wiederholen',
       dataset: { tip: 'Letzte rückgängig gemachte Filteränderung wiederholen', tipPos: 'bottom-right' },
-      onClick: redoFilter }, '↷');
+      onClick: redoFilter }, el('span', { 'aria-hidden': 'true', html: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5M20 9H9a5 5 0 0 0 0 10h4"/></svg>' }));
     undo.disabled = !state.canUndo;
     redo.disabled = !state.canRedo;
     element.append(el('span', { className: 'filter-history', role: 'group', 'aria-label': 'Filterverlauf' }, undo, redo));
@@ -122,12 +124,18 @@ function isImpliedLinkKind(filter, key, value) {
  * an untouched filter. One quiet line, no chip and no button, and the tooltip
  * carries where the filters actually live.
  */
+// The quiet line names the subject and the first step, because the start view
+// named neither (acceptance reader, 2026-11-18); it is the only place where a
+// first-time reader meets the application without a filter.
 function emptyHint() {
   return el('span', {
     className: 'filter-strip__empty',
     dataset: { tip: 'Die gemeinsame Suche und die linke Filterspalte wählen Dokumente aus.', tipWrap: '', tipPos: 'bottom-left' },
     html: FILTER_GLYPH,
-  }, el('span', {}, 'kein Filter aktiv'));
+  }, el('span', { className: 'filter-strip__empty-long' },
+    'Teilnachlass der Sängerin Ira Malaniuk, alle Dokumente. Suchen oder filtern.'),
+  el('span', { className: 'filter-strip__empty-short', 'aria-hidden': 'true' },
+    'Teilnachlass Ira Malaniuk'));
 }
 
 const FILTER_GLYPH = '<svg class="filter-strip__empty-icon" width="14" height="14"'

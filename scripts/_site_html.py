@@ -20,7 +20,7 @@ REPO = Path(__file__).resolve().parent.parent
 DOCS = REPO / "docs"
 SITE_URL = "https://digitalhumanitiescraft.github.io/m3gim/"
 IMAGE_URL = f"{SITE_URL}img/og.png"
-ASSET_VERSION = "2026-09-09"
+ASSET_VERSION = "2026-12-09"
 
 HEAD_OPEN = "<head>"
 HEAD_CLOSE = "</head>"
@@ -143,7 +143,7 @@ TAB_GROUPS: tuple[tuple[str, tuple[Tab, ...]], ...] = (
             ),
             Tab(
                 "indizes",
-                "Indizes",
+                "Namen",
                 "btn-indizes",
                 '<path d="M16 22h2a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/>'
                 '<path d="M14 2v5h5"/><path d="M3 15h6"/><path d="M3 19h4"/>'
@@ -156,7 +156,7 @@ TAB_GROUPS: tuple[tuple[str, tuple[Tab, ...]], ...] = (
         (
             Tab(
                 "chronik",
-                "Chronik",
+                "Zeit",
                 "btn-chronik",
                 '<circle cx="12" cy="12" r="10"/>'
                 '<polyline points="12 6 12 12 16 14"/>',
@@ -171,7 +171,7 @@ TAB_GROUPS: tuple[tuple[str, tuple[Tab, ...]], ...] = (
             ),
             Tab(
                 "netzwerk",
-                "Netzwerk",
+                "Beziehungen",
                 "btn-netzwerk",
                 '<circle cx="5" cy="5" r="2"/><circle cx="19" cy="5" r="2"/>'
                 '<circle cx="19" cy="19" r="2"/><circle cx="5" cy="19" r="2"/>'
@@ -181,7 +181,7 @@ TAB_GROUPS: tuple[tuple[str, tuple[Tab, ...]], ...] = (
             ),
             Tab(
                 "statistik",
-                "Dashboard",
+                "Verteilung",
                 "btn-statistik",
                 '<line x1="18" y1="20" x2="18" y2="10"/>'
                 '<line x1="12" y1="20" x2="12" y2="4"/>'

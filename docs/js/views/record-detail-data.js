@@ -312,12 +312,18 @@ function lifeEventLine(node, dateKey, placeKey, label) {
   return parts.length ? `${label}: ${parts.join(', ')}` : null;
 }
 
-/** Coordinates verbatim, in the precision the enrichment wrote them. */
+/** Coordinates rounded to four places (about ten metres) for reading; the
+ *  dataset and exports keep the enrichment's full precision. */
 function coordinateLine(node) {
   const lat = node['geo:lat'];
   const lon = node['geo:long'];
-  return (lat != null && lon != null) ? `Koordinaten: ${lat}, ${lon}` : null;
+  const round = v => Number(Number(v).toFixed(4));
+  return (lat != null && lon != null) ? `Koordinaten: ${round(lat)}, ${round(lon)}` : null;
 }
+
+// A bare authority identifier says nothing to a reader; such values stay in
+// the dataset and the Wikidata link (acceptance reader, 2026-12-09).
+const RAW_ID = /^(wd:)?Q\d+$/;
 
 /**
  * Every modelled field of a node that the chip does not print, as tooltip
@@ -352,19 +358,22 @@ export function nodeTipLines(node) {
     fieldLine(node, 'm3gim-ontology:wdLocation', 'Sitz'),
     fieldLine(node, 'm3gim-ontology:country', 'Land'),
     coordinateLine(node),
-  ].filter(Boolean);
-  if (derived.length) {
-    lines.push(...derived);
-  }
+  ].filter(line => line && !RAW_ID.test(line.slice(line.indexOf(': ') + 2)));
+  lines.push(...derived);
+  // Property-level provenance as one readable line per origin instead of the
+  // internal property name, raw value and URL per field (acceptance reader,
+  // 2026-12-09). Field-level provenance stays complete in the exports.
+  const origins = new Set();
   for (const raw of propertySources(node)) {
     const source = compactPropertySource(raw);
-    const property = String(source.sourceProperty || '').replace(/^.*:/, '') || 'Wert';
-    const witness = source.sourceKind === 'index' && source.xlsxSource
-      ? `${source.xlsxSource.sheet} Zeile ${source.xlsxSource.row}`
-      : source.source;
-    lines.push(`${property}: ${source.sourceValue ?? '?'}, Quelle: ${witness || source.sourceKind || '?'}`);
+    if (source.sourceKind === 'index' && source.xlsxSource) {
+      origins.add(`${source.xlsxSource.sheet} Zeile ${source.xlsxSource.row}`);
+    } else if (/wikidata/i.test(String(source.source || source.sourceKind || ''))) {
+      origins.add('Wikidata');
+    }
   }
-  return lines;
+  if (origins.size) lines.push(`Quelle: ${[...origins].join(', ')}`);
+  return [...new Set(lines)];
 }
 
 /**

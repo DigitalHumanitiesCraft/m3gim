@@ -37,6 +37,11 @@ globalThis.window = globalThis.window || {
 // dort ab, wo der Browser es haette, damit die Adresszeile pruefbar wird.
 globalThis.history = globalThis.history || {
   replaceState(_state, _title, url) { globalThis.window.location.hash = url; },
+  // A step to another tab or record adds an entry, so back stays in the app.
+  pushState(_state, _title, url) {
+    globalThis.window.location.hash = url;
+    globalThis.__pushedHashes = [...(globalThis.__pushedHashes || []), url];
+  },
 };
 globalThis.requestAnimationFrame = globalThis.requestAnimationFrame || ((fn) => fn());
 globalThis.document = globalThis.document || {
@@ -293,5 +298,22 @@ describe('Ansichtsparameter an die offene Ansicht', () => {
     const hit = seen.find(e => e.detail && e.detail.viewParams);
     assert.ok(hit);
     assert.equal(hit.detail.viewParams, 'knoten=institution%3ABayreuther%20Festspiele');
+  });
+});
+
+describe('Browserverlauf', () => {
+  // Acceptance reader 2026-11-18: back left the application, because every
+  // address write replaced the current entry.
+  test('ein Tabwechsel legt einen Eintrag an, ein Filterwechsel nicht', async () => {
+    const { setFilter } = await import('../../docs/js/ui/filter-state.js');
+    globalThis.__pushedHashes = [];
+    navigateToView('karte');
+    assert.deepEqual(globalThis.__pushedHashes, ['#karte']);
+    setFilter({ ort: ['Bayreuth'] });
+    navigateToView('karte');
+    assert.equal(globalThis.__pushedHashes.length, 1,
+      'ein Filterwechsel im selben Tab legt keinen Verlaufseintrag an');
+    navigateToView('bestand', { recordId: 'm3gim-data:NIM_004_10' });
+    assert.equal(globalThis.__pushedHashes.length, 2);
   });
 });

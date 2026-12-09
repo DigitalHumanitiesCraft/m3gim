@@ -96,7 +96,7 @@ test('nodeTipLines: fehlende Felder fallen weg, ohne Ergaenzung keine Marke', ()
   assert.deepEqual(nodeTipLines(null), []);
 });
 
-test('nodeTipLines: Ort traegt Land und Koordinaten woertlich', () => {
+test('nodeTipLines: Ort traegt Land und gerundete Koordinaten', () => {
   const lines = nodeTipLines({
     name: 'Bayreuth',
     '@id': 'wd:Q3923',
@@ -106,8 +106,10 @@ test('nodeTipLines: Ort traegt Land und Koordinaten woertlich', () => {
   });
   assert.deepEqual(lines, [
     'Land: Deutschland',
-    'Koordinaten: 49.948055555556, 11.578333333333',
+    'Koordinaten: 49.9481, 11.5783',
   ]);
+  assert.deepEqual(nodeTipLines({ 'm3gim-ontology:wdComposer': 'Q254' }), [],
+    'eine rohe Kennung erscheint nicht im Tooltip');
 });
 
 test('Datenstand: NIM_004 10 zeigt jedes modellierte Feld seiner Knoten', async () => {

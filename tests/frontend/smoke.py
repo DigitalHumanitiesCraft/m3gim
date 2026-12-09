@@ -533,7 +533,10 @@ def main() -> int:
             n_source = detail.locator(".inline-detail__source").count()
             meta_text = detail.locator(".inline-detail__meta").first.inner_text()
             if (in_controls == 1 and n_close == 0 and n_source == 0
-                    and "ERSCHLIESSUNG" in meta_text.upper()):
+                    and "ERSCHLIESSUNG" not in meta_text.upper()
+                    and "TYP" not in meta_text.upper()):
+                # Since 2026-12-09 the processing status sits in the foot and
+                # Typ/Datum are not repeated from the row at this width.
                 results.append(("OK", "anchor:NIM_022_1_1:metazeile     ",
                                 "nur Korb-Aktion, kein Schliessen, keine Quellzeilen"))
             else:
@@ -622,11 +625,14 @@ def main() -> int:
             gone = page.locator('#tab-bestand .vs-section',
                                 has_text="Erschließungsstand").count()
             facet = page.locator('#tab-bestand .vs-section',
-                                 has=page.get_by_role('button', name='Land', exact=True))
-            head = facet.locator('.vs-section__title--toggle')
-            folded_start = head.get_attribute("aria-expanded") == "false"
-            head.click()
-            page.wait_for_timeout(300)
+                                 has=page.get_by_role('heading', name='Land', exact=True))
+            # Every facet starts open with a preview of three values since
+            # 2026-12-09; the remainder expands in place.
+            open_start = facet.locator('.vs-section__title--toggle').count() == 0
+            more = facet.get_by_role('button', name='Weitere anzeigen', exact=False)
+            if more.count():
+                more.first.click()
+                page.wait_for_timeout(300)
             facet_rows = facet.locator('.fs-option').count()
             # Gegen die Ergebniszeile gemessen und nicht gegen die Tabellen-
             # zeilen: ein Schnitt flacht die Konvolut-Hierarchie auf und zeigt
@@ -640,14 +646,14 @@ def main() -> int:
                                  has_text="Land")
             chips_cut = group.locator('.fs-chip').count()
             cut_smaller = " von " in docs_cut and docs_cut != docs_start
-            if (gone == 0 and folded_start and facet_rows >= 8
+            if (gone == 0 and open_start and facet_rows >= 8
                     and chips_cut == 1 and cut_smaller):
                 results.append(("OK", "bestand:land-facette             ",
-                                f"zugeklappt, {facet_rows} Laender, eine Wahl -> "
+                                f"offen, {facet_rows} Laender, eine Wahl -> "
                                 f"Dokumente {docs_cut} statt {docs_start} mit Chip"))
             else:
                 results.append(("FAIL", "bestand:land-facette             ",
-                                f"erschliessungsstand={gone}, zugeklappt={folded_start}, "
+                                f"erschliessungsstand={gone}, offen={open_start}, "
                                 f"laender={facet_rows}, start={docs_start}, "
                                 f"gewaehlt={docs_cut}, chips={chips_cut}"))
         except Exception as e:
@@ -730,7 +736,7 @@ def main() -> int:
             tip = hint.get_attribute("data-tip") if hint.count() else ""
             glyph = page.locator('#tab-bestand .filter-strip__empty svg').count()
             is_button = page.locator('#tab-bestand button.filter-strip__empty').count()
-            if (hint.count() == 1 and chips == 0 and text.strip() == "kein Filter aktiv"
+            if (hint.count() == 1 and chips == 0 and text.strip() == "Teilnachlass der Sängerin Ira Malaniuk, alle Dokumente. Suchen oder filtern."
                     and glyph == 1 and tip and is_button == 0):
                 results.append(("OK", "bestand:filterstreifen-leer      ",
                                 "Platzhalter mit Zeichen und Tooltip, kein Knopf"))

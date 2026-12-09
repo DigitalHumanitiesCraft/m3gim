@@ -73,19 +73,20 @@ export function buildInlineDetail(record, store, paging = {}) {
     el('div', { className: 'inline-detail__head-title' }, String(title)),
   );
 
-  // Compact facts sit opposite the identity; administrative fields stay in the
-  // collapsible foot. Erschliessung is the Bearbeitungsstand of the record.
+  // Compact facts sit opposite the identity. Typ and Datum carry the row flag:
+  // the table row already shows them, so the stylesheet hides them wherever
+  // those columns are visible and keeps them where the narrow table drops the
+  // columns (E-302). The detail repeated the row before (acceptance reader,
+  // 2026-11-18). The processing status is administrative and moved to the foot.
   const meta = [];
   const docType = formatDocType(record, store);
-  if (docType) meta.push(['Typ', docType]);
+  if (docType) meta.push(['Typ', docType, 'row']);
   const date = formatDate(record['rico:date']);
-  if (date) meta.push(['Datum', date]);
+  if (date) meta.push(['Datum', date, 'row']);
   const lang = record['rico:hasOrHadLanguage'];
   if (lang) meta.push(['Sprache', formatLanguage(lang)]);
   const extent = record['rico:hasExtent'];
   if (extent) meta.push(['Umfang', typeof extent === 'string' ? extent : String(extent)]);
-  const status = record['m3gim-ontology:processingStatus'];
-  if (status) meta.push(['Erschließung', status]);
   wrapper.appendChild(renderDetailHeader(
     meta, actions, head, renderPaging(record, paging)));
 
@@ -182,8 +183,10 @@ function renderDetailHeader(pairs, actions, head, paging) {
   const header = el('div', { className: 'inline-detail__header' });
   if (head) header.appendChild(head);
   const meta = el('div', { className: 'inline-detail__meta' });
-  for (const [label, value] of pairs) {
-    meta.appendChild(el('span', { className: 'inline-detail__meta-item' },
+  for (const [label, value, flag] of pairs) {
+    const className = flag === 'row'
+      ? 'inline-detail__meta-item inline-detail__meta-item--row' : 'inline-detail__meta-item';
+    meta.appendChild(el('span', { className },
       el('span', { className: 'inline-detail__meta-label' }, label),
       el('span', { className: 'inline-detail__meta-value' }, String(value)),
     ));
@@ -236,8 +239,12 @@ function renderPaging(record, { pages, onPage }) {
 // Administrative fields, shown as label/value rows in the collapsible foot.
 // They document the Erschließungsstand, not the record's content, so they stay
 // out of the header facts (processingStatus is the exception and stays there).
+// The internal processing note of the cataloguing team is not shown to readers;
+// it stays in the dataset and the exports (acceptance reader, 2026-11-18).
+// Status values are stored in ASCII and shown in their German spelling.
+const STATUS_LABELS = { zurueckgestellt: 'zurückgestellt' };
 const ADMIN_FIELDS = [
-  ['m3gim-ontology:processingNote', 'Bearbeitungsnotiz'],
+  ['m3gim-ontology:processingStatus', 'Erschließungsstand'],
   ['m3gim-ontology:accessStatus', 'Zugang'],
   ['m3gim-ontology:digitizationStatus', 'Digitalisierung'],
 ];
@@ -250,7 +257,7 @@ function renderFoot(record) {
   const foot = el('div', { className: 'inline-detail__foot' });
 
   const admin = ADMIN_FIELDS
-    .map(([key, label]) => [label, record[key]])
+    .map(([key, label]) => [label, STATUS_LABELS[record[key]] || record[key]])
     .filter(([, value]) => value);
   if (admin.length) {
     const details = el('details', { className: 'inline-detail__admin' },

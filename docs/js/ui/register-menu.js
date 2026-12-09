@@ -23,7 +23,11 @@ export function initRegisterMenu() {
   panel = document.getElementById('indizes-register-menu');
   if (!tab || !panel) return;
 
-  for (const key of REGISTER_KEYS) {
+  // The place register stays addressable at #indizes/orte for chips and old
+  // links, but the menu leaves it out: the Orte view lists every place with
+  // its count already, and a second entry named Orte sent readers to two
+  // places for one question (acceptance reader, 2026-11-18).
+  for (const key of REGISTER_KEYS.filter(k => k !== 'orte')) {
     const family = REGISTER_FAMILY[key];
     panel.appendChild(el('button', {
       className: 'tab-menu__item', type: 'button', role: 'menuitemradio',

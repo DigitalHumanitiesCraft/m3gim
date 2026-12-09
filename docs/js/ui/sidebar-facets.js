@@ -48,10 +48,10 @@ export function countTip(hasSelection) {
     : 'Die Zahl nennt die Dokumente, die mit diesem Wert im Schnitt blieben.';
 }
 
-// Land folds at its title because its closed value set can run long. The
-// Verknuepfung tree stays visible: its types and roles are a central research
-// axis and its own two-level caps keep the column bounded.
-const startsFolded = { collapsible: true, collapsed: () => true };
+/** Values a facet shows before its in-place remainder. Every facet starts open,
+ *  because facets behind closed titles were not found (acceptance reader,
+ *  2026-11-18); three values per facet keep the open column readable. */
+export const FACET_PREVIEW = 3;
 
 /**
  * The country as a closed value set in the row form of the tree. It counts the
@@ -68,9 +68,8 @@ export function landSection(store, inventory) {
       + 'Nennung wie Aufenthalt, und ein adressgenauer Ort erbt das Land seiner '
       + 'Stadt.\n' + countTip(selected().length > 0),
     titleActive: () => selected().length > 0,
-    ...startsFolded,
     controls: [{
-      kind: 'optionList', key: 'land', options: () => entries,
+      kind: 'optionList', key: 'land', options: () => entries, limit: FACET_PREVIEW,
       counts: () => facetCounts(store, getFilter(), 'land', entries.map(e => e.value)),
       selected,
       onSelect: (values) => setFilter({ land: values }),
@@ -87,7 +86,7 @@ export function linkSection(store, inventory) {
   const selected = () => facetSelectionValues(getFilter(), 'verknuepfung');
   return {
     title: FACET_META.verknuepfung.title,
-    tip: () => 'Die Typen der Verknüpfungstabelle, darunter ihre Rollen. Ein Typ '
+    tip: () => 'Wie ein Name mit dem Dokument verbunden ist, darunter die Rollen. Ein Typ '
       + 'meint jede seiner Rollen, und ein Dokument mit zwei Rollen desselben '
       + 'Typs zählt in beiden.\n' + countTip(selected().length > 0),
     titleActive: () => selected().length > 0,
@@ -114,13 +113,10 @@ export function sharedFacetSection(store, key, inventory) {
   return {
     title: meta.title,
     family: meta.family,
-    tip: () => [meta.family ? `Symbol: Inhaltsfamilie ${meta.title}` : '',
-      countTip(selected().length > 0)].filter(Boolean).join('\n'),
+    tip: () => countTip(selected().length > 0),
     titleActive: () => selected().length > 0,
-    collapsible: true,
-    collapsed: () => true,
     controls: [{
-      kind: 'optionList', key, options: () => entries, counts, selected, limit: OPTION_LIMIT,
+      kind: 'optionList', key, options: () => entries, counts, selected, limit: FACET_PREVIEW,
       onSelect: (values) => setFilter(buildFacetSelectionPatch(getFilter(), key, values)),
     }],
   };

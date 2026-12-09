@@ -178,18 +178,41 @@
   }
 }
 
-/* Icons carry the tabs by default; the label is hidden through the shared
-   .visually-hidden group in base.css, so the button keeps its accessible name
-   (the icon is aria-hidden). From 900px up the label becomes visible again.
-   The restore mirrors that group property for property; both belong together. */
-@media (min-width: 900px) {
-  .tab-bar__label {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
+/* Below 900px the word stands under its symbol: an icon alone left phone
+   readers guessing which view a mark opens (acceptance reader, 2026-11-18). */
+@media (max-width: 899px) {
+  .tab-bar__tab {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    /* A whole-pixel width per tab: with fractional widths the bar's integer
+       scroll offset left the last reachable tab a fraction outside. */
+    inline-size: 68px;
+    --tab-pad: 0px;
   }
+
+  .tab-bar__tab .tab-bar__label,
+  .tab-menu__name .tab-bar__label {
+    font-size: var(--text-2xs);
+    line-height: 1;
+  }
+
+  .tab-bar__badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+  }
+}
+
+/* The restore of the visually hidden label mirrors the shared .visually-hidden
+   group in base.css property for property; both belong together. The label is
+   now visible at every width. */
+.tab-bar__label {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
 }
 
 /* Register menu at the Indizes tab (E-230, cut of 2026-09-05). The element is

@@ -32,6 +32,11 @@ globalThis.window = {
 };
 globalThis.history = {
   replaceState(_state, _title, url) { globalThis.window.location.hash = url; },
+  // A step to another tab or record adds an entry, so back stays in the app.
+  pushState(_state, _title, url) {
+    globalThis.window.location.hash = url;
+    globalThis.__pushedHashes = [...(globalThis.__pushedHashes || []), url];
+  },
 };
 globalThis.document = {
   querySelector() { return null; },

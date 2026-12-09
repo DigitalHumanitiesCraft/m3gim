@@ -190,7 +190,7 @@ function renderMetaLine(record) {
   const status = record['m3gim-ontology:processingStatus'];
   if (status) parts.push(status);
   if (!parts.length) return null;
-  return el('div', { className: 'korb-card__meta' }, parts.join(' \u00b7 '));
+  return el('div', { className: 'korb-card__meta' }, parts.join(', '));
 }
 
 function renderCardBody(record) {
@@ -310,7 +310,7 @@ function recordEvidence(record, storeRef) {
   // the chip in the detail (user-story audit 2026-09-04).
   for (const rel of storeRef.agentRelations?.get(rid) || []) {
     const base = AGRELON_LABELS[rel.type] || rel.type || '';
-    const role = rel.objectRoleLabel ? `${base} \u00b7 ${rel.objectRoleLabel}` : base;
+    const role = rel.objectRoleLabel ? `${base}, ${rel.objectRoleLabel}` : base;
     add('Beziehung', role, rel.objectName || '', rel.xlsxSource);
   }
   // Field and role both carry meaning here, income against expenditure and the

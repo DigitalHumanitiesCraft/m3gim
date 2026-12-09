@@ -293,16 +293,13 @@ function wikidataMark(entry) {
     href: `https://www.wikidata.org/entity/${qid}`,
     target: '_blank',
     rel: 'noopener noreferrer',
-    dataset: { tip: `Wikidata ${qid}`, tipPos: 'bottom-right' },
-    'aria-label': `Wikidata ${qid}`,
+    // The identifier stays in the address; the reader sees what the link does
+    // (acceptance reader, 2026-11-18: raw identifiers in tooltips).
+    dataset: { tip: 'Eintrag bei Wikidata öffnen', tipPos: 'bottom-right' },
+    'aria-label': `${entry.name} bei Wikidata öffnen`,
     html: WIKIDATA_ICON_SVG,
     onClick: (e) => e.stopPropagation(),
   });
-}
-
-function qidOf(entry) {
-  const wd = entry.wikidata ? String(entry.wikidata) : '';
-  return wd.startsWith('wd:') ? wd.replace('wd:', '') : '';
 }
 
 function enrichEl(text, { tip = '', derived = true, className = '' } = {}) {
@@ -326,12 +323,9 @@ function personEnrichment(entry, { full = false } = {}) {
     parts.push(death ? `${birth}–${death}` : `*${birth}`);
   }
   if (parts.length === 0) return null;
-  const qid = qidOf(entry);
-  const rest = occ.slice(1);
-  return enrichEl(parts.join(', '), {
-    tip: `ergänzt: aus Wikidata${qid ? ` ${qid}` : ''}.`
-      + (rest.length > 0 ? ` Weitere Berufe: ${rest.join(', ')}.` : ''),
-  });
+  // Further occupations stand visibly in the detail (full mode), not in the
+  // tooltip of the row.
+  return enrichEl(parts.join(', '), { tip: 'ergänzt: aus Wikidata.' });
 }
 
 function orgEnrichment(entry) {

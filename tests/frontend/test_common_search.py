@@ -81,8 +81,8 @@ def test_one_search_across_views_and_full_facet_values(frontend_server: str, bro
     toggle = page.get_by_role('button', name='Filter ein- oder ausblenden')
     if toggle.get_attribute('aria-expanded') == 'false':
         toggle.click()
-    section = page.locator('#tab-bestand .vs-section').filter(has=page.get_by_role('button', name='Person', exact=True))
-    section.get_by_role('button', name='Person', exact=True).click()
+    # Facets start open since 2026-12-09; the heading names the section.
+    section = page.locator('#tab-bestand .vs-section').filter(has=page.get_by_role('heading', name='Person', exact=True))
     while section.get_by_role('button', name='Weitere anzeigen', exact=False).count():
         section.get_by_role('button', name='Weitere anzeigen', exact=False).click()
     assert section.locator('.fs-option').count() >= 500

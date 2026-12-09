@@ -257,5 +257,5 @@ def test_delayed_main_import_keeps_tabs_inert_until_first_render(
     page.locator('[data-tab="indizes"]').first.click()
     menu = page.get_by_role("menu")
     expect(menu).to_be_visible()
-    expect(menu.get_by_role("menuitemradio")).to_have_count(4)
+    expect(menu.get_by_role("menuitemradio")).to_have_count(3)
     page.close()

@@ -263,7 +263,16 @@ function updateHash() {
   extra = params.toString().replace(/\+/g, '%20');
   const newHash = buildHash(state.activeTab, tail, getFilter(), extra);
   if (window.location.hash !== newHash) {
-    history.replaceState(null, '', newHash);
+    // A change of tab, register or record is a step the reader can return to
+    // with the browser's back button; a filter or view-parameter change only
+    // rewrites the current entry, so a slider drag leaves no trail. Before this
+    // split every write replaced the entry and back left the application
+    // (acceptance reader, 2026-11-18).
+    const newPath = splitHash(newHash).path;
+    // An address without a path is the bare start; filling it in must not add
+    // an entry, or back would return to it and be rewritten forward again.
+    if (path && newPath !== path) history.pushState(null, '', newHash);
+    else history.replaceState(null, '', newHash);
   }
 }
 

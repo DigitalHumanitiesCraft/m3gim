@@ -211,9 +211,9 @@ def test_registerwechsel_und_direkter_einstieg(page):
     menu = page.locator("#indizes-register-menu")
     assert menu.get_attribute("role") == "menu"
     items = menu.locator("[role='menuitemradio']")
-    assert items.count() == 4
+    assert items.count() == 3
     assert [i.inner_text().strip() for i in items.all()] == [
-        "Personen", "Organisationen", "Orte", "Werke"]
+        "Personen", "Institutionen", "Werke"]
 
     # Der aktive Tab klappt das Menue auf, Escape schliesst es wieder.
     tab.click()
@@ -225,18 +225,18 @@ def test_registerwechsel_und_direkter_einstieg(page):
     assert menu.is_hidden()
 
     tab.click()
-    items.nth(2).click()         # Orte
-    page.wait_for_url(re.compile(r"#indizes/orte"))
+    items.nth(1).click()         # Institutionen
+    page.wait_for_url(re.compile(r"#indizes/organisationen"))
     assert menu.is_hidden(), "Die Wahl schliesst das Menue."
-    assert "#indizes/orte" in page.url, page.url
-    assert page.locator("#tab-indizes .idx-head__label").inner_text() == "Orte"
+    assert "#indizes/organisationen" in page.url, page.url
+    assert page.locator("#tab-indizes .idx-head__label").inner_text() == "Institutionen"
 
     # Ein geteilter Link auf ein Register oeffnet dieses Register direkt, und
     # das Menue nennt es als gewaehlt.
     _open(page, "#indizes/werke")
     assert page.locator("#tab-indizes .idx-head__label").inner_text() == "Werke"
     assert page.locator("#tab-indizes .idx-grid").count() == 1
-    assert items.nth(3).get_attribute("aria-checked") == "true"
+    assert items.nth(2).get_attribute("aria-checked") == "true"
 
 
 @pytest.mark.frontend
@@ -342,7 +342,8 @@ def test_jedes_zeichen_traegt_seinen_tooltip(page):
         assert mark.get_attribute("title") is None
 
     wd = page.locator("#tab-indizes .idx-wd-link").first
-    assert re.fullmatch(r"Wikidata Q\d+", wd.get_attribute("data-tip"))
+    assert wd.get_attribute("data-tip") == "Eintrag bei Wikidata öffnen"
+    assert re.search(r"/Q\d+$", wd.get_attribute("href"))
     assert wd.get_attribute("href").startswith("https://www.wikidata.org/entity/Q")
     # Die Marke steht auf der Hoehe der Ziffern, nicht ueber der Zeile.
     box = wd.locator("svg").bounding_box()

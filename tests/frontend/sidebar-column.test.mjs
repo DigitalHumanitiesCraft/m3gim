@@ -143,7 +143,8 @@ describe('Filterstreifen ueber den Daten', () => {
     const src = read('ui/sidebar-strip.js');
     const hint = src.slice(src.indexOf('function emptyHint'), src.indexOf('const FILTER_GLYPH'));
     assert.match(hint, /className: 'filter-strip__empty'/);
-    assert.match(hint, /'kein Filter aktiv'/);
+    assert.match(hint, /'Teilnachlass der Sängerin Ira Malaniuk, alle Dokumente\. Suchen oder filtern\.'/);
+    assert.match(hint, /'Teilnachlass Ira Malaniuk'/);
     assert.match(hint, /tip: 'Die gemeinsame Suche und die linke Filterspalte wählen Dokumente aus\.'/,
       'Der Hinweis auf die Spalte steht im Tooltip, nicht in der Zeile.');
     assert.ok(hint.includes("el('span'"), 'ein span, kein button');

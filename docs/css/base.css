@@ -391,6 +391,12 @@ a:focus-visible {
     display: none;
   }
 
+  /* Whole-pixel lead width, so the tabs after it start on whole pixels and the
+     integer scroll offset can bring each fully into view. */
+  .topbar__lead {
+    flex: 0 0 132px;
+  }
+
   /* The status stays visible on phones, shortened so the tabs keep their room. */
   .topbar__badge-long {
     display: none;

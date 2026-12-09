@@ -37,7 +37,7 @@ def test_bestand_tooltip_is_one_unfragmented_overlay(frontend_server, browser_co
 
     wikidata = munich.locator("xpath=..").locator(".badge--wikidata")
     wikidata.hover()
-    expect(tooltip).to_contain_text("Bei Wikidata ansehen")
+    expect(tooltip).to_contain_text("Eintrag bei Wikidata öffnen")
     assert wikidata.get_attribute("aria-describedby") == "app-tooltip"
     assert munich.get_attribute("aria-describedby") == "record-context"
 

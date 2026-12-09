@@ -620,6 +620,13 @@
   display: contents;
 }
 
+/* Typ and Datum stand in the Bestand row from 700px; the detail does not
+   repeat them there (acceptance reader, 2026-11-18). Below, the narrow table
+   drops those columns and the detail keeps them (E-302). */
+@media (min-width: 700px) {
+  .archiv-row--detail .inline-detail__meta-item--row { display: none; }
+}
+
 .inline-detail__meta-label {
   font-size: var(--text-xs);
   text-transform: uppercase;
@@ -781,7 +788,15 @@
   cursor: help;
 }
 
-.chip--role-pair.chip--clickable { cursor: pointer; }
+/* An action chip is no box of its own: funnel or arrow and the underlined
+   value mark it, so a detail block reads as one list rather than a stack of
+   framed boxes (acceptance reader, 2026-11-18). */
+.chip--role-pair.chip--clickable {
+  cursor: pointer;
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 0;
+}
 .chip--role-pair.chip--clickable:hover { filter: brightness(0.97); }
 
 /* The action and the external authority link are separate keyboard targets. */

@@ -34,7 +34,7 @@ export const REGISTER_FAMILY = REGISTER_ENTITY_TYPE;
 /** Register key -> Beschriftung; Registerkopf und Tab-Menue teilen sie (E-230). */
 export const REGISTER_LABELS = Object.freeze({
   personen: 'Personen',
-  organisationen: 'Organisationen',
+  organisationen: 'Institutionen',
   orte: 'Orte',
   werke: 'Werke',
 });

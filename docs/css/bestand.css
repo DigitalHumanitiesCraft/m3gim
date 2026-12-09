@@ -117,7 +117,9 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-text-secondary);
-  background: var(--surface-2);
+  /* The column head is a label line on the white work area, set off by its
+     hairline alone; the tinted band made it one more filled box. */
+  background: var(--surface);
   /* inset shadow instead of a border: under border-collapse a border on a
      sticky cell stays behind while the cell scrolls. */
   box-shadow: inset 0 -1px 0 var(--border-color);
@@ -293,8 +295,14 @@
   gap: 3px;
   white-space: normal;
   line-height: 1.4;
+  font-size: 11px;
+  font-weight: var(--weight-normal);
+  color: var(--color-text-secondary);
 }
 
+/* Plain secondary text, not filled pills (acceptance reader, 2026-11-18);
+   the former padding stays so row heights, and with them direct-link
+   arrival, do not move. */
 .archiv-konvolut-meta .chip--compact,
 .archiv-pages {
   display: inline-flex;
@@ -304,10 +312,9 @@
   font-family: var(--font-ui);
   font-weight: var(--weight-normal);
   line-height: 1.4;
-  background: var(--surface-3);
   color: var(--color-text-secondary);
+  background: none;
   border: none;
-  border-radius: 3px;
 }
 
 .archiv-datum {
