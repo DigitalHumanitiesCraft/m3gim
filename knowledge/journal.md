@@ -28,7 +28,7 @@ This journal records decision provenance and substantive transitions. Its rows r
 
 This section carries what the next session needs. Accepted future work lives in [plan.md](plan.md), decisions that wait on the project lead in [specification.md](specification.md) § Open decisions, source findings in [`../data/reports/source-errors-handover-2026-09-01.md`](../data/reports/source-errors-handover-2026-09-01.md) and authority findings in [`../data/reports/reconciliation-register.md`](../data/reports/reconciliation-register.md).
 
-- Waiting on the user, 2026-11-15: whether the repair of the collapsed phone tab list goes into the published site. It stands as the single commit `11db728` on the branch `hotfix-phone-tabs` (pushed to origin, not merged), branched from `main` at `9d01589` and touching only the stylesheet, the shared asset version and one test. The defect is confirmed at the public address. Ship only on the user's word.
+- Waiting on the user or project lead, 2026-12-09: density versus visible facets on `ui-variant-r2`. Either the filter column folds at desktop width, or the work-profile density limits are raised for this research interface; both cannot hold. Tied to the open `ui-variant-sidebar` question. Also open there: vocabulary label `auffuehrungsort` and the data findings Wagner variants, trailing comma in `Gruder-Guntram,`, `Wien, —`, `UAKUG/NIM_005` as title.
 - Not accepted, 2026-11-18: the interface variant 0.10.0 on the branch `ui-variant` (`258ce91`, pushed, not merged, not published) stays at status built. The fresh acceptance reader of 2026-11-18 (entry below) did not accept it. Its material findings, unfixed: density limits exceeded in six of seven views, the start view names neither subject nor first step, provenance and Wikidata values sit in tooltips that show internal field names, raw identifiers and an internal working note, facets sit behind closed disclosures, the phone bar shows icons without words, the detail repeats the row and stacks boxes, browser back leaves the application, and the views are named by technique with `Orte` twice. Next step: the user decides whether a further round builds against these findings; each fix is followed by a new fresh reader. To look at it on screen, run `python -m http.server 8010 --bind 127.0.0.1 --directory docs` in a checkout of `ui-variant` and open http://127.0.0.1:8010/.
 - Waiting on the project lead, 2026-11-15: whether the filter column starts folded at every width (branch `ui-variant-sidebar`, `1cfbdf1`, pushed, built on `ui-variant` before `258ce91`) or stays open above 1200 pixels as the project team knows it. The acceptance reader names the closed facets as a material finding in either form.
 - Finding for the user, 2026-11-15: the site served from `main` runs the untagged commit `3f75a46` on top of tag `v0.9-rc.1` while naming 0.9-rc.1. The next version is 0.10.0 with a three-place tag, which the user sets.
@@ -38,6 +38,12 @@ This section carries what the next session needs. Accepted future work lives in 
 ## Entries
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
+
+### 2026-12-09 Phone tab repair shipped and detail head kept
+
+- Shipped: the repair of the collapsed phone tab list (`11db728`, branch `hotfix-phone-tabs`) now stands on `main` as `6e250ad` on the user's word; invariant tests and the Node suite passed before the push.
+- Decided by the user: signature and full title stay in the detail head, as E-286 requires for paging through folios. The acceptance yardstick's rule against repeating the row does not apply to them.
+- Second interface round: branch `ui-variant-r2` (`553c3f4`, `53ba8d6`, from `258ce91`, pushed, not merged) names tabs by subject, shows words under symbols on phones, pushes history on tab, register and record changes, opens facets, names subject and first step in the empty filter strip and removes identifiers and internal field names from tooltips. A fresh acceptance reader did not accept it: density limits of the work profile are exceeded in 12 of 14 measurements, the open filter column alone adds about 50 text elements at 1280 px. A chip-tooltip finding was fixed afterwards without a further reader.
 
 ### 2026-12-09 Second curation pass on the remaining documents
 
