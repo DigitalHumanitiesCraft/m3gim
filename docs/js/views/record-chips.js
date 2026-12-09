@@ -145,11 +145,12 @@ function dateText(annotation) {
 export function eventChipEls(store, events, locations, eventDatings) {
   const chips = [];
   for (const ev of sortDatingsByDate(events)) {
-    const dateDisplay = dateText(ev) || '—';
+    // An undated place statement shows the place alone; a dash for the absent
+    // date read as a recorded value (acceptance reader, 2026-12-09).
     chips.push(buildRoleChip({
       prefix: ev.roleLabel || 'EREIGNIS',
       gloss: glossOf(store, ev.roleId),
-      value: `${ev.place || '?'}, ${dateDisplay}`,
+      value: [ev.place || '?', dateText(ev)].filter(Boolean).join(', '),
       cluster: 'ort',
       wikidata: ev.placeWikidata,
       qualityFlag: ev.qualityFlag,
@@ -274,7 +275,6 @@ export function detailChipEls(entries) {
     prefix: entry.field || 'Angabe ohne Typ',
     value: entry.value === '' || entry.value == null ? 'Kein Wert erfasst' : String(entry.value),
     note: [entry.role, entry.description].filter(Boolean).join(', ') || null,
-    details: entry.xlsxSource ? [`Quelle: ${entry.xlsxSource.sheet} Zeile ${entry.xlsxSource.row}`] : [],
   }));
 }
 

@@ -349,27 +349,6 @@ export function applyCollapse(items, openIds) {
 }
 
 /**
- * Whether the table opens its first Konvolut by itself. Without it the Bestand
- * greets the reader as a bare list of heads with no object in sight. A filter,
- * a free-text search or a deep link already say what to look at, so nothing
- * opens on its own there, and once the reader has opened or closed a head, the
- * reading state is theirs (user-story audit 2026-09-03).
- * @param {{filtered?: boolean, search?: string, deepLink?: boolean,
- *   userToggled?: boolean}} state
- * @returns {boolean}
- */
-export function shouldAutoOpenFirstKonvolut(state = {}) {
-  if (state.filtered || state.deepLink || state.userToggled) return false;
-  return String(state.search || '').trim() === '';
-}
-
-/** First Konvolut head of an item list that already stands in Signatur order. */
-export function firstKonvolutId(items) {
-  const head = (items || []).find(item => item.isKonvolut);
-  return head ? head.konvolutId : null;
-}
-
-/**
  * Tooltip lines for a Konvolut head: per content family how many of its visible
  * children carry it. Aggregating over the child rows rather than the raw meta
  * keeps the numbers aligned with the cut the table shows.

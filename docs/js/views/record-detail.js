@@ -238,7 +238,7 @@ function renderPaging(record, { pages, onPage }) {
 
 // Administrative fields, shown as label/value rows in the collapsible foot.
 // They document the Erschließungsstand, not the record's content, so they stay
-// out of the header facts (processingStatus is the exception and stays there).
+// out of the header facts; the Korb card uses the same foot.
 // The internal processing note of the cataloguing team is not shown to readers;
 // it stays in the dataset and the exports (acceptance reader, 2026-11-18).
 // Status values are stored in ASCII and shown in their German spelling.
@@ -250,10 +250,9 @@ const ADMIN_FIELDS = [
 ];
 
 /** The collapsible Verwaltung block; null when the record carries no admin
- *  field. The bundled source lines are gone, because the provenance pill of
- *  every chip already names sheet and row per data point
- *  (Projektleitung, 2026-09-05). */
-function renderFoot(record) {
+ *  field. Source lines stay out of the reader view (E-285); the exports carry
+ *  the cell of every data point. */
+export function renderFoot(record) {
   const foot = el('div', { className: 'inline-detail__foot' });
 
   const admin = ADMIN_FIELDS

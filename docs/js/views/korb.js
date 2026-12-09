@@ -14,7 +14,7 @@ import { formatDate } from '../utils/date-parser.js';
 import { extractXlsxSource, propertySources, compactPropertySource } from '../utils/provenance.js';
 import { primaryYear } from '../data/loader.js';
 import { AGRELON_LABELS, formatLanguage, korbIcon } from '../data/constants.js';
-import { buildRecordBlocks } from './record-detail.js';
+import { buildRecordBlocks, renderFoot } from './record-detail.js';
 import {
   getKorbItems, removeFromKorb, clearKorb, onKorbChange, reconcileKorb,
 } from '../ui/basket.js';
@@ -146,6 +146,10 @@ function renderCard(record) {
 
   const konvolutFoot = renderKonvolutFoot(recordId);
   if (konvolutFoot) card.appendChild(konvolutFoot);
+  // The processing status is administrative, so it stands in the same
+  // Verwaltung foot as in the inline detail, not in the metadata line.
+  const adminFoot = renderFoot(record);
+  if (adminFoot) card.appendChild(adminFoot);
 
   return card;
 }
@@ -187,8 +191,6 @@ function renderMetaLine(record) {
   if (lang) parts.push(formatLanguage(lang));
   const extent = record['rico:hasExtent'];
   if (extent) parts.push(typeof extent === 'string' ? extent : String(extent));
-  const status = record['m3gim-ontology:processingStatus'];
-  if (status) parts.push(status);
   if (!parts.length) return null;
   return el('div', { className: 'korb-card__meta' }, parts.join(', '));
 }

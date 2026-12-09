@@ -128,7 +128,9 @@ test('Datenstand: NIM_004 10 zeigt jedes modellierte Feld seiner Knoten', async 
   const festspielLines = nodeTipLines(festspiele);
   assert.ok(festspielLines.includes('Sitz: Bayreuth'));
   assert.ok(festspielLines.includes('Kontakt: Wagner, Wolfgang; Klebe, Carl-Heinz'));
-  assert.ok(festspielLines.some(line => line.includes('Quelle: Organisationsindex Zeile')));
+  assert.ok(festspielLines.includes('Quelle: Projektregister'));
+  assert.ok(!festspielLines.some(line => /Zeile|index/.test(line)),
+    'Blatt und Zeile bleiben aus der Leseansicht (E-285)');
 
   // Der Erwaehnte traegt eine Indexnotiz neben seinem Qualitaetsflag; beides
   // war unsichtbar, obwohl der Flag als Symbol schon stand.

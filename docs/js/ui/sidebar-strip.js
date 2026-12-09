@@ -133,7 +133,7 @@ function emptyHint() {
     dataset: { tip: 'Die gemeinsame Suche und die linke Filterspalte wählen Dokumente aus.', tipWrap: '', tipPos: 'bottom-left' },
     html: FILTER_GLYPH,
   }, el('span', { className: 'filter-strip__empty-long' },
-    'Teilnachlass der Sängerin Ira Malaniuk, alle Dokumente. Suchen oder filtern.'),
+    'Teilnachlass der Mezzosopranistin Ira Malaniuk, alle Dokumente. Suchen oder filtern.'),
   el('span', { className: 'filter-strip__empty-short', 'aria-hidden': 'true' },
     'Teilnachlass Ira Malaniuk'));
 }

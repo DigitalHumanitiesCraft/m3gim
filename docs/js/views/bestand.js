@@ -22,7 +22,7 @@ import {
   getOrderedItems,
   flattenForFilter, isUndatedItem, pruneEmptyKonvolute,
   applyCollapse, annotateKonvolutHeadTips, isRedundantChildDate,
-  konvolutIdOfRecord, shouldAutoOpenFirstKonvolut, firstKonvolutId,
+  konvolutIdOfRecord,
   folioRowFacts, rowRecords,
 } from './bestand-data.js';
 import { folioOfPage } from './record-detail-data.js';
@@ -43,8 +43,8 @@ let outsideRecord = null;
  *  (F8, Aufgabe 7 des Aufgabensatzes). */
 let expandedPage = null;
 let currentItems = []; // kept in sync so closures never go stale
-/** Open Konvolute of this session. Only the first head opens by itself and only
- *  on the untouched initial view, every other one waits for its chevron; the set
+/** Open Konvolute of this session. Every head starts closed and waits for its
+ *  chevron (acceptance reader 2026-12-09, superseding the auto-open of E-206); the set
  *  is deliberately neither persisted nor part of the hash, it is a reading
  *  state, not a cut (Projektleitung, 2026-09-03). */
 const openKonvolute = new Set();
@@ -68,9 +68,6 @@ if (typeof window !== 'undefined' && window.addEventListener) {
     updateBestandView();
   });
 }
-/** Whether the reader has worked the chevrons themselves. Once they have, the
- *  auto-open of the first Konvolut stays out of their way. */
-let konvolutTouched = false;
 let visibleRecords = 0;  // documents on screen, for the sidebar status block
 /** The head row that keyboard navigation must get its focus back after a
  *  re-render. */
@@ -171,18 +168,6 @@ function updateBestandView() {
   const konvolutCount = items.filter(i => i.isKonvolut).length;
 
   if (!isFiltered) {
-    // The first Konvolut opens on the untouched initial view so the table shows
-    // objects instead of nothing but heads (user-story audit 2026-09-03). It
-    // runs after pruneEmptyKonvolute, so the head that opens really has rows.
-    if (shouldAutoOpenFirstKonvolut({
-      filtered: isFiltered,
-      search: shared.search,
-      deepLink: Boolean(getState().selectedRecord) || expandedRecord != null,
-      userToggled: konvolutTouched,
-    })) {
-      const first = firstKonvolutId(items);
-      if (first) openKonvolute.add(first);
-    }
     // Family counts in the head tooltip aggregate over visible children, so they
     // are read before collapse takes those children out of the rows.
     items = applyCollapse(annotateKonvolutHeadTips(store, items), openKonvolute);
@@ -612,11 +597,9 @@ function folioHintEl(record, item) {
 /** Opening a Konvolut is a reading state; it survives no reload and appears in
  *  no URL. The head is parked under the sticky column head afterwards, so the
  *  rows that just appeared start at the top edge instead of below the fold.
- *  Only a toggle the reader triggered scrolls: the auto-open of the first head
- *  (E-206) and the deep link add to `openKonvolute` directly and keep their own
- *  scroll behaviour. */
+ *  Only a toggle the reader triggered scrolls: the deep link adds to
+ *  `openKonvolute` directly and keeps its own scroll behaviour. */
 function toggleKonvolut(konvolutId, { keepFocus = false } = {}) {
-  konvolutTouched = true;
   const opening = !openKonvolute.has(konvolutId);
   if (opening) openKonvolute.add(konvolutId);
   else openKonvolute.delete(konvolutId);

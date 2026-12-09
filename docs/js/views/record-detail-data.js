@@ -362,12 +362,13 @@ export function nodeTipLines(node) {
   lines.push(...derived);
   // Property-level provenance as one readable line per origin instead of the
   // internal property name, raw value and URL per field (acceptance reader,
-  // 2026-12-09). Field-level provenance stays complete in the exports.
+  // 2026-12-09). Sheet and row stay out of the reader view (E-285); the
+  // field-level provenance with its cell stays complete in the exports.
   const origins = new Set();
   for (const raw of propertySources(node)) {
     const source = compactPropertySource(raw);
     if (source.sourceKind === 'index' && source.xlsxSource) {
-      origins.add(`${source.xlsxSource.sheet} Zeile ${source.xlsxSource.row}`);
+      origins.add('Projektregister');
     } else if (/wikidata/i.test(String(source.source || source.sourceKind || ''))) {
       origins.add('Wikidata');
     }

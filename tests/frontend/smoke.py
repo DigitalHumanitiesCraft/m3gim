@@ -486,9 +486,10 @@ def main() -> int:
                 else:
                     results.append(("FAIL", "anchor:NIM_004_1:dedup           ",
                                     f"Malaniuk {malaniuk_count}x sichtbar"))
-                # E-97-Kontrakt: typisierter Mobilitaets-Chip mit Datum "—".
-                # Belegt, dass der datumslose ZIELORT/ABSENDEORT-Chip real
-                # rendert (nicht nur der generische ORT-Chip aus hasOrHadLocation).
+                # E-97-Kontrakt: typisierter Mobilitaets-Chip ohne Datum. Belegt,
+                # dass der datumslose ZIELORT/ABSENDEORT-Chip real rendert (nicht
+                # nur der generische ORT-Chip aus hasOrHadLocation); das fehlende
+                # Datum steht seit 2026-12-09 nicht mehr als Strich da.
                 ort_block = page.locator(
                     ".inline-detail__section",
                     has=page.locator(".inline-detail__section-title",
@@ -496,10 +497,10 @@ def main() -> int:
                 ).first
                 ort_text = ort_block.inner_text() if ort_block.count() else ""
                 has_zielort = "ZIELORT" in ort_text or "ABSENDUNG" in ort_text
-                has_dash = "—" in ort_text   # em dash fuer datumslos
-                if has_zielort and has_dash:
+                has_dash = "—" in ort_text
+                if has_zielort and not has_dash:
                     results.append(("OK", "anchor:NIM_004_1:ortsrolle-chip  ",
-                                    "ZIELORT/ABSENDEORT-Chip mit Datum '—' gerendert"))
+                                    "ZIELORT/ABSENDEORT-Chip ohne Datumsstrich gerendert"))
                 else:
                     results.append(("FAIL", "anchor:NIM_004_1:ortsrolle-chip  ",
                                     f"zielort={has_zielort}, dash={has_dash} | "
@@ -738,7 +739,7 @@ def main() -> int:
             tip = hint.get_attribute("data-tip") if hint.count() else ""
             glyph = page.locator('#tab-bestand .filter-strip__empty svg').count()
             is_button = page.locator('#tab-bestand button.filter-strip__empty').count()
-            if (hint.count() == 1 and chips == 0 and text.strip() == "Teilnachlass der Sängerin Ira Malaniuk, alle Dokumente. Suchen oder filtern."
+            if (hint.count() == 1 and chips == 0 and text.strip() == "Teilnachlass der Mezzosopranistin Ira Malaniuk, alle Dokumente. Suchen oder filtern."
                     and glyph == 1 and tip and is_button == 0):
                 results.append(("OK", "bestand:filterstreifen-leer      ",
                                 "Platzhalter mit Zeichen und Tooltip, kein Knopf"))
