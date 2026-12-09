@@ -15,12 +15,19 @@ test('date extents retain calendar precision, qualifiers and exclusive ends', ()
 });
 
 test('empty centuries collapse without making a range end an active year', () => {
-  const layout = buildCalendarLayout([entry('range', '1055/1952'), entry('late', '2009-06-01')]);
-  assert.deepEqual(layout.groups.map(group => group.key), ['year-1055', 'year-2009']);
+  const layout = buildCalendarLayout([entry('range', '1855/1952'), entry('late', '2009-06-01')]);
+  assert.deepEqual(layout.groups.map(group => group.key), ['year-1855', 'year-2009']);
   assert.equal(layout.segments.filter(segment => segment.kind === 'gap').length, 1);
   assert.equal(layout.groups.some(group => group.year === 1952), false);
   assert.equal(layout.height, 556);
-  assert.deepEqual([layout.years[0], layout.years.at(-1)], [1055, 2009]);
+  assert.deepEqual([layout.years[0], layout.years.at(-1)], [1855, 2009]);
+});
+
+test('an implausible year is a source typo and goes to Datierung pruefen', () => {
+  // NIM_011 7, an invoice of 1952/53, records 1055-08-24; the value stays, the axis skips it.
+  const layout = buildCalendarLayout([entry('typo', '1055-08-24'), entry('ok', '1953-07-26')]);
+  assert.deepEqual(layout.groups.map(group => group.key), ['year-1953']);
+  assert.deepEqual(layout.invalid.map(row => row.key), ['1055-08-24']);
 });
 
 test('crowded day groups retain all identities without merging rows', () => {

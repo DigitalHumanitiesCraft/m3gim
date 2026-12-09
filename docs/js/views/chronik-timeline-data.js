@@ -1,6 +1,6 @@
 /** Pure projection of the selected records onto dated chronology lanes. */
 
-import { formatDate, splitQualifier } from '../utils/date-parser.js';
+import { formatDate, splitQualifier, isPlausibleYear } from '../utils/date-parser.js';
 import { ensureArray, roleIdOf, roleLabel } from '../utils/format.js';
 import { extractXlsxSource } from '../utils/provenance.js';
 
@@ -28,9 +28,12 @@ export function dateMeta(raw) {
     if (month >= 1 && month <= 12) precision = 'month';
   }
   else if (/^\d{4}$/.test(value)) precision = 'year';
-  if (qualifier) precision = `${qualifier}-${precision}`;
   const yearMatch = value.match(/^\d{4}/);
   const year = yearMatch ? Number(yearMatch[0]) : null;
+  const lastYear = value.includes('/') ? Number((value.split('/')[1].match(/^\d{4}/) || [])[0]) : year;
+  if (year != null && !precision.includes('malformed')
+    && (!isPlausibleYear(year) || !isPlausibleYear(lastYear))) precision = 'malformed';
+  if (qualifier) precision = `${qualifier}-${precision}`;
   const display = precision.includes('malformed') ? value : (formatDate(value) || text);
   const dateLabel = qualifier ? `${QUALIFIER_LABEL[qualifier] || qualifier} ${display}` : display;
   const sortable = year == null ? '9998-99-99' : value.split('/')[0].padEnd(10, '-00');

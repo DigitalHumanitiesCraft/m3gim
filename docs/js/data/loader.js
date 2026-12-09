@@ -3,7 +3,7 @@
  * Fetches m3gim.jsonld, parses the @graph, builds in-memory indexes.
  */
 
-import { extractYear, splitQualifier } from '../utils/date-parser.js';
+import { extractYear, splitQualifier, isPlausibleYear } from '../utils/date-parser.js';
 import {
   ensureArray, getDocTypeId, countLinks, cityOf, roleIdOf, roleToken, roleLabel, asWikidataId,
 } from '../utils/format.js';
@@ -439,7 +439,10 @@ export function documentDateBounds(record) {
   const raw = record[source];
   const { qualifier, value } = splitQualifier(raw);
   const parts = String(value || '').split('/');
-  const valid = parts.every(part => /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(part));
+  // An implausible year (a source typo such as 1055) bounds nothing: the
+  // record leaves the time filter like an unreadable date and stays reachable.
+  const valid = parts.every(part => /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(part)
+    && isPlausibleYear(extractYear(part)));
   const years = valid ? parts.map(extractYear).filter(Number.isFinite) : [];
   if (!years.length) return { source, raw, qualifier, from: null, to: null, exact: false };
   const boundary = parts[0];

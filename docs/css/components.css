@@ -181,7 +181,9 @@
   border: 1px solid var(--border-color-light);
   border-radius: 3px;
   color: var(--color-text-primary);
-  font-size: var(--text-lg);
+  /* Body size: the glyph stays legible in the 26px square, and the control adds
+     no text style of its own to the Orte and Netzwerk density budgets. */
+  font-size: var(--text-sm);
   line-height: 1;
   cursor: pointer;
   transition: background var(--transition-fast);

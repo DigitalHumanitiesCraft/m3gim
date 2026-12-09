@@ -18,6 +18,22 @@ export function splitQualifier(dateStr) {
   return { qualifier: m[1], value: s.slice(m[0].length) };
 }
 
+/**
+ * Earliest year a value of this collection can plausibly name. The project
+ * frame is singers of the nineteenth and twentieth centuries
+ * (knowledge/specification.md, Project), and the earliest recorded value that
+ * holds up is a mention of 1872. A year before it, or after today, is a typing
+ * error in the source, such as 1055 on NIM_011 7, an invoice of 1952/53. The value stays
+ * as recorded; the views route it to "Datierung prüfen" instead of placing it
+ * on a time axis or into the time filter (acceptance reader, 2026-12-09).
+ */
+export const PLAUSIBLE_YEAR_MIN = 1800;
+
+/** Whether a year can stand on the time axis of this collection. */
+export function isPlausibleYear(year) {
+  return Number.isInteger(year) && year >= PLAUSIBLE_YEAR_MIN && year <= new Date().getFullYear();
+}
+
 /** Extract the first year (4-digit number) from a date string. */
 export function extractYear(dateStr) {
   if (!dateStr) return null;
@@ -39,12 +55,15 @@ function humanDate(iso) {
   // Month-precise source values (1956-10) carry real precision, not a
   // truncated day date -- show as "Oktober 1956", not raw.
   const ym = iso.match(/^(\d{4})-(\d{2})$/);
-  if (ym) return `${MONATE[parseInt(ym[2], 10) - 1]} ${ym[1]}`;
+  // A month outside 1 to 12 is a source error; the value stays as recorded
+  // instead of reading "undefined 1959".
+  if (ym) return MONATE[parseInt(ym[2], 10) - 1] ? `${MONATE[parseInt(ym[2], 10) - 1]} ${ym[1]}` : iso;
   const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return iso;
   const [, y, mm, dd] = m;
   const day = parseInt(dd, 10);
   const mon = MONATE[parseInt(mm, 10) - 1];
+  if (!mon) return iso;
   return `${day}.\u2009${mon} ${y}`;
 }
 

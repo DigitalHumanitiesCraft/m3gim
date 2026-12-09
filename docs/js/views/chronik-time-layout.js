@@ -1,4 +1,5 @@
 /** Pure calendar geometry for the compressed Chronik axis. */
+import { isPlausibleYear } from '../utils/date-parser.js';
 const DAY = 86400000;
 const QUALIFIER = /^(circa|vor|nach|ab|seit)(?::|\s+)/i;
 const MONTHS = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni',
@@ -42,10 +43,11 @@ export function dateExtent(raw) {
   const parts = text.split('/');
   if (parts.length > 2 || parts.some(part => !part)) return null;
   const first = pointExtent(parts[0]);
-  if (!first) return null;
+  // An implausible year is a source typo and goes to "Datierung prüfen".
+  if (!first || !isPlausibleYear(new Date(first.start).getUTCFullYear())) return null;
   if (parts.length === 1) return { ...first, qualifier, isRange: false };
   const last = pointExtent(parts[1]);
-  if (!last || last.start < first.start) return null;
+  if (!last || last.start < first.start || !isPlausibleYear(new Date(last.start).getUTCFullYear())) return null;
   return { start: first.start, end: last.end, precision: 'range', qualifier, isRange: true };
 }
 

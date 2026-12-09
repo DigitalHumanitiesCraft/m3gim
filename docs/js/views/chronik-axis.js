@@ -86,7 +86,8 @@ export function createChronikAxis({ rows, undated, renderLanes, openRows, openRo
         dataset: { key: group.key, year: String(group.year), start: String(group.start) }, 'aria-label': group.label,
       }, el('div', { className: 'chronik-calendar-date' },
         el('button', { type: 'button', className: 'chronik-calendar-anchor',
-          onClick: event => openRows(group.rows, event.currentTarget, group.label),
+          onClick: event => openRows(group.rows, event.currentTarget, group.label, null,
+            { from: calendarYear(group.start), to: calendarYear(group.end - 1) }),
         }, group.label)), el('div', { className: 'chronik-context-space', 'aria-hidden': 'true' }), ...renderLanes(group));
       node.style.top = `${group.y}px`;
       node.style.height = `${group.height}px`;

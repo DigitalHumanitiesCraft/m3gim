@@ -62,24 +62,34 @@ export function dokumenteSection(store, inventories, getCount, withTree, getScop
  * repaint and would be read out again each time, so the announcement lives in
  * its own region and is written only when the number really changed, one
  * announcement per filter change (Projektleitung, 2026-09-04).
+ *
+ * There is exactly one region for the whole application, attached to the page
+ * body. Each view used to append its own, and the views hidden behind other
+ * tabs kept a stale "kein Filter aktiv" while the shared timer let only the
+ * last caller write (acceptance reader, 2026-12-09). A sidebar of a hidden tab
+ * panel therefore does not announce at all.
  */
-function announceCut(region, n, m, stand) {
-  let live = region.parentNode
-    ? region.parentNode.querySelector('.vs-status__live') : null;
+export function announceCut(region, n, m, stand) {
+  if (typeof document === 'undefined' || !region || !region.isConnected) return;
+  const panel = region.closest('[role="tabpanel"], [id^="tab-"]');
+  if (panel && (panel.hidden || getComputedStyle(panel).display === 'none')) return;
+  let live = document.getElementById(LIVE_ID);
   if (!live) {
     live = el('div', {
-      className: 'vs-status__live visually-hidden',
+      id: LIVE_ID, className: 'vs-status__live visually-hidden',
       role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true',
     });
-    if (region.parentNode) region.parentNode.appendChild(live);
+    document.body.appendChild(live);
   }
   const cut = n < m ? `${n} von ${m} Dokumenten im Schnitt`
     : `${m} Dokumente, kein Filter aktiv`;
   const text = [cut, stand].filter(Boolean).join('. ');
-  if (live.textContent === text) return;
   clearTimeout(liveTimer);
+  if (live.textContent === text) return;
   liveTimer = setTimeout(() => { live.textContent = text; }, 200);
 }
+
+const LIVE_ID = 'cut-status';
 
 /** Data state of the dataset as the day it was exported; empty when the file
  *  carries none, and then the line says nothing rather than a placeholder. */

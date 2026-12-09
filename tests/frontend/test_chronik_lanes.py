@@ -121,7 +121,9 @@ def test_long_empty_period_is_a_short_explicit_gap(frontend_server, browser_cont
         "Number(el.dataset.gapFrom), height: el.getBoundingClientRect().height}))"
         ".sort((a, b) => b.years - a.years)[0]"
     )
-    assert largest["years"] > 100
+    # The longest real gap runs from the 1876 mention to 1923; the former
+    # 1055 typo no longer opens an axis of nine centuries.
+    assert largest["years"] > 40
     assert largest["height"] <= 60
     expect(gaps.first.locator("button")).to_have_attribute("aria-expanded", "false")
 
@@ -305,12 +307,12 @@ def test_long_gap_range_stays_inside_the_narrow_sticky_time_head(
     page.set_viewport_size({"width": 390, "height": 900})
     page.locator("#chronik-scale").select_option("years")
     gap = page.locator(
-        '.chronik-gap[data-gap-from="1056"][data-gap-to="1871"]'
+        '.chronik-gap[data-gap-from="1877"][data-gap-to="1922"]'
     )
     top = gap.evaluate("el => parseFloat(el.style.top)")
     page.locator(".chronik-scroll").evaluate("(el, y) => { el.scrollTop = y; }", top)
     current = page.locator(".chronik-current-year")
-    expect(current).to_have_text("1056–1871")
+    expect(current).to_have_text("1877–1922")
     assert current.evaluate("el => getComputedStyle(el).whiteSpace === 'nowrap'")
     bounds = current.evaluate(
         "el => { const range = document.createRange(); range.selectNodeContents(el); "

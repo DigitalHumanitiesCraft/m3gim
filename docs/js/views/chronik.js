@@ -1,9 +1,11 @@
 /** Dated statements and document context share a vertical time axis. */
 import { el, clear } from '../utils/dom.js';
-import { formatSignatur, getDocTypeId, dftLabel, ensureArray } from '../utils/format.js';
+import { getDocTypeId, dftLabel, ensureArray } from '../utils/format.js';
+import { readerNote, readerSignature, readerTerm } from '../utils/reader-text.js';
+import { setFilter } from '../ui/filter-state.js';
 import { createSidebar, viewShell } from '../ui/sidebar.js';
 import { familyIcon } from '../ui/family-icons.js';
-import { selectRecord } from '../ui/router.js';
+import { selectRecord, navigateToView } from '../ui/router.js';
 import { getFilter } from '../ui/filter-state.js';
 import { yearBounds, recordsFor } from '../data/records-for.js';
 import { logStamp } from '../utils/env.js';
@@ -122,14 +124,32 @@ function renderCalendarSource(item) {
   return button;
 }
 
-function openRows(rows, trigger, title = 'Quellen und Datierungen', family = null) {
-  const content = el('div', { className: 'chronik-group-list' }, ...rows.map(row =>
+function openRows(rows, trigger, title = 'Quellen und Datierungen', family = null, period = null) {
+  const content = el('div', { className: 'chronik-group-list' }, period ? periodAction(period) : null, ...rows.map(row =>
     el('section', { className: 'chronik-group-row', dataset: { date: row.key } },
       el('h4', {}, row.dateLabel), family
         ? el('ul', { className: 'chronik-list' }, ...row.lanes[family].map(entry => el('li', {}, renderEntity(entry, row))))
         : el('ul', { className: 'chronik-list' }, ...row.sources.map(source => el('li', {}, renderSource(source, row)))),
       family ? null : el('button', { type: 'button', className: 'chronik-more', onClick: event => openRow(row, event.currentTarget) }, 'Entitäten und Belege'))));
   openPanel(title, `${rows.length} Datumsgruppen`, content, trigger);
+}
+
+/**
+ * From a calendar anchor to the documents of that period in Bestand. The time
+ * filter selects by document date, so the Bestand list can differ from the
+ * statements grouped here; the label says documents, not entries.
+ */
+function periodAction({ from, to }) {
+  const span = from === to ? String(from) : `${from}–${to}`;
+  return el('p', { className: 'chronik-period-action' }, el('button', {
+    type: 'button', className: 'chronik-more',
+    dataset: { tip: 'Setzt den Zeitraum als Filter. Er wählt Dokumente nach ihrem Dokumentdatum.', tipWrap: '' },
+    onClick: () => {
+      closeEvidence(false);
+      setFilter({ zeitfenster: [from, to] });
+      navigateToView('bestand');
+    },
+  }, `Dokumente ${span} im Bestand zeigen`));
 }
 
 function openRow(row, trigger) {
@@ -189,7 +209,13 @@ function renderLane(items, label, render, family, row) {
 
 function recordLabel(recordId) {
   const record = store.records.get(recordId);
-  return record ? formatSignatur(record['rico:identifier']) : recordId;
+  return record ? readerSignature(record['rico:identifier']) : recordId;
+}
+
+/** Notes as the reader sees them: cataloguing markers and doubled labels
+ *  dropped by the shared reader-text gate. */
+function readerNotes(notes) {
+  return [...new Set((notes || []).map(readerNote).filter(Boolean))];
 }
 
 function recordDate(record) {
@@ -202,7 +228,7 @@ function statementLabel(source, row) {
   if (source.labels.every(label => /^(erwähnt|Datierung)$/i.test(label))) {
     return row.precision === 'year' ? `Erwähnung des Jahres ${row.dateLabel}` : `Datumsnennung, ${row.dateLabel}`;
   }
-  return source.labels.join(', ') || 'Datierte Aussage';
+  return source.labels.map(readerTerm).join(', ') || 'Datierte Aussage';
 }
 
 function renderSource(source, row) {
@@ -299,8 +325,8 @@ function showSource(source, row, trigger) {
           : 'Nur der Monat ist bekannt. Der Tag ist nicht genauer datiert.') : null,
     el('p', { className: 'chronik-evidence__date' },
       [type, recordDate(record) ? `Dokumentdatum: ${recordDate(record)}` : 'Ohne Dokumentdatum'].filter(Boolean).join(', ')),
-    source.kind === 'document' ? el('p', { className: 'chronik-evidence__statement' }, source.labels.join(', ')) : null,
-    ...source.notes.map(note => el('p', { className: 'chronik-evidence__note' }, note)));
+    source.kind === 'document' ? el('p', { className: 'chronik-evidence__statement' }, source.labels.map(readerTerm).join(', ')) : null,
+    ...readerNotes(source.notes).map(note => el('p', { className: 'chronik-evidence__note' }, note)));
   for (const [family, entries] of Object.entries(row.lanes)) {
     const linked = entries.filter(entry => entry.recordIds.includes(source.recordId)).map(entry => {
       const evidence = entry.evidence.filter(item => item.recordId === source.recordId);
@@ -321,8 +347,8 @@ function showEvidence(entry, row, trigger) {
     const evidence = entry.evidence.filter(item => item.recordId === recordId);
     list.appendChild(el('li', {}, recordJump(recordId),
       ...evidence.map(item => el('div', { className: 'chronik-evidence__statement' },
-        el('p', {}, `${item.date ? dateMeta(item.date).dateLabel + ', ' : 'Ohne eigene Datierung, '}${item.context === 'document' ? 'In der Quelle genannt' : 'Datierte Aussage'}, ${item.label}`),
-        ...item.notes.map(note => el('p', { className: 'chronik-evidence__note' }, note))))));
+        el('p', {}, `${item.date ? dateMeta(item.date).dateLabel + ', ' : 'Ohne eigene Datierung, '}${item.context === 'document' ? 'In der Quelle genannt' : 'Datierte Aussage'}, ${readerTerm(item.label)}`),
+        ...readerNotes(item.notes).map(note => el('p', { className: 'chronik-evidence__note' }, note))))));
   }
   const content = el('div', {}, list);
   if (entry.evidence.some(item => item.context === 'document')) content.appendChild(el('p', {
