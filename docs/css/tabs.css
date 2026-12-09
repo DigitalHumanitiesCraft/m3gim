@@ -303,3 +303,30 @@
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
+
+/* Phone row: the tabs share the full width by their word length, so the
+   longest label keeps its room and the shortest still gets a finger-sized
+   target. Groups lose their side padding; the hairline still separates them. */
+@media (max-width: 699px) {
+  .tab-bar__group {
+    flex: 1 1 auto;
+    padding: 0;
+  }
+
+  .tab-bar__group + .tab-bar__group {
+    padding-inline-start: 1px;
+  }
+
+  .tab-menu {
+    flex: 1 1 auto;
+  }
+
+  .tab-bar__tab {
+    flex: 1 1 auto;
+    inline-size: auto;
+    /* A finger-sized floor for the short words (Zeit, Orte) at 320px. */
+    min-inline-size: 28px;
+    padding-block: var(--space-1-5);
+    padding-inline: 2px;
+  }
+}

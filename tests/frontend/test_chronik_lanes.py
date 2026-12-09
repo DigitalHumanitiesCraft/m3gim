@@ -271,7 +271,10 @@ def test_every_calendar_group_contains_all_lanes_before_and_after_selection(
     )
     scroll = page.locator(".chronik-scroll")
     scroll_before = scroll.evaluate("el => el.scrollTop")
-    source.click()
+    # Keyboard activation: at 390 px with the sidebar open the scroller is short
+    # enough that the sticky lane head covers the link's centre, and a pointer
+    # click would first scroll it free, which is Playwright's doing, not the view's.
+    source.press("Enter")
     expect(visible_detail(page)).to_be_visible()
     assert groups.evaluate_all(
         "els => els.map(el => [el.dataset.key, el.style.top, el.style.height])"

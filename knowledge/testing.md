@@ -162,7 +162,7 @@ The E-300 interaction regressions additionally cover the single global clear act
 
 [plan.md](plan.md) records the checked revision, execution scope and human acceptance.
 
-The interface plan of 2026-11-15 adds three browser checks. `test_phone_navigation.py` keeps every tab reachable below 700 pixels, `test_interface_text.py` keeps the middle dot out of every rendered view and asserts the provenance key of Bestand and Indizes, and `tests/test_72_interface_separators.py` scans the delivered sources. Whether a figure carries an explanatory sentence, whether a view stays empty, whether every number leads to its data and whether a colon or dash joins sentences rest on screenshot observation and the fresh-reader test, which no executable check covers yet.
+The interface plan of 2026-11-15 adds three browser checks. `test_phone_navigation.py` keeps all seven tabs visible without sideways scrolling below 700 pixels, `test_interface_text.py` keeps the middle dot out of every rendered view and asserts the provenance key of Bestand and Indizes, and `tests/test_72_interface_separators.py` scans the delivered sources. Whether a figure carries an explanatory sentence, whether a view stays empty, whether every number leads to its data and whether a colon or dash joins sentences rest on screenshot observation and the fresh-reader test, which no executable check covers yet.
 
 ## Checking forms and status
 

@@ -346,66 +346,37 @@ a:focus-visible {
   }
 }
 
-/* Below 700px the band cannot hold brand, tabs and info links side by side. The
-   whole bar scrolls instead of only the tab list, so the info links sit past
-   the tab overflow and stay reachable without a second row (Projektleitung,
-   2026-09-04). */
+/* Below 700px the band cannot hold brand, tabs and info links side by side, so
+   it takes two rows: brand and info links above, the seven tabs below across the
+   full width. Every tab stays visible without sideways scrolling; the earlier
+   scrolling bar left Korb and Verteilung past the edge, where a reader did not
+   find them (acceptance reader, 2026-12-09). */
 @media (max-width: 699px) {
   .topbar {
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 0;
   }
 
-  .topbar::-webkit-scrollbar {
-    height: 0;
-  }
-
-  /* The bar is the scroll container here. A shrinkable tab list with its own
-     overflow collapsed to a few pixels once the badge took its room, which left
-     phones without view navigation, so the list keeps its natural width. */
-  .topbar .tab-bar {
-    flex: 0 0 auto;
-    overflow: visible;
-  }
-
-  /* Shown by tabs.js while the bar can scroll further: an arrow on a fade at
-     the band's right edge, outside the scrolling box so it stays put. */
-  /* The element selector outranks the [data-tip] position rule of components.css. */
-  button.topbar__more {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 44px;
-    height: var(--brand-band-height);
-    border: 0;
-    padding: 0 var(--space-2) 0 var(--space-4);
-    text-align: end;
-    font-size: var(--text-xl);
-    color: var(--color-text-inverse);
-    background: linear-gradient(to right, transparent, var(--accent) 45%);
-    cursor: pointer;
-  }
-
-  button.topbar__more[hidden] {
-    display: none;
-  }
-
-  /* Whole-pixel lead width, so the tabs after it start on whole pixels and the
-     integer scroll offset can bring each fully into view. */
   .topbar__lead {
-    flex: 0 0 132px;
+    flex: 0 0 auto;
+    block-size: 40px;
   }
 
-  /* The status stays visible on phones, shortened so the tabs keep their room. */
+  /* The status stays visible on phones, shortened so the row keeps its room. */
   .topbar__badge-long {
     display: none;
   }
 
-  /* An auto margin measures against the visible box, not the scroll width, and
-     would pin the links inside it instead of letting them overflow. */
   .topbar__info {
-    margin-inline-start: 0;
+    block-size: 40px;
+    gap: var(--space-3);
+  }
+
+  .topbar .tab-bar {
+    order: 3;
+    flex: 1 0 100%;
+    overflow: visible;
   }
 }
 
