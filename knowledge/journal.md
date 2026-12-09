@@ -38,6 +38,11 @@ This section carries what the next session needs. Accepted future work lives in 
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
 
+### 2026-12-09 Third acceptance reading of `ui-variant-r2` with folded filter column
+
+- Found: a fresh reader did not accept. With the filter column folded, desktop views still exceed about 70 text elements (Bestand, Namen, Zeit, Verteilung clearly, Orte slightly), counted by the reader's own DOM count because `check_ui_density.cjs` in pruefansicht failed with MODULE_NOT_FOUND. The detail still shows the raw role label `AUFFUEHRUNGSORT` and a source-row reference (`Organisationsindex Zeile 20`, against E-285); role tooltips are generic or wrong for periods, institutions as senders and letter addresses; on phones Korb and Verteilung lie beyond the visible tab bar. Back navigation, start line, facets behind the Filter control, tab names and the detail without stacked boxes passed; all five scholar tasks were solvable.
+- Open: whether the work-profile text budget fits this research interface, given that folding the filter column did not bring the views within it.
+
 ### 2026-12-09 Phone tab repair shipped and detail head kept
 
 - Shipped: the repair of the collapsed phone tab list (`11db728`, branch `hotfix-phone-tabs`) now stands on `main` as `6e250ad` on the user's word; invariant tests and the Node suite passed before the push.
