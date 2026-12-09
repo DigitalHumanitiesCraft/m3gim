@@ -96,9 +96,10 @@ def _time_claim(literal: str, precision: int | None) -> dict:
         ("+1957-05-00T00:00:00Z", 10, "1957-05"),
         ("+1919-01-29T00:00:00Z", 11, "1919-01-29"),
         ("+1901-01-01T00:00:00Z", 11, "1901-01-01"),
-        # Coarser than year (decade, century): the year form is the shortest
-        # representation the model carries.
-        ("+1980-00-00T00:00:00Z", 8, "1980"),
+        # Coarser than year has no year form and is dropped: Elektra (Q731927)
+        # P577 is +2000 at century precision, the 20th century, not 2000.
+        ("+1980-00-00T00:00:00Z", 8, None),
+        ("+2000-00-00T00:00:00Z", 7, None),
         # Without a precision field no zero month and no zero day remains.
         ("+1841-00-00T00:00:00Z", None, "1841"),
     ],

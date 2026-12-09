@@ -190,7 +190,12 @@ def extract_claim_value(claim: dict) -> dict | str | None:
         clean = time_str.lstrip("+-").split("T")[0]
         precision = value.get("precision")
         if precision is not None:
-            if precision <= 9:
+            # Decade, century and millennium (8 and coarser) have no year form:
+            # Wikidata writes the 20th century as +2000, which would read as
+            # the year 2000 (Elektra P577). Drop such values instead.
+            if precision < 9:
+                return None
+            if precision == 9:
                 clean = clean[:4]
             elif precision == 10:
                 clean = clean[:7]
