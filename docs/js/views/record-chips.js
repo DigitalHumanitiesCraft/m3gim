@@ -12,6 +12,7 @@ import {
   entityName, asWikidataId, roleLabel, glossOf, roleIdOf,
 } from '../utils/format.js';
 import { formatDate } from '../utils/date-parser.js';
+import { readerNote, readerDate } from '../utils/reader-text.js';
 import { applyArchivFilter } from '../ui/router.js';
 import { REGISTER_ENTITY_TYPE, entityFacet } from '../data/entity-types.js';
 import { WIKIDATA_ICON_SVG, AGRELON_LABELS, roleClusterFor } from '../data/constants.js';
@@ -29,10 +30,16 @@ function facetClickFor(facet, name) {
   return facet && name ? () => applyArchivFilter(facet, name) : null;
 }
 
-/** Agent subnodes retain their recorded entity type when filtering. */
-export function agentChipEls(store, entities) {
+/**
+ * Agent subnodes retain their recorded entity type when filtering. A role the
+ * block title already names (`impliedRole`, the id of "erwähnt" in the
+ * Erwähnte-Personen block) is not repeated on every chip, because the repeated
+ * uppercase word read as a second heading (acceptance reader, 2026-12-09).
+ */
+export function agentChipEls(store, entities, impliedRole = null) {
   return entities.map(entity => buildRoleChip({
-    prefix: roleLabel(store, entity.role) || 'AGENT',
+    prefix: impliedRole && roleIdOf(entity.role) === impliedRole ? ''
+      : roleLabel(store, entity.role) || 'AGENT',
     gloss: glossOf(store, roleIdOf(entity.role)),
     value: entityName(entity, entity['@id'] || '?'),
     wikidata: asWikidataId(entity),
@@ -142,7 +149,7 @@ function dateText(annotation) {
  * model, because dispatch, receipt and departure carry place and date under one
  * term.
  */
-export function eventChipEls(store, events, locations, eventDatings) {
+export function eventChipEls(store, events, locations) {
   const chips = [];
   for (const ev of sortDatingsByDate(events)) {
     // An undated place statement shows the place alone; a dash for the absent
@@ -161,11 +168,6 @@ export function eventChipEls(store, events, locations, eventDatings) {
       onClick: ev.place ? chipClickFor('orte', ev.place) : null,
     }));
   }
-  // Auftritt view: the Auffuehrungen of a Spielzeit stand as a date list under
-  // their Spielzeit instead of as a chip each (Projektleitung, 2026-09-04).
-  const { seasons, rest } = groupPerformanceDatings(eventDatings);
-  for (const group of seasons) chips.push(seasonChipEl(store, group));
-  chips.push(...datingChipEls(store, rest));
   // Locations not already covered by an annotation chip.
   const eventPlaces = new Set(events.map(e => (e.place || '').toLowerCase()));
   for (const loc of locations) {
@@ -185,6 +187,48 @@ export function eventChipEls(store, events, locations, eventDatings) {
     }));
   }
   return chips;
+}
+
+/**
+ * Placeless datings of the record (publication, premiere, season, contract
+ * status) as their own block. They stood in Ort & Ereignis, where a
+ * publication date read as an event at a place (acceptance reader,
+ * 2026-12-09). The Auffuehrungen of a Spielzeit stand as a date list under
+ * their Spielzeit instead of as a chip each (Projektleitung, 2026-09-04).
+ */
+export function eventDatingChipEls(store, eventDatings) {
+  const { seasons, rest } = groupPerformanceDatings(eventDatings);
+  return [...seasons.map(group => seasonChipEl(store, group)), ...datingChipEls(store, rest)];
+}
+
+/**
+ * Dates named in the document as one compact list. The block title says that
+ * they are mentioned, so no chip repeats the role, and a note of a single date
+ * stays in that date's tooltip.
+ */
+export function mentionedDateEls(datings) {
+  const sorted = sortDatingsByDate(datings);
+  if (!sorted.length) return [];
+  const dateEls = [];
+  sorted.forEach((d, i) => {
+    if (i > 0) dateEls.push(', ');
+    dateEls.push(dateEl(d));
+  });
+  return [el('span', { className: 'chip chip--role-pair chip--c-datum chip--role-implied' },
+    el('span', { className: 'chip-wert chip-dates' }, ...dateEls))];
+}
+
+/** One date of a compact date row, its quality note in its own tooltip. */
+function dateEl(d) {
+  const text = dateText(d) || d.rawDate || '?';
+  const tip = qualityTipLines(d.qualityFlag, d.description).join('\n');
+  const props = { className: `chip-date${tip ? ' chip-date--annotated' : ''}` };
+  if (tip) {
+    props.tabindex = '0';
+    props['aria-label'] = [text, tip].join('. ');
+    props.dataset = { tip, tipWrap: '' };
+  }
+  return el('span', props, text);
 }
 
 /**
@@ -213,19 +257,12 @@ function seasonChipEl(store, { season, dates }) {
     qualityFlag: season.qualityFlag,
     note: season.description,
   });
+  // The date row is one chip, so a caveat on a single Auffuehrung has no own
+  // marker and joins that date's tooltip.
   const dateEls = [];
   dates.forEach((d, i) => {
     if (i > 0) dateEls.push(', ');
-    // The date row is one chip, so a caveat on a single Auffuehrung has no own
-    // marker and joins that date's tooltip.
-    const tip = qualityTipLines(d.qualityFlag, d.description).join('\n');
-    const props = { className: `chip-date${tip ? ' chip-date--annotated' : ''}` };
-    if (tip) {
-      props.tabindex = '0';
-      props['aria-label'] = [dateText(d) || d.rawDate || '?', tip].join('. ');
-      props.dataset = { tip, tipWrap: '' };
-    }
-    dateEls.push(el('span', props, dateText(d) || d.rawDate || '?'));
+    dateEls.push(dateEl(d));
   });
   const row = el('span', { className: 'chip chip--role-pair chip--c-ort' },
     el('span', { className: 'chip-rolle' }, (dates[0].roleLabel || 'AUFFÜHRUNG').toUpperCase()),
@@ -243,7 +280,7 @@ export function relationChipEls(relations) {
     const base = AGRELON_LABELS[r.type] || (r.type || '').replace(/^agrelon:Has/, '');
     const label = r.objectRoleLabel ? `${base}, ${r.objectRoleLabel}` : base;
     const validity = r.validityBegin
-      ? ` ${r.validityBegin}${r.validityEnd ? '–' + r.validityEnd : ''}`
+      ? ` ${readerDate(r.validityBegin)}${r.validityEnd ? '–' + readerDate(r.validityEnd) : ''}`
       : '';
     return buildRoleChip({
       prefix: label,
@@ -270,11 +307,19 @@ export function financeChipEls(entries) {
   });
 }
 
+/**
+ * Neutral details. A row without a recorded type takes its recorded role as
+ * the label ("erwähnt: Vertrag"), and only a row without either says Angabe;
+ * the former fallback "Angabe ohne Typ" was a cataloguing term. The role joins
+ * the note only where the type already labels the chip, and the reader gate
+ * drops a role that merely repeats the row kind.
+ */
 export function detailChipEls(entries) {
   return entries.map(entry => buildRoleChip({
-    prefix: entry.field || 'Angabe ohne Typ',
+    prefix: entry.field || entry.role || 'Angabe',
     value: entry.value === '' || entry.value == null ? 'Kein Wert erfasst' : String(entry.value),
-    note: [entry.role, entry.description].filter(Boolean).join(', ') || null,
+    note: [entry.field ? readerNote(entry.role) : null, readerNote(entry.description)]
+      .filter(Boolean).join(', ') || null,
   }));
 }
 
@@ -331,19 +376,20 @@ export function buildRoleChip({ prefix, value, cluster, wikidata, tip, onClick, 
   const childrenHaveTips = hasWikidata || hasQuality || Boolean(detailTip);
 
   const chipProps = {
-    className: `chip chip--role-pair chip--c-${cls}${onClick ? ' chip--clickable' : ''}${compact ? ' chip--compact' : ''}`,
+    // Without a prefix the block title names the role (chip--role-implied).
+    className: `chip chip--role-pair chip--c-${cls}${onClick ? ' chip--clickable' : ''}${compact ? ' chip--compact' : ''}${prefixUpper ? '' : ' chip--role-implied'}`,
   };
   if (tip && !childrenHaveTips && !onClick) chipProps.dataset = { tip };
 
   const valueProps = { className: 'chip-wert' };
   if (detailTip && !onClick) valueProps.dataset = { tip: detailTip, tipWrap: '' };
   const label = [
-    el('span', { className: 'chip-rolle' }, prefixUpper),
+    prefixUpper ? el('span', { className: 'chip-rolle' }, prefixUpper) : null,
     el('span', valueProps, value || '—'),
-  ];
+  ].filter(Boolean);
   const parts = onClick ? [el('button', {
     type: 'button', className: 'chip-action',
-    'aria-label': `${prefixUpper}: ${typeof value === 'string' ? value : value?.textContent || '—'} ${action === 'filter' ? 'als Filter setzen' : 'öffnen'}`,
+    'aria-label': `${prefixUpper ? prefixUpper + ': ' : ''}${typeof value === 'string' ? value : value?.textContent || '—'} ${action === 'filter' ? 'als Filter setzen' : 'öffnen'}`,
     dataset: { action, tip: [tip, detailTip].filter(Boolean).join('\n'), tipWrap: '' },
     onClick: event => { event.stopPropagation(); onClick(event); },
   }, ...label, el('span', {

@@ -46,7 +46,7 @@ export function filterStrip(inventories, localChips, { provenanceLegend = false 
     if (deviating.has('zeitfenster') && Array.isArray(filter.zeitfenster)) {
       const [von, bis] = filter.zeitfenster;
       element.appendChild(stripGroup('Zeitraum',
-        [removeChip(`Zeitraum: ${von}–${bis}`, () => setFilter({ zeitfenster: null }))]));
+        [removeChip(`Zeitraum: ${von === bis ? von : `${von}–${bis}`}`, () => setFilter({ zeitfenster: null }))]));
     }
     const q = (filter.search || '').trim();
     if (deviating.has('search') && q) {
@@ -133,9 +133,9 @@ function emptyHint() {
     dataset: { tip: 'Die gemeinsame Suche und die linke Filterspalte wählen Dokumente aus.', tipWrap: '', tipPos: 'bottom-left' },
     html: FILTER_GLYPH,
   }, el('span', { className: 'filter-strip__empty-long' },
-    'Teilnachlass der Mezzosopranistin Ira Malaniuk, alle Dokumente. Suchen oder filtern.'),
+    'Teilnachlass der Mezzosopranistin Ira Malaniuk, alle Dokumente, nach Konvoluten (archivischen Mappen) geordnet. Suchen oder filtern.'),
   el('span', { className: 'filter-strip__empty-short', 'aria-hidden': 'true' },
-    'Teilnachlass Ira Malaniuk'));
+    'Nachlass Ira Malaniuk durchsuchen'));
 }
 
 const FILTER_GLYPH = '<svg class="filter-strip__empty-icon" width="14" height="14"'
@@ -178,7 +178,7 @@ function provenanceKey() {
   // The leading word marks the row as a key, a first reader took it for a switch.
   return el('ul', { className: 'provenance-key', 'aria-label': 'Herkunft der Angaben' },
     el('li', { className: 'provenance-key__label', 'aria-hidden': 'true' }, 'Herkunft'),
-    item('Angaben ohne Zeichen stehen so in der Quellzeile der Erfassung.', 'Quelle'),
+    item('Angaben ohne Zeichen stehen so in der Erschließung des Archivs.', 'Quelle'),
     item('Gepunktet unterstrichene Angaben stammen aus einem Index, aus Wikidata oder sind abgeleitet. Ihr Tooltip nennt die Herkunft.',
       el('span', { className: 'mark-derived' }, 'ergänzt')),
     item('Das grüne Zeichen führt zum geprüften Wikidata-Eintrag derselben Entität.',

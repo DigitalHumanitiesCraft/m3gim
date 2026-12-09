@@ -277,7 +277,7 @@ function buildSpanCell(entry) {
   return el('span', {
     className: 'idx-item__span mark-derived',
     dataset: {
-      tip: 'ergänzt: erstes und letztes datierte Dokument dieses Eintrags im Schnitt. '
+      tip: 'ergänzt: erstes und letztes datiertes Dokument dieses Eintrags im Schnitt. '
         + 'Undatierte Belege bleiben außen vor.',
       tipWrap: '',
     },

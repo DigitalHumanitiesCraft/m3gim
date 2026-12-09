@@ -137,7 +137,9 @@ def render_findings() -> tuple[dict, list[str]]:
                 findings.append(f"Verlinkter Basisrecord ohne Detailwerte: {expected['id']}")
             chips = detail.locator(".inline-detail__chips .chip--role-pair")
             chip_parts = chips.evaluate_all("""nodes => nodes.map(node => ({
-              role: (node.querySelector('.chip-rolle')?.textContent || '').trim(),
+              // A chip without prefix stands in a block whose title names the role.
+              role: node.classList.contains('chip--role-implied')
+                ? '(Blocktitel)' : (node.querySelector('.chip-rolle')?.textContent || '').trim(),
               value: (node.querySelector('.chip-wert')?.textContent || '').trim(),
             }))""")
             blank = [part for part in chip_parts if not part["role"] or not part["value"]]

@@ -739,7 +739,7 @@ def main() -> int:
             tip = hint.get_attribute("data-tip") if hint.count() else ""
             glyph = page.locator('#tab-bestand .filter-strip__empty svg').count()
             is_button = page.locator('#tab-bestand button.filter-strip__empty').count()
-            if (hint.count() == 1 and chips == 0 and text.strip() == "Teilnachlass der Mezzosopranistin Ira Malaniuk, alle Dokumente. Suchen oder filtern."
+            if (hint.count() == 1 and chips == 0 and text.strip() == "Teilnachlass der Mezzosopranistin Ira Malaniuk, alle Dokumente, nach Konvoluten (archivischen Mappen) geordnet. Suchen oder filtern."
                     and glyph == 1 and tip and is_button == 0):
                 results.append(("OK", "bestand:filterstreifen-leer      ",
                                 "Platzhalter mit Zeichen und Tooltip, kein Knopf"))

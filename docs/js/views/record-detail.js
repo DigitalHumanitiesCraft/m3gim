@@ -16,7 +16,8 @@ import { formatLanguage, korbIcon, korbTip, familyOfBlock } from '../data/consta
 import { partitionRecord, qualityTipLines, pageNeighbours } from './record-detail-data.js';
 import {
   agentChipEls, workChipEls, performanceChipEls, eventChipEls,
-  relationChipEls, financeChipEls, detailChipEls, datingChipEls, QUALITY_ICON_SVG,
+  relationChipEls, financeChipEls, detailChipEls, eventDatingChipEls, mentionedDateEls,
+  QUALITY_ICON_SVG,
 } from './record-chips.js';
 
 /**
@@ -103,7 +104,7 @@ export function buildInlineDetail(record, store, paging = {}) {
   const blocks = buildRecordBlocks(record, store);
   const byKey = new Map(blocks.map(b => [b.key, b]));
   const ORDER = [
-    'produktion', 'mitwirkende', 'institutionen', 'werk', 'auffuehrungen', 'ort',
+    'produktion', 'mitwirkende', 'institutionen', 'werk', 'auffuehrungen', 'ort', 'daten',
     'genannte-daten', 'erwaehnt', 'weitere', 'beziehungen', 'finanzen', 'weitere-angaben',
   ];
   const body = el('div', { className: 'inline-detail__body' });
@@ -255,8 +256,12 @@ const ADMIN_FIELDS = [
 export function renderFoot(record) {
   const foot = el('div', { className: 'inline-detail__foot' });
 
+  // About half of the records carry no processing status. The foot stays and
+  // says so, because a foot present on one record and absent on the next read
+  // as a rendering fault (acceptance reader, 2026-12-09, NIM_005 17).
   const admin = ADMIN_FIELDS
-    .map(([key, label]) => [label, STATUS_LABELS[record[key]] || record[key]])
+    .map(([key, label]) => [label, STATUS_LABELS[record[key]] || record[key]
+      || (key === 'm3gim-ontology:processingStatus' ? 'nicht erfasst' : null)])
     .filter(([, value]) => value);
   if (admin.length) {
     const details = el('details', { className: 'inline-detail__admin' },
@@ -273,6 +278,9 @@ export function renderFoot(record) {
 
   return foot.childNodes.length ? foot : null;
 }
+
+// The role a person in the Erwähnte-Personen block carries; the title says it.
+const MENTIONED_ROLE = 'm3gim-vocab:mentioned';
 
 /**
  * Ordered non-empty blocks { key, title, family, chips } built from the
@@ -296,9 +304,10 @@ export function buildRecordBlocks(record, store) {
   push('institutionen', 'Institutionen', agentChipEls(store, bucket.institutionen));
   push('werk', 'Werk & Repertoire', workChipEls(works, performanceRoles, store));
   push('auffuehrungen', 'Datierte Werk- und Rollenangaben', performanceChipEls(performances));
-  push('ort', 'Ort & Ereignis', eventChipEls(store, events, locations, eventDatings));
-  push('genannte-daten', 'Im Dokument genannte Daten', datingChipEls(store, mentionedDatings));
-  push('erwaehnt', 'Erwähnt', agentChipEls(store, bucket.erwaehnt));
+  push('ort', 'Ort & Ereignis', eventChipEls(store, events, locations));
+  push('daten', 'Datierungen', eventDatingChipEls(store, eventDatings));
+  push('genannte-daten', 'Im Dokument genannte Daten', mentionedDateEls(mentionedDatings));
+  push('erwaehnt', 'Erwähnte Personen', agentChipEls(store, bucket.erwaehnt, MENTIONED_ROLE));
   push('weitere', 'Weitere', agentChipEls(store, bucket.weitere));
   push('beziehungen', 'Beziehungen', relationChipEls(agentRelations));
   push('finanzen', 'Finanzen', financeChipEls(finances));

@@ -64,7 +64,7 @@ const LINK_TYPES = Object.freeze([
   ['finanz', 'Finanzen'], ['ensemble', 'Ensemble'],
   ['aktivität', 'Aktivität'], ['dokument', 'Dokumentangabe'],
   ['datum, werk', 'Datum, Werk'], ['ort, datum', 'Ort, Datum'],
-  ['angabe', 'Angabe ohne Typ'],
+  ['angabe', 'Sonstige Angabe'],
 ]);
 
 /** Agent and subject classes to their link type. */

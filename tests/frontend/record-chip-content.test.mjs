@@ -84,8 +84,8 @@ test('nodeTipLines: Quellfelder zuerst, Wikidata-Ergaenzung unter ihrer Marke', 
   assert.deepEqual(lines, [
     'Indexnotiz: Regisseur',
     'Beruf: Bühnenregisseur, Komponist',
-    'Geburt: 1917-01-05, Bayreuth',
-    'Tod: 1966-10-17, München',
+    'Geburt: 5. Jänner 1917, Bayreuth',
+    'Tod: 17. Oktober 1966, München',
   ]);
 });
 
@@ -141,7 +141,7 @@ test('Datenstand: NIM_004 10 zeigt jedes modellierte Feld seiner Knoten', async 
   const workLines = nodeTipLines(tristan);
   assert.ok(workLines.includes('Partie: Brangäne'));
   assert.ok(workLines.includes('Gattung: Oper'));
-  assert.ok(workLines.includes('Uraufführung: 1865-06-10'));
+  assert.ok(workLines.includes('Uraufführung: 10. Juni 1865'));
   assert.equal(tristan.role['skos:prefLabel'], 'premiere',
     'die Rolle des Werks traegt das Chip-Praefix');
 
@@ -155,8 +155,9 @@ test('qualityTipLines: Flag und Anmerkung woertlich, jedes fuer sich', () => {
   assert.deepEqual(qualityTipLines('rolle-unsicher', null), ['Datenqualität: rolle-unsicher']);
   assert.deepEqual(qualityTipLines(null, 'Vertrag nicht eingehalten'),
     ['Anmerkung: Vertrag nicht eingehalten']);
+  // A working marker such as "sic!" stays in data and exports, not in the tip.
   assert.deepEqual(qualityTipLines('vorname-fehlt', 'sic!'),
-    ['Datenqualität: vorname-fehlt', 'Anmerkung: sic!']);
+    ['Datenqualität: vorname-fehlt']);
   assert.deepEqual(qualityTipLines(null, null), []);
 });
 

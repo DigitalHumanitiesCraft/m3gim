@@ -10,6 +10,7 @@ import { ensureArray, roleToken, asWikidataId } from '../utils/format.js';
 import { extractXlsxSource, propertySources, compactPropertySource } from '../utils/provenance.js';
 import { sectionForRole, DATING_SCOPE } from '../data/constants.js';
 import { datingsOf, datingsByScope } from '../data/loader.js';
+import { readerNote, readerIndexNote, readerDate } from '../utils/reader-text.js';
 
 // Agents already visible through an AgRelOn relation are suppressed in their
 // origin bucket so the same agent is not shown in two sections. Only roles
@@ -40,6 +41,38 @@ function firstVoiceType(store, stageRoleRefs) {
 }
 
 /**
+ * One chip per entity and role. A list such as a Taetigkeitsliste records the
+ * same work or institution once per engagement row, and each row stays a
+ * separate witness in the data and the exports; the detail names the entity
+ * once in each role (acceptance reader, 2026-12-09: Les Noces three times,
+ * Nordwestdeutscher Rundfunk four times).
+ */
+function distinctMentions(nodes) {
+  const seen = new Set();
+  return nodes.filter(node => {
+    const key = [
+      node['@type'] || '',
+      asWikidataId(node) || String(node.name || node['skos:prefLabel'] || node['@id'] || '').trim().toLowerCase(),
+      roleToken(node.role) || '',
+    ].join('|');
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/** Keep the first of several entries with the same key parts. */
+function distinctBy(list, keyParts) {
+  const seen = new Set();
+  return list.filter(item => {
+    const key = JSON.stringify(keyParts(item));
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/**
  * Partition a record into its functional parts, dom-free and therefore
  * unit-testable: the agent buckets with AgRelOn dedup plus the raw work,
  * annotation, location, relation and finance lists. buildRecordBlocks turns
@@ -49,7 +82,7 @@ export function partitionRecord(record, store) {
   const recordId = record['@id'];
   const allAgents = ensureArray(record['m3gim-ontology:hasAssociatedAgent']);
   const subjects = ensureArray(record['rico:hasOrHadSubject']);
-  const works = subjects.filter(s => s['@type'] === 'm3gim-ontology:MusicalWork' || s['@type'] === 'm3gim-ontology:FramingEvent');
+  const works = distinctMentions(subjects.filter(s => s['@type'] === 'm3gim-ontology:MusicalWork' || s['@type'] === 'm3gim-ontology:FramingEvent'));
   const mentionedPersons = subjects.filter(s => s['@type'] === 'rico:Person');
   // Resolve the referenced Performance entities (E-96, replaced the former
   // hasPerformanceRole attribute). The individual Performance nodes are
@@ -152,10 +185,19 @@ export function partitionRecord(record, store) {
     bucket[section].push(a);
   }
   for (const p of mentionedPersons) bucket.erwaehnt.push(p);
+  for (const key of Object.keys(bucket)) bucket[key] = distinctMentions(bucket[key]);
 
+  // The same rule for the other repeated rows of a list: one chip per place
+  // and role, per stage part and per neutral detail with identical content.
   return {
-    bucket, works, performanceRoles, performances, events, locations,
-    agentRelations, finances, details, mentionedDatings, eventDatings,
+    bucket, works,
+    performanceRoles: distinctBy(performanceRoles, r => [r.name, r.description, (r.performers || []).join(';')]),
+    performances,
+    events: distinctBy(events, e => [e.roleId || e.roleLabel, e.place, e.rawDate || e.date, e.description]),
+    locations: distinctMentions(locations),
+    agentRelations, finances,
+    details: distinctBy(details, d => [d.field, d.value, d.role, d.description]),
+    mentionedDatings, eventDatings,
   };
 }
 
@@ -298,17 +340,19 @@ export function workComposer(work) {
   return work.composer || work.komponist || work['m3gim-ontology:composer'] || '';
 }
 
-/** "Label: Wert" from a node field, arrays joined; null when the field is absent. */
-function fieldLine(node, key, label) {
+/** "Label: Wert" from a node field, arrays joined; null when the field is absent.
+ *  `read` is the reader-text gate the value passes (utils/reader-text.js). */
+function fieldLine(node, key, label, read = v => v) {
   const raw = node[key];
   if (raw === undefined || raw === null || raw === '') return null;
-  const value = Array.isArray(raw) ? raw.filter(Boolean).join(', ') : String(raw);
+  const value = (Array.isArray(raw) ? raw : [raw])
+    .map(v => (v == null ? '' : read(String(v)))).filter(Boolean).join(', ');
   return value ? `${label}: ${value}` : null;
 }
 
 /** Date and place of a life event as one line, either half alone as well. */
 function lifeEventLine(node, dateKey, placeKey, label) {
-  const parts = [node[dateKey], node[placeKey]].filter(Boolean).map(String);
+  const parts = [readerDate(node[dateKey]), node[placeKey]].filter(Boolean).map(String);
   return parts.length ? `${label}: ${parts.join(', ')}` : null;
 }
 
@@ -338,8 +382,8 @@ const RAW_ID = /^(wd:)?Q\d+$/;
 export function nodeTipLines(node) {
   if (!node || typeof node !== 'object') return [];
   const lines = [
-    fieldLine(node, 'rico:generalDescription', 'Anmerkung'),
-    fieldLine(node, 'm3gim-ontology:indexNote', 'Indexnotiz'),
+    fieldLine(node, 'rico:generalDescription', 'Anmerkung', readerNote),
+    fieldLine(node, 'm3gim-ontology:indexNote', 'Indexnotiz', readerIndexNote),
     fieldLine(node, 'm3gim-ontology:sungPart', 'Partie'),
     fieldLine(node, 'm3gim-ontology:lifespan', 'Lebensdaten'),
     fieldLine(node, 'm3gim-ontology:headquarters', 'Sitz'),
@@ -352,9 +396,9 @@ export function nodeTipLines(node) {
     lifeEventLine(node, 'schema:deathDate', 'schema:deathPlace', 'Tod'),
     fieldLine(node, 'm3gim-ontology:wdComposer', 'Komponist'),
     fieldLine(node, 'm3gim-ontology:wdGenre', 'Gattung'),
-    fieldLine(node, 'm3gim-ontology:wdPremiereDate', 'Uraufführung'),
-    fieldLine(node, 'm3gim-ontology:wdPublicationDate', 'Publikationsdatum'),
-    fieldLine(node, 'm3gim-ontology:wdInception', 'Gegründet'),
+    fieldLine(node, 'm3gim-ontology:wdPremiereDate', 'Uraufführung', readerDate),
+    fieldLine(node, 'm3gim-ontology:wdPublicationDate', 'Publikationsdatum', readerDate),
+    fieldLine(node, 'm3gim-ontology:wdInception', 'Gegründet', readerDate),
     fieldLine(node, 'm3gim-ontology:wdLocation', 'Sitz'),
     fieldLine(node, 'm3gim-ontology:country', 'Land'),
     coordinateLine(node),
@@ -385,8 +429,9 @@ export function nodeTipLines(node) {
  */
 export function qualityTipLines(flag, note) {
   const lines = [];
+  const readable = readerNote(note);
   if (flag) lines.push(`Datenqualität: ${flag}`);
-  if (note) lines.push(`Anmerkung: ${note}`);
+  if (readable) lines.push(`Anmerkung: ${readable}`);
   return lines;
 }
 
