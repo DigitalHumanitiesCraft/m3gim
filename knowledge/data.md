@@ -7,7 +7,7 @@ status: complete
 language: en
 version: 0.9
 created: 2026-02-19
-updated: 2026-09-09
+updated: 2026-12-09
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -79,7 +79,7 @@ Cataloguing is selective and unfinished. Title and document type are the best co
 
 The authoritative source format is the CSV export of the spreadsheet. The reason is that the XLSX export converts date, folio and bundling columns into cell types and thereby invents precision the recording does not carry, a bare month becoming the first of that month and a year-less entry becoming a calendar date of the export year (E-152). The CSV export passes the recorded text through unchanged.
 
-The link table lives as one CSV per sheet under `data/google-spreadsheet/verknuepfungen/`, currently nine box exports plus the value list `Typ-Rolle.csv`. File names carry the sheet label with an underscore, `Box_1.csv` and so on, while the sheet name in the provenance keeps the spelling of the source, `Box 1`. An incomplete or scaffolding row remains in its raw box export; the source-fidelity guard above prevents it from creating an apparent statement or enlarging the linked document basis. The object table is a CSV as well, `M3GIM-Objekte.csv`, beside the workbook. Ordinary production requires these CSV exports. The four index tables stay XLSX, because they hold no endangered column.
+The link table lives as one CSV per sheet under `data/google-spreadsheet/verknuepfungen/`, one export per box sheet plus the value list `Typ-Rolle.csv`. File names carry the sheet label with an underscore, `Box_1.csv` and so on, while the sheet name in the provenance keeps the spelling of the source, `Box 1`. An incomplete or scaffolding row remains in its raw box export; the source-fidelity guard above prevents it from creating an apparent statement or enlarging the linked document basis. The object table is a CSV as well, `M3GIM-Objekte.csv`, beside the workbook. Ordinary production requires these CSV exports. The four index tables stay XLSX, because they hold no endangered column.
 
 `resolve_verknuepfungen_source` takes every `Box_*.csv` in that directory. A missing required source stops production with an explicit error. Any legacy XLSX reader is a compatibility path, not an equivalent production input.
 
@@ -137,7 +137,7 @@ A value of the form `YYYY-MM-DD 00:00:00`, including the `T` separator variant, 
 
 The notation decides the representation. A complete or partial ISO date becomes a date property, and a range keeps both boundaries and their precision. A bracket or question-mark uncertainty such as `1957-[05-27?]` remains an annotation value. A free-text beginning such as `ab …` or `seit …` retains its wording and inclusive beginning. No qualifier is replaced by one with a different meaning.
 
-Complete dates must also be possible calendar dates, and month values must be in range. Regular validation reports violations at the source cell; it does not infer a corrected date. The three current impossible complete link dates remain editorial findings and retain their strict source-fix test.
+Complete dates must also be possible calendar dates, and month values must be in range. Regular validation reports violations at the source cell; it does not infer a corrected date. The impossible complete link dates of the current export remain editorial findings of the validation report and retain their strict source-fix test.
 
 The object table carries a separate column for dating evidence with the values `aus_dokument`, `erschlossen`, `extern` and `unbekannt`. Its recorded category is serialized as `datingEvidence`; a missing category remains missing ([data-model.md](data-model.md) § Meta-statements and provenance).
 

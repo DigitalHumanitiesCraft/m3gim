@@ -7,10 +7,10 @@ status: complete
 language: de
 version: 0.9
 created: 2026-09-05
-updated: 2026-09-08
+updated: 2026-12-09
 authors: [Christopher Pollin]
 generated-with: Codex
-related: [data.md, data-model.md]
+related: [data, data-model]
 ---
 
 # Erfassungsrichtlinie
@@ -19,7 +19,7 @@ related: [data.md, data-model.md]
 
 Diese Richtlinie beschreibt die Konventionen des Erschließungsteams für Tabellenfelder, Namen, Unsicherheit und Quellenbezug. [data.md](data.md) dokumentiert das tatsächlich eingelesene Material und seine Abweichungen; [data-model.md](data-model.md) beschreibt die formale Abbildung.
 
-Maßgeblich sind die Rollenwerte und Datumsformen in [data.md](data.md), einschließlich der Werte für `datierungsevidenz`. Offene Änderungen an Erfassung und Modell stehen in [specification.md](specification.md) § Open decisions.
+Maßgeblich sind die Rollenwerte der Auswahllisten in `Typ-Rolle.csv` und die Datumsformen in [data.md](data.md), einschließlich der Werte für `datierungsevidenz`. Offene Änderungen an Erfassung und Modell stehen in [specification.md](specification.md) § Open decisions.
 
 Der aktive Import liest die bestehende Verknüpfungstabelle mit `typ`, `name`, `rolle`, `anmerkung` und der optionalen Spalte `datenpunkt_id` beziehungsweise `data_id`. Das Long-Format mit zweistufiger `aktivitaet_id` ist als Migration vorbereitet (E-125, E-127, E-128), wird jedoch noch nicht von der Pipeline verarbeitet. Der Stand in `data/migration/M3GIM-Verknuepfungen-v2.xlsx` enthält ein Vokabular-Glossar und das kuratierte Beispiel 7_29; die übrige Aktivitätszuordnung erfordert Quellenprüfung. Die formale Zielbeschreibung steht in [data-model.md](data-model.md) § Target model v2. Eine Umstellung der laufenden Erfassung ist damit noch nicht belegt.
 
@@ -89,7 +89,7 @@ Der Titel ist eine Beschreibung des Objekts, kein Zitat aus der Quelle, und wird
 
 Pro Verknüpfung wird eine Zeile in der Verknüpfungstabelle angelegt, mehrere Personen kommen nicht in eine Zeile. Eine Brief-Verknüpfung mit zwei Beteiligten ergibt also zwei Zeilen, eine je Person mit ihrer Rolle.
 
-Das Feld `typ` wird immer zuerst gewählt, es bestimmt, welche Rollen verfügbar sind. Rollennamen werden kleingeschrieben erfasst, Geschlechtssuffixe wie `:in` werden bei der Verarbeitung vereinheitlicht. Welche Rolle zu welchem Verknüpfungstyp gehört, führt das Rollenvokabular in [data.md](data.md) § Role values nach Zieltyp gegliedert.
+Das Feld `typ` wird immer zuerst gewählt, es bestimmt, welche Rollen verfügbar sind. Rollennamen werden kleingeschrieben erfasst, Geschlechtssuffixe wie `:in` werden bei der Verarbeitung vereinheitlicht. Welche Rolle zu welchem Verknüpfungstyp gehört, legt die Werteliste `Typ-Rolle.csv` der Auswahllisten fest, siehe [data.md](data.md) § Role values.
 
 Beim Werk steht `aufführung` für die eigenständige Aufführung eines Werkes und `gastspiel` für die in der Quelle ausdrücklich als Gastspiel bezeichnete Aufführung mit festem Ensemble. Eine Gruppe von mehr als zwei musizierenden Personen wird über den Typ `ensemble` erfasst. Eine Bühnenrolle wird zusammen mit ihrer interpretierenden Person geführt.
 
@@ -105,15 +105,15 @@ Auswahllisten gelten für die gesamte betreffende Spalte. Neue Werte müssen auc
 
 #### Ereignisse
 
-Ereignisse werden direkt in der Verknüpfungstabelle erfasst, nicht in einem eigenen Index. Als Ereignis gelten die Festspiele und vergleichbare Rahmenveranstaltungen.
+Ereignisse werden direkt in der Verknüpfungstabelle erfasst, nicht in einem eigenen Index. Als Ereignis gelten die Festspiele und vergleichbare Rahmenveranstaltungen. Die Verknüpfungstabelle hat keine eigene Datumsspalte. Ein Datum steht in einer eigenen Zeile mit dem Typ `datum` und dem Datum im Feld `name`.
 
-| archivsignatur | typ | name | rolle | datum |
-|---|---|---|---|---|
-| UAKUG/NIM_028 | ereignis | Münchner Sommerfestspiele 1958 | rahmenveranstaltung | 1958-08-10/1958-09-09 |
+| archivsignatur | typ | name | rolle |
+|---|---|---|---|
+| UAKUG/NIM_028 | ereignis | Münchner Sommerfestspiele 1958 | rahmenveranstaltung |
 
 #### Details der dritten Schicht
 
-Der aktuelle Export führt Finanzangaben über `einnahmen, währung`, `ausgaben, währung` und `summe, währung` sowie ihre akzeptierten Unterstrichvarianten. Der Betrag und seine ursprüngliche Schreibweise bleiben nachvollziehbar. Einnahmen und Ausgaben beziehen sich auf Ira Malaniuk. Historische Währungsangaben werden quellentreu geführt; Parsing und bestehende Defaults beschreibt [data-model.md](data-model.md) § Financial layer.
+Der aktuelle Export führt Finanzangaben über `einnahmen, währung`, `ausgaben, währung` und `summe, währung` sowie ihre akzeptierten Unterstrichvarianten. Der Betrag und seine ursprüngliche Schreibweise bleiben nachvollziehbar. Einnahmen und Ausgaben beziehen sich auf Ira Malaniuk. Historische Währungsangaben werden quellentreu geführt. Eine fehlende Währung bleibt leer, weil die Pipeline keine Währung ergänzt; das Parsing beschreibt [data-model.md](data-model.md) § Financial layer.
 
 Der früher vorgeschlagene Typ `detail` wird im aktuellen Export nicht verwendet. Sein verbliebener Pipeline-Zweig interpretiert Felder anders als die Finanz-Komposita. Diese Konvention muss vor einer Verwendung mit dem Erschließungsteam geklärt werden. Vertragsbemerkungen wie `Vertrag nicht eingehalten` bleiben im Anmerkungsfeld; strukturierter Vertragsstatus und Realisierung sind offene Modellfragen.
 
@@ -143,7 +143,7 @@ Gleichnamige Entitäten werden über die Zusatzfelder unterschieden, also Lebens
 
 Ein leeres Feld bedeutet, dass die Angabe in dieser Quelle nicht ermittelbar ist, nicht dass sie vergessen wurde.
 
-Der Bearbeitungsfortschritt wird im Feld `erfassungsstatus` der Objekttabelle festgehalten. Die Werte dieser Erfassungsrichtlinie und ihr Verhältnis zum Pipeline-System stehen in [data.md](data.md) § Processing status.
+Der Bearbeitungsfortschritt wird im Feld `Bearbeitungsstand` der Objekttabelle festgehalten. Die Werte dieser Erfassungsrichtlinie und ihr Verhältnis zum Pipeline-System stehen in [data.md](data.md) § Processing status.
 
 Ein unsicheres Datum wird über die Qualifier `circa:`, `vor:` und `nach:` markiert. Eine unsichere Personenidentifikation wird mit dem ermittelten Namen erfasst, die Unsicherheit kommt in das Anmerkungsfeld.
 

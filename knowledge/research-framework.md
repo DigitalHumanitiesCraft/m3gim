@@ -3,11 +3,11 @@ title: Research Framework
 project:
   name: M³GIM
   repository: https://github.com/DigitalHumanitiesCraft/m3gim
-status: reviewed
+status: complete
 language: en
 version: 0.9
 created: 2026-02-19
-updated: 2026-09-08
+updated: 2026-12-09
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -76,7 +76,7 @@ The Ukrainian Austrian mezzo-soprano Ira Malaniuk (1919 to 2009) is the concrete
 | 1970 to 2000 | Graz | Professor of song interpretation at the KUG |
 | 2009 | Zirl (Tyrol) | Died |
 
-The Bayreuth span 1951 to 1958 comes from the project's secondary-literature synthesis and describes a guest-performance series. The current corpus also contains Bayreuth mentions in the 1954 document cut, documented by task sample T4 in [plan.md](plan.md). Those mentions require source-level interpretation and do not by themselves establish an appearance at Bayreuth in 1954. Coverage must be assessed for each period and source; the earlier blanket claim of a 1954 to 1958 cataloguing gap is unsupported. The Chronik carries the literature span as separately labelled editorial context.
+The Bayreuth span 1951 to 1958 comes from the project's secondary-literature synthesis and describes a guest-performance series. The current corpus also contains Bayreuth mentions in the 1954 document cut, documented by task sample T4 in [plan.md](plan.md). Those mentions require source-level interpretation and do not by themselves establish an appearance at Bayreuth in 1954. Coverage must be assessed for each period and source, and no blanket cataloguing gap for 1954 to 1958 is established. The literature span stays in this document; under E-301 the Chronik shows source dates only and carries no editorial phases.
 
 International guest appearances include the Teatro Colón in Buenos Aires, the Royal Opera House in London, the Scala in Milan, Lisbon and Paris.
 
@@ -165,7 +165,7 @@ The seven epics in [specification.md](specification.md) connect the research que
 
 | Question | Research questions |
 |---|---|
-| Where did Malaniuk perform? | FF1, FF4 |
+| Which places does the estate attest? | FF1, FF4 |
 | Which stage parts did she sing? | FF2, FF3 |
 | Where did she sing what, when, and for which house? | FF1, FF2, FF3 |
 | In which ways was she mobile? | FF1, FF4 |

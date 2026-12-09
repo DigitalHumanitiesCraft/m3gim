@@ -7,7 +7,7 @@ status: complete
 language: en
 version: 0.9
 created: 2026-02-19
-updated: 2026-11-15
+updated: 2026-12-09
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -67,7 +67,7 @@ The quality snapshot computes its figures from the dataset and reconciliation ou
 | `export-wikidata-csv.py` | Lookup CSVs from the reconciliation file for import into the spreadsheet |
 | `propose-links.py` | Link proposals from the object titles against the four indexes, in the column shape of the link table. Assigns no role and resolves no ambiguous title position (E-147). Writes `data/reports/link-proposals.md` |
 | `scout-coverage.py` | Read-only measurement of the data coverage of a place focus before a view is built on it |
-| `assemble-verknuepfungen.py` | Reassembles the per-box CSV exports into one workbook. The loader reads a workbook only when its file path is passed directly, so the script serves archived comparisons and is proposed for removal in [journal.md](journal.md) § Open |
+| `assemble-verknuepfungen.py` | Reassembles the per-box CSV exports into one workbook. The loader reads a workbook only when its file path is passed directly, so the script serves archived comparisons only |
 | `build-social-images.py` | Open Graph image and PNG favicons into `docs/img/` from the accent token. Needs Pillow, which no requirements file carries |
 | `backup.py` | Unchanged snapshot of a raw Drive export into the gitignored `data/backup/` |
 | `check-doc-split.py` | Content preservation when a knowledge document is split or merged |
@@ -97,7 +97,7 @@ The three path variables are resolved once in `scripts/_common.py` and imported 
 
 `data/output/` holds the dataset and the two Wikidata files, all three versioned so a normal clone can run and compare. `docs/data/` holds the published copy of the dataset and, beside it, the world geometry `geo/countries-110m.geo.json`, which no pipeline step produces. `m3gim.jsonld` is the only archival data source of the frontend. Under `data/reports/` three classes live side by side, the permanent curation evidence of the authority alignment, the finding registers of the operational error management, and the reports a run regenerates, of which the exploration, validation, link-proposal and cataloguing reports are gitignored.
 
-Dataset and consuming frontend changes must be published as a compatible revision. An earlier staggered publication broke the frontend until its consumer changes arrived. Publication therefore verifies the shipped data copy and consumers together.
+Dataset and consuming frontend changes are published as one compatible revision, so publication verifies the shipped data copy and its consumers together.
 
 Identical source data yield identical artefacts with two exceptions. `transform.py` writes the run date as `m3gim-ontology:exportDate`, and the generated Markdown reports carry their generation time in the head. A rerun from an unchanged source therefore shows exactly those lines in `git diff` and nothing else. `tests/test_10_determinismus.py` holds the property by running the transformation twice and removing the export date before the comparison.
 
@@ -118,8 +118,6 @@ Vanilla JavaScript with ES modules, no build step (E-03), no framework (E-01), d
 The application head contains a generated import map for every module under `docs/js/` (E-298). A deterministic digest of their paths and text versions all module URLs and the `start.js` entry together. The map applies to static and dynamic imports and retains one shared module instance for filter and store state. Relative addresses also work under the Pages repository prefix. After JavaScript edits, `scripts/sync-site-html.py` refreshes the map; its read-only check detects stale versions. Line-ending normalization keeps the generated head stable across Windows and Unix checkouts. This prevents fresh HTML from importing incompatible dependencies retained in the browser's HTTP cache.
 
 ### Module layout
-
-The Bestand table synchronizes an open detail cell's span with the visible column headings after row rendering and when its host resizes. The view disconnects its previous resize observer before mounting another table. This preserves title width when responsive styles hide columns (E-302).
 
 Every view follows the same cut. The orchestrator holds the view-local state, builds the sidebar and draws. The data layer beside it is free of DOM and D3 and therefore checkable with Node unit tests, and where the drawing grows it lives in a module of its own.
 
@@ -210,7 +208,7 @@ The document type is a tree whose selected groups include their descendants; `im
 
 ### Views
 
-The Bestand modules (`views/bestand.js`, `bestand-data.js`, `bestand-rows.js`, `_bestand-filter.js`) separate rendering, projection, row construction and filter handling. [design.md](design.md) owns the table and folding contract. As soon as a facet, the free text or the year window cuts, `flattenForFilter` flattens the hierarchy and `pruneEmptyKonvolute` removes a head whose children all fell out of the cut. A record addressed by id always opens, and `widenFilterForRecord` widens the cut by exactly one value the record carries, every widening appearing as a chip (E-219). Entity counts deduplicate names per family; `ui/family-icons.js` supplies the common symbols (E-212).
+The Bestand modules (`views/bestand.js`, `bestand-data.js`, `bestand-rows.js`, `_bestand-filter.js`) separate rendering, projection, row construction and filter handling. [design.md](design.md) owns the table and folding contract. As soon as a facet, the free text or the year window cuts, `flattenForFilter` flattens the hierarchy and `pruneEmptyKonvolute` removes a head whose children all fell out of the cut. A record addressed by id always opens, and `widenFilterForRecord` widens the cut by exactly one value the record carries, every widening appearing as a chip (E-219). Entity counts deduplicate names per family; `ui/family-icons.js` supplies the common symbols (E-212). The table synchronizes an open detail cell's span with the visible column headings after row rendering and when its host resizes, and disconnects its previous resize observer before mounting another table, so hidden responsive columns take no title width (E-302).
 
 The record detail (`views/record-detail.js`, `record-detail-data.js`, `record-chips.js`) runs across the full width and is built from `buildRecordBlocks`, which also feeds the Korb. Source-composite annotations and neutral detail values retain their recorded wording; their grouping does not assert an event. Chips come from `buildRoleChip` with an authority link where available. Tooltips expose original notes and property-level index or Wikidata sources. Technical sheet and row references remain in the data and exports (E-285). A recorded `rico:generalDescription` appears as a source note; E-301 removes algorithmically inferred quality claims.
 
@@ -255,6 +253,7 @@ What the suite guarantees, how the two layers of invariants and data mirror diff
 | Model, ontology, vocabularies | [data-model.md](data-model.md) |
 | Test suite and TDD workflow | [testing.md](testing.md) |
 | Architecture and model decisions | [journal.md](journal.md) |
-| Identity, scope and state of work | [specification.md](specification.md) |
+| Identity, scope and requirements | [specification.md](specification.md) |
+| Current state of work and acceptance | [plan.md](plan.md) |
 | Open handover points | [journal.md](journal.md) § Open |
 | Research framework and use cases | [research-framework.md](research-framework.md) |
