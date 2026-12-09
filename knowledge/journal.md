@@ -38,6 +38,11 @@ This section carries what the next session needs. Accepted future work lives in 
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
 
+### 2026-12-09 Fifth acceptance reading of `ui-variant-r2`
+
+- Found: a fresh reader did not accept (`c4e2480`). Density holds in every view; back navigation, filter, tab names on phones and four of five scholar tasks passed. Still failing: free-text Indexnotiz and Anmerkung content reaches tooltips despite the reader-text gate (for example a note asking for standardisation, „Agent?“, raw role keys, „Kein Wert erfasst“); ISO dates remain in Zeit labels and in „Datenstand“; the live region names 188 as the whole holding while another view says 1004; detail groups still scatter persons and dates and repeat some dates; Zeit is named „Chronik“ in panel and buttons; Verteilung uses chart jargon; on phones with the filter column open Zeit shows almost nothing.
+- Open: whether free-text index notes and annotations belong in the reader view at all.
+
 ### 2026-12-09 Findings of the fourth reading fixed on `ui-variant-r2`
 
 - Changed (`86b1416`, `4064126`, `c4e2480`): one reader-text gate (`docs/js/utils/reader-text.js`) now filters every reader-facing value (raw identifiers in index notes, doubled labels, working notes, ISO dates, raw type tokens); data and exports unchanged. The detail lists mentioned dates without a role prefix, names „Erwähnte Personen“, gives undated-place datings their own block, shows one chip per entity and role and always shows the Verwaltung foot. One live region `#cut-status` written only by the visible tab. Years outside 1800 to today go to „Datierung prüfen“ and out of the period filter. A Zeit year opens its documents in Bestand. The start line explains Konvolut. All views within the accepted per-view budgets.
