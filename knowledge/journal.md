@@ -37,6 +37,8 @@ This section carries what the next session needs. Accepted future work lives in 
 
 ## Entries
 
+Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
+
 ### 2026-12-09 Data findings of the 2026-11-18 acceptance reading checked
 
 - Trigger: six data findings noticed by the acceptance reader, listed under Open.
@@ -49,7 +51,6 @@ This section carries what the next session needs. Accepted future work lives in 
 
 - The method-experience block received 2026-09-03 was checked against the vault. Its transferable finding, that the data integrity core does not tolerate a large autonomous run and agent reports count only after checking the real file state, now stands in the vault document Promptotyping Methodenerweiterungen, section Agenten und Rollensimulation. The remaining points were project-specific or already covered. The point leaves Open.
 
-Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
 
 ### 2026-11-18 Acceptance reader on `ui-variant`
 
