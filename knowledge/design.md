@@ -116,9 +116,9 @@ Panel coverage counts distinct supporting documents within the current filter. S
 
 Korb. When empty, it states in one sentence that the basket is empty and that the basket mark of a Bestand row adds a document. The records collected by hand across the views, as a card list in the chip pattern of the inline detail, with export to CSV, BibTeX, JSON-LD and GEXF (E-232). Every export carries the source cell of every data point. The card's metadata line holds date, language and extent; the processing status stands in the same collapsible Verwaltung foot as in the inline detail (2026-12-09).
 
-## Density budgets (proposal awaiting the operator)
+## Density budgets
 
-Status: proposal of 2026-12-09, not accepted. Until the operator decides, the house `work` profile of `pruefansicht/tools/check_ui_density.cjs` stays the yardstick and every breach below is an open finding, not an accepted state.
+Status: accepted by the operator on 2026-12-09. The per-view budgets in the column Proposed replace the house `work` profile of `pruefansicht/tools/check_ui_density.cjs` for this interface; limits not named here stay at the house values, and a breach of a per-view budget is an open finding.
 
 Measured on branch `ui-variant-r2` against the local site, unfiltered start state, nothing selected, Korb empty, with the unchanged house tool at 1280 × 800 and 360 × 740 and a scratch copy differing only in the narrow viewport at 390 × 844. All views have no heading, no nested box beyond the register list, and the work area starts at 70 pixels wide and 103 pixels narrow (the two-row phone band).
 
