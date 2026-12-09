@@ -38,6 +38,10 @@ This section carries what the next session needs. Accepted future work lives in 
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
 
+### 2026-12-09 Fourth acceptance reading of `ui-variant-r2`
+
+- Found: a fresh reader did not accept (`5c6ffae`). Per-view budgets accepted by the user the same day (`c3d4a3a`) hold except Zeit and Orte text styles. Reader-facing material still leaks internals: Indexnotiz tooltips with `UAKUG/NIM_007_2`, doubled `Anmerkung: Anmerkung:`, notes like `erwähnt` and `sic!`, the role `Angabe ohne Typ` in detail and facets, ISO dates in tooltips, raw type values and sub-identifiers in Zeit. The detail files persons under „Im Dokument genannte Daten“, with an empty `erwähnt` and duplicates. The visible live region reports „kein Filter aktiv“ under an active filter. The year 1055 (typo for 1953) sorts into the timeline unflagged. Zeit offers no way from a year to its documents in Bestand; „Konvolut“ is nowhere explained and the phone start line drops the first step. Phones, back navigation, view names, facets and four of five scholar tasks passed.
+
 ### 2026-12-09 Findings of the third reading fixed on `ui-variant-r2`
 
 - Changed (`11ee3d2`, `cadfcef`, `5c6ffae`): performancePlace is labelled `aufführungsort`, the source spelling stays an altLabel; role definitions of erwähnt, absender, veranstalter, arbeitgeber, zielort and aufführungsort fit persons, institutions, places and periods; reader tooltips name Projektregister or Wikidata without sheet and row (E-285), exports keep the source cell; places without date show no dash; below 700 px the seven tabs stand in a second band row without horizontal scroll; start line says Mezzosopranistin; no convolute opens at start, lifting the auto-open of E-206; Korb status moved to the Verwaltung foot.
