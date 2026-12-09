@@ -38,6 +38,12 @@ This section carries what the next session needs. Accepted future work lives in 
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
 
+### 2026-12-09 Findings of the fourth reading fixed on `ui-variant-r2`
+
+- Changed (`86b1416`, `4064126`, `c4e2480`): one reader-text gate (`docs/js/utils/reader-text.js`) now filters every reader-facing value (raw identifiers in index notes, doubled labels, working notes, ISO dates, raw type tokens); data and exports unchanged. The detail lists mentioned dates without a role prefix, names „Erwähnte Personen“, gives undated-place datings their own block, shows one chip per entity and role and always shows the Verwaltung foot. One live region `#cut-status` written only by the visible tab. Years outside 1800 to today go to „Datierung prüfen“ and out of the period filter. A Zeit year opens its documents in Bestand. The start line explains Konvolut. All views within the accepted per-view budgets.
+- Data findings, source unchanged: NIM_011 7 dated 1055-08-24; NIM_005 21 dated 1959-31-08; „Tristan“ without authority link beside „Tristan und Isolde“; about half of the records lack a processing status; NIM_005 titled with its signature.
+- Open: confirm the plausibility bound 1800 to today; quality flags in Zeit still show as raw tokens; Bayreuth still split in Zeit; fresh reading pending.
+
 ### 2026-12-09 Fourth acceptance reading of `ui-variant-r2`
 
 - Found: a fresh reader did not accept (`5c6ffae`). Per-view budgets accepted by the user the same day (`c3d4a3a`) hold except Zeit and Orte text styles. Reader-facing material still leaks internals: Indexnotiz tooltips with `UAKUG/NIM_007_2`, doubled `Anmerkung: Anmerkung:`, notes like `erwähnt` and `sic!`, the role `Angabe ohne Typ` in detail and facets, ISO dates in tooltips, raw type values and sub-identifiers in Zeit. The detail files persons under „Im Dokument genannte Daten“, with an empty `erwähnt` and duplicates. The visible live region reports „kein Filter aktiv“ under an active filter. The year 1055 (typo for 1953) sorts into the timeline unflagged. Zeit offers no way from a year to its documents in Bestand; „Konvolut“ is nowhere explained and the phone start line drops the first step. Phones, back navigation, view names, facets and four of five scholar tasks passed.
