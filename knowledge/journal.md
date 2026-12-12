@@ -38,6 +38,17 @@ This section carries what the next session needs. Accepted future work lives in 
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
 
+### 2026-12-12 Place role frequencies
+
+Does the distribution of places in the linked documents change when the recorded role and the density of cataloguing are taken into account?
+
+- The [offline generator](architecture.md#scripts-outside-the-run) uses `7deeb04` and graph SHA-256 prefix `b62a74714b95`. Of 1,004 records, 188 enter the linked cut and 144 supply 628 distinct place rows. The four selected roles account for 410 rows in 88 documents. A document can appear in several cities and roles. The five city groups follow distinct document counts over all roles. Spelling follows the dashboard, including the separate form `Bayeuth` in Box 5 row 44.
+- Munich and Bayreuth each have eleven documents explicitly mentioning them. Bayreuth has thirteen documents with a performance-place role against seven for Munich. Compare Box 1 rows 64, 1150 and 160 for different Bayreuth roles. The Zurich group has 42 documents across all roles and none with a performance-place role.
+- The period axis uses the document year. Of 188 documents, 133 have a single year, nine have intervals and 46 lack a usable year. The 1950–54 and 1955–59 cuts have 75 and 36 documents. Restricting the denominator to documents with any place gives 22 of 58 versus four of 28 with a performance place. None of the 46 performance-place statements has its own date.
+- Repetition matters. The 229 contract-place statements fall to eleven after excluding the sixteen linked records under `NIM_005`. The 218 excluded statements come from folios 15–24 without a usable document year (Box 1 rows 903–2451, filtered to contract places). The number of documents naming a contract place falls from nineteen to nine. The 41 documents naming a performance place remain. The [recording discrepancy](#2026-12-12-recording-authority) affects interpretation of this concentration.
+- The separate dated performance role comprises eight statements in seven records. Five specify a day and three a year. Box 1 rows 515–516 give two years in one review. Row 3569 concerns an enquiry. The label cannot establish that a performance took place or that someone travelled. Of 57 rows without a mapped place role, 48 have a blank role and nine retain the raw term `Aufführung`. Nine additional dated Bayreuth entries in Box 5 (445, 501, 505, 565, 567, 607, 611, 666, 670) lack a graph witness. No missing value was imputed.
+- Independent read-only checks reproduced the counts from the versioned exports. A blind PNG reading at desktop and phone widths prompted explicit scales and clearer column headings. The rereading at 1280 and 360 pixels found the values legible, with tight spacing between the final headings on phones. Repeated rendering produced identical PNGs. The disputed online workbooks and the A12 application were unchanged.
+
 ### 2026-12-12 Dashboard reading
 
 Two independent agents used the visible interface without a route or expected results. Project rules supplied general source criticism. The first read `bd49bcf` at 1280 × 800. The second checked the changed interface after reload at that width and by touch at 360 × 740. The recording cut stayed fixed (graph SHA-256 prefix `b62a74714b95`). Both reached catalogue entries through the place selection, evidence disclosure and signature.
