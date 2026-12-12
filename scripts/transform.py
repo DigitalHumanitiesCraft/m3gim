@@ -1142,14 +1142,17 @@ def _stage_role_slug(name: str) -> str:
 def _make_stage_role(stage_roles: dict, role_name: str, rel: dict | None = None) -> str:
     """Deduplicates an m3gim-ontology:StageRole entity, returns its @id (E-96).
 
-    The shared ``stage_roles`` registry ensures the same stage role (say
-    *Brangäne*) gets exactly one node with a deterministic slug @id.
+    The slug and source address distinguish separate witnesses of the same role.
     """
     slug = _stage_role_slug(role_name)
     source = (rel or {}).get("_source", {})
-    source_key = "|".join(str(source.get(k, "")) for k in (
-        "m3gim-ontology:xlsxSheet", "m3gim-ontology:xlsxRow",
-        "m3gim-ontology:dataPointId"))
+    # Freeze the legacy integer component only in the RDF identifier digest.
+    # Sheet and row distinguish witnesses. The actual source keeps the full ID.
+    token = str(source.get("m3gim-ontology:dataPointId", ""))
+    if re.fullmatch(r"[0-9]+(?:[.][0-9]+)?", token):
+        token = str(int(token.partition(".")[0]))
+    source_key = "|".join((str(source.get("m3gim-ontology:xlsxSheet", "")),
+                           str(source.get("m3gim-ontology:xlsxRow", "")), token))
     suffix = hashlib.sha1(source_key.encode("utf-8")).hexdigest()[:10] if source_key else "unscoped"
     sid = f"m3gim-data:stagerole_{slug}_{suffix}"
     if sid not in stage_roles:
@@ -1274,7 +1277,7 @@ def _load_verknuepfungen_xlsx(path: Path) -> list[pd.DataFrame]:
     frames = []
     xl = pd.ExcelFile(path)
     for sheet in xl.sheet_names:
-        df = pd.read_excel(path, sheet_name=sheet)
+        df = pd.read_excel(path, sheet_name=sheet, dtype=str)
         if df.empty:
             continue
         df = _normalize_verknuepfungen_columns(df)
@@ -1398,13 +1401,7 @@ def process_verknuepfungen(df: pd.DataFrame, indices: dict) -> dict:
             xlsx_row = int(row.get("_xlsx_row"))
         else:
             xlsx_row = int(idx) + 2  # pandas idx 0-basiert, XLSX-Header in Zeile 1
-        dp_raw = row.get('datenpunkt_id') if 'datenpunkt_id' in df.columns else None
-        datenpunkt_id = None
-        if pd.notna(dp_raw):
-            try:
-                datenpunkt_id = int(float(dp_raw))
-            except (ValueError, TypeError):
-                datenpunkt_id = str(dp_raw).strip() or None
+        datenpunkt_id = normalize_str(row.get("datenpunkt_id"))
         source_info = build_xlsx_source(sheet_name, xlsx_row, datenpunkt_id)
 
         # Komposit-Typen decomponieren (Komma- und Unterstrich-Trenner).

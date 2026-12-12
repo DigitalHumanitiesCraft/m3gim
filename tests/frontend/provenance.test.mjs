@@ -26,11 +26,11 @@ const node = (src) => ({ '@id': 'm3gim-data:X', 'm3gim-ontology:xlsxSource': src
 describe('extractXlsxSource liefert die kompakte Form', () => {
   test('Blatt, Zeile und Datenpunkt kommen durch', () => {
     const out = extractXlsxSource(node({
-      'm3gim-ontology:xlsxSheet': 'Box_4',
-      'm3gim-ontology:xlsxRow': 27,
-      'm3gim-ontology:dataPointId': 415,
+      'm3gim-ontology:xlsxSheet': 'Box 1',
+      'm3gim-ontology:xlsxRow': 2970,
+      'm3gim-ontology:dataPointId': '01.02',
     }));
-    assert.deepEqual(out, { sheet: 'Box_4', row: 27, datenpunkt: 415 });
+    assert.deepEqual(out, { sheet: 'Box 1', row: 2970, datenpunkt: '01.02' });
   });
 
   test('ohne Blatt und Datenpunkt bleibt die Zeile allein stehen', () => {

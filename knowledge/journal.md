@@ -28,16 +28,21 @@ This journal records decision provenance and substantive transitions. Its rows r
 
 This section carries what the next session needs. Accepted future work lives in [plan.md](plan.md), decisions that wait on the project lead in [specification.md](specification.md) § Open decisions, source findings in [`../data/reports/source-errors-handover-2026-09-01.md`](../data/reports/source-errors-handover-2026-09-01.md) and authority findings in [`../data/reports/reconciliation-register.md`](../data/reports/reconciliation-register.md).
 
-- The fifth reading of `ui-variant-r2` remains open. Check the treatment of free text against the project lead's decision before accepting it. Verify quality flags, undated place labels and the 1953 place grouping on that branch separately. The role label already uses the umlaut there.
+- The fifth reading of `ui-variant-r2` on 2026-12-09 withheld acceptance of `c4e2480`. Only a changed, stable revision awaits review against the dated findings and [plan](plan.md). The project lead decides the scope of free text. Include quality flags, undated place labels, the 1953 place grouping and the T6 examples in that review.
 - The earlier `ui-variant` remains unaccepted. Its November reading is historical evidence. The current review concerns the second round.
 - The release label still identifies `0.9-rc.1` on a later code base. The user controls tags and publication.
-- Settle the scope of the recording sheets before any replacement. Confirm the role discrepancy at NIM_139 folio 104. The BibTeX count for a location and its dating on one row remains undecided. The Wikidata cache and dataset still need the precision correction described in AF-11.
-- Preserve grouping identifiers before the next transformation. In the current graph, use sheet and row for provenance. See the acceptance checks below.
+- Settle the scope of the recording sheets before any replacement. Confirm the role discrepancy at NIM_139 folio 104. The BibTeX count for a location and its dating on one row remains undecided. AF-11 remains open for other rounded publication dates without cached precision. Q731927 is corrected.
 - Unchecked by a person: the scholarly validation of tasks T1 to T10 and acceptance scenario A12 remains open as recorded in [plan.md](plan.md) § Remaining acceptance.
 
 ## Entries
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
+
+### 2026-12-12 Grouping identifiers
+
+- Baseline `f9c7288`. Rebuilt both graphs from the same versioned recording exports. The [model](data-model.md) now preserves grouping identifiers as text. All 172 references agree with their 151 source rows. This corrects the collapse reported below for 93 references across 75 rows. The set of RDF identifiers is unchanged. The only other content change removes the unsupported publication year and its provenance for Q731927 under [AF-11](../data/reports/reconciliation-register.md). No other cache entry changed.
+- Independent review found four undated T4 documents. The browser test now checks all nine results. [The acceptance examples](plan.md#technical-evidence-for-the-human-run) distinguish the Zürich city group from a literal name and the 1968 dispatch from the two 1959 statements.
+- Separate review of `c4e2480` confirmed the Bayreuth split and the inferred T6 role groupings. The undated place chip omits the date and the detail distinguishes both dates. Index notes can retain tentative wording. No populated quality flag was available to verify that display. The separate working tree remains outside this check.
 
 ### 2026-12-12 Acceptance checks
 
@@ -49,7 +54,7 @@ Rechecked the six workbooks against the unchanged inputs on `ff391d3`. The displ
 - Among tabs absent online, local Box 7 contains 29 populated type/name links including seven places and five dates. Boxes 3 and 8 are scaffolds. Typ-Rolle supplies the local validation list. Missing tabs leave both coverage and validation scope open.
 - In `scripts/transform.py`, `int(float(dp_raw))` collapses 12 Box 1 and 63 Box 2 rows with dotted identifiers such as `01.02` and `1.3` to `dataPointId` 1. Verified against JSON-LD. The original source rows survive. Shared values cannot establish a shared performance.
 - E-301 follow-up on main. The detail and basket grouped roles by matching part name or sole work. Removed that inference and its obsolete tests. At 360 and 1280 pixels the two T6 examples now show all three and eighteen roles independently. The graph and source files stayed unchanged.
-- Isolated R2 archive `c4e2480` passed 723 JavaScript tests but its timeline still separates Bayreuth by authority and name keys. The fifth reading remains open. This check excludes the separate checkout's uncommitted changes.
+- Isolated R2 archive `c4e2480` passed 723 JavaScript tests but its timeline still separates Bayreuth by authority and name keys. The technical check leaves the 2026-12-09 verdict unchanged. This check excludes the separate checkout's uncommitted changes.
 
 ### 2026-12-12 Place evidence in the dashboard
 

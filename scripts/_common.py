@@ -358,7 +358,7 @@ def is_approved_match(match_entry: dict) -> bool:
 
 
 def build_xlsx_source(sheet: str, row: int,
-                      datenpunkt_id: int | str | None = None) -> dict:
+                      datenpunkt_id: str | None = None) -> dict:
     """Build the provenance sidecar object for m3gim-ontology:xlsxSource (E-73).
 
     Shape:

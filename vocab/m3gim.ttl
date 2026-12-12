@@ -592,8 +592,8 @@ m3gim-ontology:xlsxRow
 m3gim-ontology:dataPointId
     a owl:DatatypeProperty ;
     rdfs:label "Datenpunkt-Kennung"@de , "data point identifier"@en ;
-    rdfs:comment "Kennung, die die Aussagen eines einzelnen Vorkommnisses innerhalb eines Dokuments bündelt. Leer bedeutet die Dokumentebene."@de ;
-    rdfs:range xsd:integer ;
+    rdfs:comment "Gruppierungskennung aus der Erfassung. Führende Nullen und Punkte bleiben erhalten. Die Kennung allein belegt kein historisches Ereignis."@de ;
+    rdfs:range xsd:string ;
     rdfs:isDefinedBy <https://dhcraft.org/m3gim/ontology> ;
     skos:editorialNote "Die Spalte ist in der Quelle nahezu nie gefüllt, weshalb das darauf aufbauende Vorkommnis-Modell nicht wirksam ist. Die Nachfolgekonvention ist die zweistufige Aktivitätskennung aus journal.md E-127."@de ;
     skos:editorialNote "Die Kennung sitzt im Container der technischen Herkunft, trägt seit E-125 aber eine fachliche Bündelung und keine Herkunftsangabe. Sie gehört an die bezeugte Entität statt an die Quellzellenadresse."@de .

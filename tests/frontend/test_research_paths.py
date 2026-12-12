@@ -38,18 +38,18 @@ def test_task4_canary_preserves_literal_basis_and_rendered_evidence(
         """ids => ids.map(id => {
                 const record = window.m3gim.store.records.get(id);
                 const source = record && record['m3gim-ontology:xlsxSource'];
-                return [id, record && record['rico:identifier'], source && source['m3gim-ontology:xlsxRow']];
+                return [id, record && record['rico:identifier'], source && source['m3gim-ontology:xlsxRow'],
+                        record && (record['rico:date'] || record['rico:creationDate'] || null)];
             })""",
         sorted(TASK4_IDS),
     )
     assert {row[0] for row in shipped if row[1] and row[2]} == TASK4_IDS
-    undated = page.evaluate(
-        """() => ['m3gim-data:NIM_004_24', 'm3gim-data:NIM_004_29'].map(id => {
-            const record = window.m3gim.store.records.get(id);
-            return [record['rico:date'] || null, record['rico:creationDate'] || null];
-        })"""
-    )
-    assert undated == [[None, None], [None, None]]
+    assert {row[0] for row in shipped if row[3] is None} == {
+        "m3gim-data:NIM_004_18",
+        "m3gim-data:NIM_004_24",
+        "m3gim-data:NIM_004_29",
+        "m3gim-data:NIM_005_17",
+    }
     rendered = set(
         page.locator("#bestand-tbody tr[data-record-row]").evaluate_all(
             "rows => rows.map(row => row.dataset.recordRow)"

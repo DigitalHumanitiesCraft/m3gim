@@ -59,7 +59,7 @@ export async function loadArchive(url = './data/m3gim.jsonld') {
  * @property {string|null} validityBegin
  * @property {string|null} validityEnd
  * @property {string} provenance         @id of the record carrying the relation
- * @property {{sheet: string, row: number, datenpunkt: ?number}} xlsxSource
+ * @property {{sheet: string, row: number, datenpunkt: ?string}} xlsxSource
  *
  * @typedef {Object} Annotation          entry in store.annotations
  *   An aspect node of the record: Datierung, Verortung or both. The located

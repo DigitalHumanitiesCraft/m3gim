@@ -194,12 +194,7 @@
       "properties": {
         "m3gim-ontology:xlsxSheet": { "type": "string", "minLength": 1 },
         "m3gim-ontology:xlsxRow": { "type": "integer", "minimum": 2 },
-        "m3gim-ontology:dataPointId": {
-          "oneOf": [
-            { "type": "integer" },
-            { "type": "string", "minLength": 1 }
-          ]
-        }
+        "m3gim-ontology:dataPointId": { "type": "string", "minLength": 1 }
       },
       "additionalProperties": false
     },

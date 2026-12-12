@@ -104,6 +104,19 @@ def test_legacy_statement_paths_have_no_event_or_participation_entailment():
         assert not list(graph.objects(m3[local_name], RDFS.subPropertyOf)), local_name
 
 
+def test_grouping_ids_match_each_source_row(graph, xlsx_verknuepfungen):
+    observed = defaultdict(set)
+    for node in _walk(graph):
+        if f"{M3}xlsxSheet" in node:
+            key = (node[f"{M3}xlsxSheet"], node[f"{M3}xlsxRow"])
+            observed[key].add(node.get(f"{M3}dataPointId"))
+    for row in _resolvable_link_rows(xlsx_verknuepfungen, graph):
+        key = (row["_xlsx_sheet"], int(row["_xlsx_row"]))
+        expected = _text(row.get("datenpunkt_id")) or None
+        if expected or key in observed:
+            assert observed[key] == {expected}, key
+
+
 def test_recorded_link_cells_round_trip_on_neutral_carriers(graph, xlsx_verknuepfungen):
     carriers = defaultdict(list)
     for node in _walk(graph):

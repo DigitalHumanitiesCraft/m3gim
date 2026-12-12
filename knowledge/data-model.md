@@ -7,7 +7,7 @@ status: complete
 language: en
 version: 0.9
 created: 2026-02-19
-updated: 2026-09-09
+updated: 2026-12-12
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -146,7 +146,7 @@ The technical trace is the source cell, `m3gim-ontology:xlsxSource`, a container
 
 Properties added from an index or Wikidata carry their own `propertySource` descriptors. Each descriptor names the property, source kind, source value and source URI; index descriptors additionally identify the index row. The exact shape is specified in [data.md](data.md) § Serialization of source fidelity. The surrounding document's source row must not be presented as evidence for an external value. Dataset and basket exports retain these descriptors. `wdPublicationDate` and `wdPremiereDate` preserve distinct authority predicates.
 
-`m3gim-ontology:dataPointId` sits in that container but carries a subject-side bundling rather than an origin (E-125). It belongs on the attested entity rather than on the source cell address, and its successor is the two-level activity identifier of the target model.
+`m3gim-ontology:dataPointId` preserves the recorded grouping identifier as text inside `xlsxSource`. The loader accepts `datenpunkt_id` and `data_id`. Values such as `1`, `01.01` and `1.1` remain distinct. A blank cell omits the property. Sheet and row locate the witness, even when several graph nodes refer to it. The identifier alone establishes no participation. E-125 assigns grouping to the attested entity in the target model. Existing stage-role IRIs retain their historical digest for continuity.
 
 ## Financial layer
 

@@ -7,7 +7,7 @@
  * same function, so the format is defined in only one place.
  *
  * @param {Object|null|undefined} obj - JSON-LD entity with `m3gim-ontology:xlsxSource`
- * @returns {{sheet: ?string, row: number, datenpunkt: ?number}|null}
+ * @returns {{sheet: ?string, row: number, datenpunkt: ?string}|null}
  *   compact shape or null when no row provenance is present.
  */
 export function extractXlsxSource(obj) {
