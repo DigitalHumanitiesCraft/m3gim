@@ -24,7 +24,7 @@ related: [INDEX, specification, research-framework, data, data-model, architectu
 
 ## Current state and next action
 
-The [local M12 candidate](journal.md#2026-12-12-m12-handoff) is held at `d5d0b57`. Independent review and browser reproduction found [two acceptance gaps](journal.md#2026-12-12-dashboard-review) in A7 and A11. The dashboard and graph are unchanged since `2be7ab2`. Run the [task samples](#source-backed-task-samples) and the A12 pairs on this cut. The team owns identification of missing items and recording authority. Keep R2 separate.
+The [revised M12 dashboard](journal.md#2026-12-12-m12-finish) addresses A7 and A11 on the graph of `2be7ab2`. The [earlier candidate](journal.md#2026-12-12-m12-handoff) remains available at `d5d0b57` for comparison. Run the [task samples](#source-backed-task-samples) and the A12 pairs on this cut. The team owns identification of missing items and recording authority. Keep R2 separate.
 
 The partner-review prerelease `0.9-rc.1` (E-305) is published with the visible label `Prüffassung für Projektpartner`. The annotated tag `v0.9-rc.1` resolves to `2079f27`, and the [GitHub prerelease](https://github.com/DigitalHumanitiesCraft/m3gim/releases/tag/v0.9-rc.1) carries the reviewed notes. The local project page still names that prerelease. The application header says `Research Preview`. Neither identifies the candidate revision. Tags and publication stay with the user.
 
@@ -32,7 +32,7 @@ E-301 governs source fidelity. Unknown types and inseparable composites remain n
 
 The phone tab repair reached `main` in `6e250ad`. The two interface rounds remain separate. The fifth reading of `ui-variant-r2` at `c4e2480` withheld acceptance. Keep the approved view budgets and initially folded filters. Review the outstanding reader-facing text, date grouping, live counts and phone layout on a stable revision before the next independent reading. [journal.md](journal.md) records the findings.
 
-Before claiming technical completion, reproduce A7 and A11 on a corrected revision against the [review cases](testing.md#frontend-checks). Keep the held candidate available for comparison. Confirm [recording authority](journal.md#2026-12-12-recording-authority) with the cataloguing team before importing corrections. Recheck the graph after any import. The project team has yet to complete A12 and T1–T10 unaided.
+Use the [review cases](testing.md#frontend-checks) when repeating the technical checks. Confirm [recording authority](journal.md#2026-12-12-recording-authority) with the cataloguing team before importing corrections. Recheck the graph after any import. The project team has yet to complete A12 and T1–T10 unaided.
 
 ## Search, places and dashboard
 
@@ -85,7 +85,7 @@ Separate reviewers checked the plan for source and story adequacy and the implem
 | Register acceptance | The implementation now labels composers, separates actions and expands complete role/co-mention lists in the shared detail | A researcher reaches and interprets sourced properties, recorded roles, co-mentions and attesting documents without help |
 | Work/part binding | E-301 removes the single-work inference that assigned Amneris and Venus to Tristan und Isolde through `NIM_004_34` | Verify explicit index bindings and source-local composites; retain every other part as unassigned |
 | Search interpretation | The project lead accepted the revised text/place search test; common controls and bound entity/role semantics passed agent checks | Broader research interpretation of role-bound and co-mentioned results remains part of A12 |
-| Orte and dashboard acceptance | The compact navigator and coordinated panels implement the approved direction | Earlier focused checks passed. A7 fails for shared place witnesses and A11 lacks separate filter evidence in dashboard downloads. See the [review cases](testing.md#frontend-checks). |
+| Orte and dashboard acceptance | The compact navigator and coordinated panels implement the approved direction | The [review cases](testing.md#frontend-checks) verify the union of place statements and separate selection and filter evidence. Check how researchers interpret the scope of the role picker and the exported units. |
 | Human acceptance | A12 and T1–T10 await unaided evaluation. T5 and T8 lack positive examples under E-301. | Record successful research interpretation and remaining failures separately |
 
 ## Place evidence and remaining mobility scope

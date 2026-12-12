@@ -113,6 +113,8 @@
 .dashboard-values__select { overflow: hidden; text-align: start; text-overflow: ellipsis; white-space: nowrap; }
 .dashboard-values__add { margin-inline-start: auto; font-size: var(--text-base); text-decoration: none; }
 .dashboard-map { height: 430px; min-height: 300px; border: 1px solid var(--line-soft); }
+.selection-detail__slot .dashboard-selection__extend { display: none; }
+.dashboard-selection__pending { font-size: var(--text-xs); }
 .dashboard-selection__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-3); }
 .dashboard-selection__union, .dashboard-selection__evidence { color: var(--color-text-secondary); font-size: var(--text-xs); }
 .dashboard-selection__marks, .dashboard-selection__records { margin: var(--space-2) 0; padding: 0; list-style: none; }

@@ -99,7 +99,10 @@ def test_upset_shows_membership_and_applies_three_way_intersection(
         "marks => marks.flatMap(mark => mark._dashboardAggregate.recordIds)"
     )
     # The axis omits intervals and undated records. The list must restore the whole cut.
-    assert plotted and len(plotted) == len(set(plotted))
+    assert len(plotted) == len(set(plotted)) == 72
+    expect(time.locator('.dashboard-note:not(.dashboard-time__brush-note)')).to_contain_text(
+        '5 mit qualifizierter oder intervallförmiger Datierung und 29 undatierte Dokumente'
+    )
     time.locator(".dashboard-values summary").click()
     recovered = []
     for bucket in time.locator(".dashboard-values__select").all():

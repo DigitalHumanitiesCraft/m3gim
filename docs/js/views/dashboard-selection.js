@@ -23,8 +23,9 @@ function witnessKind(item) {
   if (item.kind === 'place-statement' && item.roleLabel) {
     return item.roleLabel[0].toLocaleUpperCase('de-AT') + item.roleLabel.slice(1);
   }
-  return WITNESS_KINDS[item.kind] || WITNESS_KINDS[item.sourceRef?.kind]
-    || WITNESS_KINDS[item.dimension] || 'Beleg';
+  const side = item.filterSide === 'A' || item.filterSide === 'B' ? `${item.filterSide} – ` : '';
+  return side + (WITNESS_KINDS[item.kind] || WITNESS_KINDS[item.sourceRef?.kind]
+    || WITNESS_KINDS[item.dimension] || 'Beleg');
 }
 
 function witnessText(store, item) {
@@ -61,7 +62,7 @@ function witnessList(store, items, emptyLabel, selectedLabel) {
       }) }, record ? formatSignatur(record['rico:identifier']) : 'Dokument ohne Signatur'),
       el('span', { className: 'dashboard-selection__source-state' },
         hasOriginal ? `${source.sheet}, Zeile ${source.row}` : 'Originalstelle nicht erfasst',
-        item.recordedRole === 'Aufführung' ? ', Wortlaut der Rolle „Aufführung“' : null)));
+        item.recordedRole === 'Aufführung' && !item.role ? ', Wortlaut der Rolle „Aufführung“' : null)));
   }
   return list;
 }
@@ -91,14 +92,16 @@ function selectionWitnesses(store, items, mark) {
     } }, el('option', { value: '' }, 'Alle Ortsrollen'),
     ...[...counts].sort((a, b) => b[1] - a[1]).map(([role, count]) =>
       el('option', { value: role }, `${role} (${count})`)));
-  return el('div', {}, select, note, list);
+  return el('div', {}, select,
+    el('p', { className: 'dashboard-note' }, 'Die Rolle grenzt nur die Liste ein. Der Export umfasst die ganze Auswahl.'),
+    note, list);
 }
 
 function mergeMarks(marks) {
   const recordIds = [...new Set(marks.flatMap(mark => mark.recordIds || []))].sort();
   const witnessMap = new Map();
   for (const item of marks.flatMap(mark => mark.witnesses || [])) {
-    const key = JSON.stringify([item.id || item.witnessId || item.nodeId || item.key || '',
+    const key = item.kind === 'place-statement' ? item.key : JSON.stringify([item.id || item.witnessId || item.nodeId || item.key || '',
       item.kind || item.dimension || '', item.recordId || '', item.sourceKey || '',
       item.source?.sheet || '', item.source?.row || '', item.source?.datenpunkt || '']);
     if (!witnessMap.has(key)) witnessMap.set(key, item);
@@ -121,7 +124,7 @@ function markIdentity(mark) {
   ]);
 }
 
-export function createDashboardSelection({ host, store, fingerprint, getQueryWitnesses, getReference, onHighlight }) {
+export function createDashboardSelection({ host, store, fingerprint, getFilterWitnesses, getReference, onHighlight }) {
   let marks = [];
   let lastTrigger = null;
   let lastPanel = null;
@@ -133,6 +136,15 @@ export function createDashboardSelection({ host, store, fingerprint, getQueryWit
     body.scrollTop += node.getBoundingClientRect().top - top;
     node.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
+  // The modal covers the other panel. Keep the union while the reader picks the next mark.
+  const resume = el('button', { type: 'button', className: 'ui-action', onClick: render },
+    'Zur Auswahl zurück');
+  const pending = el('span', { className: 'dashboard-selection__pending' },
+    'Weitere Markierung wählen. ', resume);
+  function extend() {
+    detail.close({ notify: false });
+    host.querySelector('.dashboard-presets').appendChild(pending);
+  }
   const detail = createSelectionDetail({ host, onClose() {
     marks = [];
     onHighlight(new Set());
@@ -142,6 +154,7 @@ export function createDashboardSelection({ host, store, fingerprint, getQueryWit
   } });
 
   function render() {
+    pending.remove();
     const merged = mergeMarks(marks);
     const content = el('div', { className: 'dashboard-selection' });
     const actions = el('div', { className: 'dashboard-selection__actions' });
@@ -150,14 +163,19 @@ export function createDashboardSelection({ host, store, fingerprint, getQueryWit
       el('button', { type: 'button', className: 'ui-action', onClick: addToBasket }, 'Dokumente zum Korb hinzufügen'),
       el('button', { type: 'button', className: 'ui-action', onClick: downloadSelectionCsv }, 'Auswahl CSV'),
       el('button', { type: 'button', className: 'ui-action', onClick: () => downloadSelectionSources(merged) }, 'Quellen JSON'));
+    actions.appendChild(el('button', { type: 'button', className: 'ui-action dashboard-selection__extend',
+      onClick: extend }, 'Auswahl erweitern'));
     content.appendChild(actions);
     if (marks.length > 1) {
       content.appendChild(el('p', { className: 'dashboard-selection__union' },
         `ODER-Auswahl aus ${marks.length} Markierungen`));
       const chips = el('ul', { className: 'dashboard-selection__marks' });
-      marks.forEach((mark, index) => chips.appendChild(el('li', {},
-        el('span', {}, mark.label), el('button', { type: 'button', className: 'ui-action',
-          'aria-label': `${mark.label} aus der Auswahl entfernen`, onClick: () => remove(index) }, '×'))));
+      marks.forEach((mark, index) => {
+        const label = mark.stage === 'place'
+          ? `${mark.label} (${mark.unit === 'documents' ? 'Ortskarte' : 'Ortsrollen'})` : mark.label;
+        chips.appendChild(el('li', {}, el('span', {}, label), el('button', { type: 'button', className: 'ui-action',
+          'aria-label': `${label} aus der Auswahl entfernen`, onClick: () => remove(index) }, '×')));
+      });
       content.appendChild(chips);
     }
     content.appendChild(el('p', { className: 'dashboard-selection__evidence' },
@@ -174,8 +192,7 @@ export function createDashboardSelection({ host, store, fingerprint, getQueryWit
     }
     if (associations.has('unassigned')) content.appendChild(el('p', { className: 'dashboard-note' },
       'Enthält Bühnenrollen ohne gesicherte Werkzuordnung.'));
-    const selectedIds = new Set(merged.recordIds);
-    const queryWitnesses = (getQueryWitnesses?.() || []).filter(item => selectedIds.has(item.recordId));
+    const queryWitnesses = filterEvidence();
     if (queryWitnesses.length) content.appendChild(detailDisclosure(
       `Warum passen diese Dokumente zum Filter? (${queryWitnesses.length})`,
       witnessList(store, queryWitnesses, 'Keine Trefferbelege vorhanden.')));
@@ -214,6 +231,7 @@ export function createDashboardSelection({ host, store, fingerprint, getQueryWit
   }
 
   function replace(mark, trigger) {
+    if (pending.isConnected) return add(mark, trigger);
     marks = [mark]; lastTrigger = trigger || lastTrigger;
     lastPanel = trigger?.closest?.('.dashboard-panel') || lastPanel;
     render();
@@ -246,9 +264,14 @@ export function createDashboardSelection({ host, store, fingerprint, getQueryWit
     for (const id of merged.recordIds) if (!isInKorb(id)) toggleKorb(id);
   }
 
+  function filterEvidence() {
+    const rows = marks.flatMap(getFilterWitnesses);
+    return [...new Map(rows.map(row => [JSON.stringify([row.filterSide, row.id]), row])).values()];
+  }
+
   function downloadSelectionCsv() {
     downloadCsv('m3gim-dashboard-auswahl.csv', aggregateExportRows(marks, {
-      filter: getFilter(), fingerprint, reference: getReference?.() || null,
+      filter: getFilter(), fingerprint, getFilterWitnesses, reference: getReference?.() || null,
     }));
   }
 
@@ -262,6 +285,7 @@ export function createDashboardSelection({ host, store, fingerprint, getQueryWit
         denominatorA: mark.denominatorA ?? null, denominatorB: mark.denominatorB ?? null,
         witnesses: mark.witnesses || [], sourceRefs: mark.sourceRefs || [],
       })),
+      selectionWitnesses: merged.witnesses, filterWitnesses: filterEvidence(),
       recordIds: merged.recordIds,
     });
   }
@@ -270,6 +294,6 @@ export function createDashboardSelection({ host, store, fingerprint, getQueryWit
     if (!marks.length || trigger !== lastPanel) return;
     lastTrigger = trigger; detail.setFocusTarget?.(trigger);
   },
-    close: () => detail.close(), clear() { marks = []; detail.close(); onHighlight(new Set()); },
+    close: () => detail.close(), clear() { pending.remove(); marks = []; detail.close(); onHighlight(new Set()); },
     destroy: () => detail.destroy(), get recordIds() { return new Set(mergeMarks(marks).recordIds); } };
 }

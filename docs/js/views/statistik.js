@@ -81,6 +81,18 @@ export function renderStatistik(store, container) {
   let panelA = null, panelB = null;
   const shared = {
     store, cutIds: cut.ids, placeStatements, fingerprint,
+    getFilterWitnesses(mark) {
+      const ids = new Set(mark.recordIds);
+      const matching = (result, filterSide) => (result.witnesses || result.evidence?.witnesses || [])
+        .filter(w => ids.has(w.recordId)).map(w => ({ ...w, filterSide }));
+      const side = mark.comparisonSide;
+      if (!side) return matching(cut, 'active');
+      const rows = side === 'A' ? [] : matching(cut, 'B');
+      if (side !== 'B' && mark.referenceFilter) {
+        rows.push(...matching(recordsFor(store, mark.referenceFilter), 'A'));
+      }
+      return rows;
+    },
     getHighlighted: () => highlighted,
     onSelect: null, onAdd: null,
     get reference() { return reference; },
@@ -99,7 +111,7 @@ export function renderStatistik(store, container) {
   };
 
   const selection = createDashboardSelection({ host: dashboardHost, store, fingerprint,
-    getQueryWitnesses: () => cut.witnesses || cut.evidence?.witnesses || [],
+    getFilterWitnesses: shared.getFilterWitnesses,
     getReference: () => reference,
     onHighlight(ids) { highlighted = ids; panelA?.highlight(ids); panelB?.highlight(ids); } });
   shared.retargetSelection = trigger => selection.retarget(trigger);

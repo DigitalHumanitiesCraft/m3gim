@@ -193,7 +193,8 @@ export function createDashboardPanel({ id, host, initial, context, onState }) {
       aggregates, config: state.config, coverage: current.coverage });
     const exportButton = el('button', { type: 'button', className: 'ui-action dashboard-panel__action',
       onClick: () => downloadCsv(`m3gim-dashboard-panel-${id}.csv`,
-        aggregateExportRows(aggregates, { filter: getFilter(), fingerprint: context.fingerprint })) }, 'Aggregat CSV');
+        aggregateExportRows(aggregates, { filter: getFilter(), fingerprint: context.fingerprint,
+          getFilterWitnesses: context.getFilterWitnesses })) }, 'Aggregat CSV');
     exportButton.disabled = aggregates.length === 0;
     header.appendChild(menu('Export', [exportButton]));
     body.prepend(coverageStatus.element);

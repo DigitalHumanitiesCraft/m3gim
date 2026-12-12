@@ -1,23 +1,14 @@
 import { el, clear } from '../utils/dom.js';
 import { buildMap, loadCountries } from './karte-map.js';
-import { groupPlaces, hasGeo, occurrencesInCut, placeStatementKey, placeRoleLabel } from '../data/place-evidence.js';
-import { sourceReference } from '../data/evidence.js';
+import { groupPlaces, hasGeo, occurrencesInCut } from '../data/place-evidence.js';
+import { placeWitness } from './statistik-data.js';
 import { getFilter } from '../ui/filter-state.js';
 import { emptyState, appendAccessibleList } from './dashboard-shared.js';
 
-function mapAggregate(group, denominator) {
+function mapAggregate(store, group, denominator) {
   const recordIds = [...group.records].sort();
-  const witnesses = group.evidence.map(statement => ({
-    kind: 'place-statement', key: placeStatementKey(statement), recordId: statement.recordId,
-    place: statement.place, roleLabel: placeRoleLabel(statement),
-    label: `${statement.place} · ${placeRoleLabel(statement)} · ${statement.date || 'ohne eigenes Datum'}`,
-    role: statement.roleId || statement.role || null, date: statement.date,
-    documentDate: statement.documentDate, primaryAnchor: statement.recordDate,
-    source: statement.xlsxSource ? { ...statement.xlsxSource, recordId: statement.recordId } : null,
-    sourceRef: sourceReference(statement.recordId, statement.xlsxSource,
-      { nodeId: statement.id, kind: 'place-statement' }),
-  }));
-  return { key: `place:${group.key}`, label: group.city, dimensions: { place: group.city },
+  const witnesses = group.evidence.map(statement => placeWitness(store, statement));
+  return { key: `place:${group.key}`, label: group.city, stage: 'place', dimensions: { place: group.city },
     recordIds, count: recordIds.length, unit: 'documents', denominator,
     denominatorDefinition: 'Dokumente im gemeinsamen Schnitt', witnesses,
     sourceRefs: witnesses.map(witness => witness.source).filter(Boolean),
@@ -34,7 +25,7 @@ export function renderPlaceMap(host, context) {
   }
   const state = { selectedCities: [] };
   const groups = groupPlaces(eligible);
-  const aggregates = groups.map(group => mapAggregate(group, context.cutIds.size));
+  const aggregates = groups.map(group => mapAggregate(context.store, group, context.cutIds.size));
   const byCity = new Map(aggregates.map(item => [item.label, item]));
   const mapHost = el('div', { className: 'dashboard-map mob-map' });
   host.appendChild(mapHost);

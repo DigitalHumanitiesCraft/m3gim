@@ -28,7 +28,7 @@ This journal records decision provenance and substantive transitions. Its rows r
 
 This section carries what the next session needs. Accepted future work lives in [plan.md](plan.md), decisions that wait on the project lead in [specification.md](specification.md) § Open decisions, source findings in [`../data/reports/source-errors-handover-2026-09-01.md`](../data/reports/source-errors-handover-2026-09-01.md) and authority findings in [`../data/reports/reconciliation-register.md`](../data/reports/reconciliation-register.md).
 
-- Hold M12 at `d5d0b57`. The [dashboard review](#2026-12-12-dashboard-review) leaves A7 and A11 open for the implementation owner. Recheck a changed revision using [testing.md](testing.md#frontend-checks).
+- Use the [corrected M12 candidate](#2026-12-12-m12-finish) for the next independent reading. The cataloguing team owns the [unresolved targets](#recording-decisions).
 - The fifth reading of `ui-variant-r2` on 2026-12-09 withheld acceptance of `c4e2480`. Only a changed, stable revision awaits review against the dated findings and [plan](plan.md). The project lead decides the scope of free text. Include quality flags, undated place labels, the 1953 place grouping and the T6 examples in that review.
 - The earlier `ui-variant` remains unaccepted. Its November reading is historical evidence. The second round remains separate from the M12 review on main.
 - The release label still identifies `0.9-rc.1` on a later code base. The user controls tags and publication.
@@ -38,6 +38,16 @@ This section carries what the next session needs. Accepted future work lives in 
 ## Entries
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
+
+### 2026-12-12 M12 finish
+
+The [review](#2026-12-12-dashboard-review) at `3821a50` reproduced the failures on the application from `d5d0b57`. The revision introducing this entry changes the dashboard, leaving the [M12 graph and source coverage](#2026-12-12-m12-handoff) intact. Run the [regressions](testing.md#frontend-checks) and open `#statistik` with `Ortsrollen + Karte`.
+
+- A7. The new union and download checks failed against the baseline before the change. All 91 map and diagram pairs now retain their original rows across 628 statements. Bayreuth returns 64 instead of 128, in 49 documents. Wuppertal returns two. An independent reviewer identified a further comparison key mismatch. The corrected B selection and map give twelve Bayreuth witnesses in eight shared documents.
+- A11. Bayreuth Presse gives thirteen selection and fifteen filter rows in the downloaded CSV and JSON. For Bayreuth A and Zürich B the overlap retains twelve A and thirteen B filter witnesses. Browser downloads and independent in-memory checks agree. The [export contract](architecture.md#frontend) distinguishes per-mark CSV membership from the union.
+- Independent reading at 360 and 1280 pixels recovered Box 1 row 160 after returning to the dashboard. The city picker left the full export available. Ambiguous repeated labels prompted panel names in the union. The mobile browser test extends the selection, resumes it, opens NIM_023 5 and returns to the combined evidence.
+- The person, institution and work intersection yields 72 records on the exact-year axis, five with intervals and 29 undated. The complete time list recovers all 106 IDs once. The graph still supplies no formal T5 relationship or derived T8 year. The 400 unmatched rows still address fifteen keys. No reassignment or change of recording authority.
+- Local preview on port 8196 intermittently refused individual module requests. Reload succeeded. The automated browser suite uses its own threaded loopback server. Human acceptance remains open.
 
 ### 2026-12-12 Dashboard review
 

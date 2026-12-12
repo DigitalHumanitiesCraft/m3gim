@@ -16,7 +16,8 @@ import {
   getDocTypeId, dftLabel, expandDftFilter, ensureArray, entityName,
   roleIdOf, roleLabel, roleToken,
 } from '../utils/format.js';
-import { groupPlaces } from '../data/place-evidence.js';
+import { sourceReference } from '../data/evidence.js';
+import { groupPlaces, placeStatementKey } from '../data/place-evidence.js';
 import { AGRELON_LABELS } from '../data/constants.js';
 import { documentDateBounds, primaryYear } from '../data/loader.js';
 import { baseIds, recordsFor } from '../data/records-for.js';
@@ -192,6 +193,7 @@ function sourceKey(source) {
 function sourceRefKey(source) {
   if (!source) return '';
   if (source.key) return source.key;
+  if (source.sheet && source.row != null) return sourceReference(source.recordId, source).key;
   return JSON.stringify([source.recordId || null,
     ...SOURCE_KEYS.map(key => source[key] ?? null),
     source.nodeId || null, source.kind || null]);
@@ -210,6 +212,18 @@ function witness(kind, key, label, recordId, value, extra = {}) {
   const source = sourceOf(value);
   return { kind, key: String(key ?? ''), label: String(label ?? key ?? ''), recordId,
     source: source ? { ...source, recordId } : null, sourceKey: sourceKey(source), ...extra };
+}
+
+// A place row has the same identity and source wording in every panel.
+export function placeWitness(store, statement) {
+  const role = statement.roleId || statement.role || null;
+  return witness('place-statement', placeStatementKey(statement), statement.place, statement.recordId, statement, {
+    place: statement.place, role, roleLabel: statement.roleLabel || roleLabel(store, role) || 'Ohne Zuordnung',
+    recordedRole: statement.recordedRole, date: statement.date,
+    sourceRef: sourceReference(statement.recordId, statement.xlsxSource,
+      { nodeId: statement.id, kind: 'place-statement' }),
+    documentDate: statement.documentDate, primaryAnchor: statement.recordDate,
+  });
 }
 
 function aggregate({ key, label, recordIds = [], unit = 'documents', denominator = null,
@@ -397,7 +411,9 @@ function dimensionIndex(store, records, dimension, placeStatements) {
       if (!recordIds.has(statement.recordId)) continue;
       const record = store.records.get(statement.recordId);
       if (!record) continue;
-      if (dimension === 'place') member(record, city, city, statement);
+      if (dimension === 'place') addMember(index, statement.recordId, {
+        key: city, label: city, witness: placeWitness(store, statement),
+      });
       if (dimension === 'country') member(record, statement.placeCountry || '__missing__', statement.placeCountry || 'Land nicht erfasst', statement);
       if (dimension === 'placerole') {
         const key = statement.roleId || statement.role || '__missing__';
@@ -490,8 +506,7 @@ function boundMatrixRows(store, records, pair, placeStatements) {
       if (!recordIds.has(statement.recordId)) continue;
       cells.push({ row: { key: city, label: city },
         column: { key: statement.roleId || statement.role || '__missing__', label: statement.roleLabel || roleLabel(store, statement.roleId || statement.role) || 'Ohne Zuordnung' },
-        recordId: statement.recordId, witnesses: [witness('place-statement', statement.id || statement.place,
-          statement.place, statement.recordId, statement)], binding: 'statement', source: sourceOf(statement) });
+        recordId: statement.recordId, witnesses: [placeWitness(store, statement)], binding: 'statement', source: sourceOf(statement) });
     }
   }
   if (pair.id === 'agent-agentrole') {
@@ -633,18 +648,14 @@ export function aggregatePlaceSankey(store, ids, placeStatements = [], focus = n
     const record = store.records.get(statement.recordId);
     if (!record) continue;
     const source = sourceOf(statement);
-    const statementKey = source ? JSON.stringify([statement.recordId, sourceKey(source), statement.place,
-      statement.roleId || statement.role || '']) : String(statement.id || `${statement.recordId}:${statement.place}:${statement.role || ''}`);
+    const evidence = placeWitness(store, statement);
+    const statementKey = evidence.key;
     if (paths.has(statementKey)) continue;
     paths.set(statementKey, { statementKey, recordId: statement.recordId,
       type: { key: getDocTypeId(record) || '__missing__', label: getDocTypeId(record) ? dftLabel(store, getDocTypeId(record)) : 'Ohne Dokumenttyp' },
-      role: { key: statement.roleId || statement.role || '__missing__', label: statement.roleLabel || roleLabel(store, statement.roleId || statement.role) || 'Ohne Zuordnung' },
+      role: { key: evidence.role || '__missing__', label: evidence.roleLabel },
       place: { key: city, label: city },
-      source, witness: witness('place-statement', statementKey, statement.place, statement.recordId, statement, {
-        roleLabel: statement.roleLabel || roleLabel(store, statement.roleId || statement.role) || 'Ohne Zuordnung',
-        recordedRole: statement.roleId || statement.role ? null : statement.recordedRole,
-        date: statement.date,
-      }) });
+      source, witness: evidence });
   }
   const pathValues = [...paths.values()].filter(path =>
     !focus || ['type', 'role', 'place'].some(stage => `${stage}:${path[stage].key}` === focus));
@@ -817,7 +828,11 @@ export function aggregateExportRows(aggregates, context = {}) {
     ))).map(source => ({ witness: null, source }));
     const rows = [...witnessRows, ...supplemental];
     if (!rows.length) rows.push({ witness: null, source: null });
-    return rows.map(({ witness: value, source }) => ({
+    const filterRows = (context.getFilterWitnesses?.(item) || []).map(value => ({
+      witness: value, source: value.sourceRef || value.source, evidenceScope: 'filter',
+    }));
+    return [...rows, ...filterRows].map(({ witness: value, source, evidenceScope = 'selection' }) => ({
+      evidenceScope, filterSide: value?.filterSide || '',
       key: item.key, label: item.label, unit: item.unit || 'documents', numerator: item.count,
       denominator: item.denominator, recordIds: (item.recordIds || []).join('|'),
       descriptor: JSON.stringify(item.descriptor || null),
@@ -827,10 +842,12 @@ export function aggregateExportRows(aggregates, context = {}) {
       comparisonSide: item.comparisonSide || '',
       denominatorA: item.denominatorA ?? '', denominatorB: item.denominatorB ?? '',
       dataset: context.fingerprint || '',
-      witnessId: value?.id || value?.sourceRef?.key || value?.sourceKey || '',
+      witnessId: value?.kind === 'place-statement' ? value.key
+        : value?.id || value?.sourceRef?.key || value?.sourceKey || '',
       witnessKind: value?.kind || value?.dimension || '',
       witnessKey: value?.key || value?.value || '',
-      witnessLabel: value?.label || '', witnessRole: value?.role || '',
+      witnessLabel: value?.label || value?.value || '', witnessRole: value?.role || '',
+      recordedRole: value?.recordedRole || '', statementDate: value?.date || '',
       witnessRecordId: value?.recordId || '',
       sourceRecordId: source?.recordId || value?.recordId || '',
       sourceKey: source?.key || sourceRefKey(source),

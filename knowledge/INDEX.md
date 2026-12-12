@@ -63,7 +63,7 @@ The data findings live operationally under `data/reports/`. The errors that can 
 - Adapting the frontend: [architecture.md](architecture.md) § Frontend → [design.md](design.md).
 - Stabilising the reviewed application: [specification.md](specification.md) → [plan.md](plan.md) → [research-framework.md](research-framework.md) § Evaluation. The plan distinguishes implemented behaviour, observed checks and human acceptance.
 - Comparing place roles in the dashboard and checking excluded rows: [source coverage](journal.md#2026-12-12-source-coverage) and [human checks](plan.md#technical-evidence-for-the-human-run).
-- Checking a finding before acceptance: [dashboard review](journal.md#2026-12-12-dashboard-review) → [candidate and unresolved targets](journal.md#2026-12-12-m12-handoff) → [T1–T10 and A12](plan.md#technical-evidence-for-the-human-run) → [worksheet comparison](journal.md#2026-12-12-recording-sheets-and-chronology) → [grouping identifiers](journal.md#2026-12-12-grouping-identifiers).
+- Checking a finding before acceptance: [dashboard corrections](journal.md#2026-12-12-m12-finish) → [candidate and unresolved targets](journal.md#2026-12-12-m12-handoff) → [T1–T10 and A12](plan.md#technical-evidence-for-the-human-run) → [worksheet comparison](journal.md#2026-12-12-recording-sheets-and-chronology) → [grouping identifiers](journal.md#2026-12-12-grouping-identifiers).
 - Recording data: [recording-guide.md](recording-guide.md), which is German and addressed to the cataloguing team, then [data.md](data.md).
 - Entering from the research side: [research-framework.md](research-framework.md) → [specification.md](specification.md).
 
@@ -95,7 +95,7 @@ Every knowledge document uses these English terms. The German column is the word
 | link | Verknüpfung | One row of the link table, connecting a record to an entity or an event in a role. |
 | evidence, attested | Beleg, belegt | A record is the evidence for a statement when a link of that record carries it. A statement is attested when at least one link carries it. |
 | data point | Datenpunkt | One recorded value, that is one cell of the recording tables with sheet and row. |
-| source cell | Quellzelle, Erfassungsstelle | Sheet and row of the recording table a data point comes from. The dashboard reveals sheet and row on demand. See [export limits](testing.md#frontend-checks). |
+| source cell | Quellzelle, Erfassungsstelle | Sheet and row of the recording table a data point comes from. The dashboard reveals sheet and row on demand. See [export checks](testing.md#frontend-checks). |
 | role | Rolle | The function in which something stands at a record. Three kinds are distinguished and never called role alone: place role (contract place, guest performance, dispatch), event role (performance, rehearsal, premiere), agent role (conductor, sender, patron). |
 | stage part | Partie, Bühnenrolle | The part a singer performs in an opera. Never called role. |
 | event | Ereignis | A dated or located statement at a record, carrying a role. In the dataset the node is called Annotation. |

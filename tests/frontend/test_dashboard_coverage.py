@@ -1,4 +1,5 @@
 """Explain absent companion marks and retain usable matrix pages and headers."""
+import csv
 import json
 from urllib.parse import quote
 
@@ -18,6 +19,7 @@ def test_comparison_requires_reference_and_separates_values(frontend_server, bro
     status = panel.locator('.dashboard-chart-status')
     expect(panel.locator('.dashboard-empty')).to_contain_text('fehlt Referenz A')
     expect(status).to_be_hidden()
+    expect(panel.get_by_role('button', name='Aggregat CSV', include_hidden=True)).to_be_disabled()
     panel.get_by_label('Vergleichsdimension').select_option('place')
     panel.get_by_label('Vergleichsmaß').select_option('share')
     panel.get_by_role('button', name='Aktuellen Schnitt als A merken').click()
@@ -34,6 +36,12 @@ def test_comparison_requires_reference_and_separates_values(frontend_server, bro
         return boxes.every((r, i) => boxes.slice(i + 1).every(q =>
             r.right <= q.left || r.left >= q.right || r.bottom <= q.top || r.top >= q.bottom));
     }""")
+    panel.locator('.dashboard-values summary').click()
+    panel.locator('.dashboard-values__select', has_text='Wuppertal').filter(has_text='Überschneidung').first.click()
+    detail = page.locator('.selection-detail__panel')
+    expect(detail.locator('.selection-detail__subtitle')).to_have_text('0 Dokumente')
+    expect(detail.locator('.dashboard-selection__witnesses')).to_have_count(0)
+    detail.press('Escape')
     panel.get_by_role('button', name='Referenz A löschen').click()
     expect(status).to_be_hidden()
     page.close()
@@ -165,4 +173,158 @@ def test_matrix_clamps_saved_pages_and_keeps_headers_when_scrolling(frontend_ser
     assert body_head.evaluate('node => getComputedStyle(node).top') == 'auto'
     label = target.locator('.dashboard-matrix__axis').first
     assert label.evaluate('node => getComputedStyle(node).whiteSpace') == 'normal'
+    page.close()
+
+
+def test_every_map_and_diagram_union_preserves_source_rows(frontend_server, browser_context):
+    page = browser_context.new_page()
+    page.goto(frontend_server + '#statistik', wait_until='networkidle')
+    page.locator('[data-preset="place-roles-map"]').click()
+    for panel in page.locator('.dashboard-panel').all():
+        panel.locator('.dashboard-values summary').click()
+    # Exercise both native lists for every city without a scroll per mark.
+    result = page.evaluate("""() => {
+      const [chart, map] = document.querySelectorAll('.dashboard-panel');
+      const labels = new Map(Array.from(chart.querySelectorAll('.dashboard-values__add'),
+        button => [button.getAttribute('aria-label'), button]));
+      const sources = () => Array.from(document.querySelectorAll(
+        '.dashboard-selection__witnesses .dashboard-selection__source-state'
+      ), el => el.textContent).sort();
+      return Array.from(map.querySelectorAll('.dashboard-values__add'), button => {
+        button.parentElement.querySelector('.dashboard-values__select').click();
+        const original = sources();
+        labels.get(button.getAttribute('aria-label')).click();
+        return [original, sources()];
+      });
+    }""")
+    assert len(result) == 91
+    assert sum(len(original) for original, _ in result) == 628
+    for original, combined in result:
+        assert original == combined
+    page.keyboard.press('Escape')
+    first, second = page.locator('.dashboard-panel').all()
+    second.locator('.dashboard-values__select', has_text='Bayreuth').first.click()
+    detail = page.locator('.selection-detail__panel')
+    detail.locator('summary', has_text='Belege für diese Auswahl').click()
+    detail.get_by_role('combobox', name='Belege nach Ortsrolle').select_option(value='Aufführungsort')
+    expect(detail).to_contain_text('nur die Liste')
+    expect(detail.locator('.dashboard-selection__witnesses li:visible')).to_have_count(13)
+    first.locator('.dashboard-values__add[aria-label^="Bayreuth zur"]').click()
+    with page.expect_download() as request:
+        detail.get_by_role('button', name='Quellen JSON').click()
+    data = json.loads(request.value.path().read_text(encoding='utf-8-sig'))
+    assert len(data['marks']) == 2 and len(data['recordIds']) == 49
+    assert data['filterWitnesses'] == []
+    ids = {w['key'] for w in data['selectionWitnesses']}
+    assert len(ids) == len(data['selectionWitnesses']) == 64
+    with page.expect_download() as request:
+        detail.get_by_role('button', name='Auswahl CSV').click()
+    with request.value.path().open(encoding='utf-8-sig', newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    for unit in ('statements', 'documents'):
+        members = [r for r in rows if r['unit'] == unit]
+        assert len(members) == 64 and {r['witnessId'] for r in members} == ids
+    page.close()
+
+
+@pytest.mark.parametrize('width', [360, 1280])
+def test_dashboard_downloads_separate_filter_from_mark(frontend_server, browser_context, width):
+    page = browser_context.new_page()
+    page.set_viewport_size({'width': width, 'height': 740})
+    page.goto(frontend_server + '#statistik?ort=Bayreuth', wait_until='networkidle')
+    panel = page.locator('.dashboard-panel[data-panel-id="a"]')
+    panel.locator('.dashboard-treemap__mark', has_text='Presse').first.click()
+    detail = page.locator('.selection-detail__panel')
+    expect(detail.locator('summary', has_text='Warum passen')).to_contain_text('(15)')
+
+    def download(scope, label):
+        with page.expect_download() as request:
+            scope.get_by_role('button', name=label, exact=True).click()
+        return request.value.path().read_text(encoding='utf-8-sig')
+
+    data = json.loads(download(detail, 'Quellen JSON'))
+    assert len(data['recordIds']) == len(data['selectionWitnesses']) == 13
+    assert len(data['filterWitnesses']) == 15
+    assert {w['recordId'] for w in data['filterWitnesses']} == set(data['recordIds'])
+    assert {w['value'] for w in data['filterWitnesses']} == {'Bayreuth'}
+    rows = list(csv.DictReader(download(detail, 'Auswahl CSV').splitlines()))
+    assert len(rows) == 28
+    assert {r['sourceKey'] for r in rows if r['evidenceScope'] == 'filter'} == {
+        w['sourceRef']['key'] for w in data['filterWitnesses']
+    }
+    assert {r['sourceSheet'] for r in rows if r['evidenceScope'] == 'selection'} == {'Objekte'}
+    detail.press('Escape')
+    panel.locator('summary', has_text='Export').click()
+    exported = list(csv.DictReader(download(panel, 'Aggregat CSV').splitlines()))
+    key = data['marks'][0]['key']
+    assert [r for r in exported if r['key'] == key] == rows
+    page.close()
+
+
+def test_overlap_retains_both_filters_and_one_set_of_place_rows(frontend_server, browser_context):
+    page = browser_context.new_page()
+    page.set_viewport_size({'width': 1760, 'height': 850})
+    page.goto(frontend_server + '#statistik?ort=Bayreuth', wait_until='networkidle')
+    page.locator('[data-preset="place-roles-map"]').click()
+    panel, map_panel = page.locator('.dashboard-panel').all()
+    panel.get_by_label('Diagramm in Panel A').select_option('comparison')
+    panel.get_by_label('Vergleichsdimension').select_option('place')
+    panel.get_by_role('button', name='Aktuellen Schnitt als A merken').click()
+    page.goto(page.url.replace('ort=Bayreuth', 'ort=Z%C3%BCrich'), wait_until='networkidle')
+    panel.locator('.dashboard-values summary').click()
+    city = panel.locator('.dashboard-values__select', has_text='Bayreuth')
+    city.filter(has_text='Überschneidung').first.click()
+    detail = page.locator('.selection-detail__panel')
+    expect(detail.locator('.selection-detail__subtitle')).to_have_text('8 Dokumente')
+    with page.expect_download() as request:
+        detail.get_by_role('button', name='Quellen JSON').click()
+    data = json.loads(request.value.path().read_text(encoding='utf-8-sig'))
+    by_side = {side: [row for row in data['filterWitnesses'] if row['filterSide'] == side]
+               for side in ['A', 'B']}
+    assert len(by_side['A']) == 12 and len(by_side['B']) == 13
+    for rows in by_side.values():
+        assert {row['recordId'] for row in rows} == set(data['recordIds'])
+    with page.expect_download() as request:
+        detail.get_by_role('button', name='Auswahl CSV').click()
+    with request.value.path().open(encoding='utf-8-sig', newline='') as stream:
+        exported = list(csv.DictReader(stream))
+    assert {(row['filterSide'], row['sourceKey']) for row in exported if row['evidenceScope'] == 'filter'} == {
+        (w['filterSide'], w['sourceRef']['key']) for w in data['filterWitnesses']
+    }
+    city.filter(has_text='Auswahl B').first.click()
+    map_panel.locator('.dashboard-values summary').click()
+    map_panel.locator('.dashboard-values__add[aria-label^="Bayreuth zur"]').click()
+    expect(detail.locator('.dashboard-selection__evidence')).to_have_text('12 Belege')
+    page.close()
+
+
+def test_phone_can_extend_a_selection_without_losing_its_source(frontend_server, browser_context):
+    page = browser_context.new_page()
+    page.set_viewport_size({'width': 360, 'height': 740})
+    page.goto(frontend_server + '#statistik', wait_until='networkidle')
+    page.locator('[data-preset="place-roles-map"]').click()
+    chart, map_panel = page.locator('.dashboard-panel').all()
+    chart.locator('.dashboard-sankey__label', has_text='Wuppertal').click()
+    detail = page.locator('.selection-detail__panel')
+    extend = detail.get_by_role('button', name='Auswahl erweitern')
+    expect(extend).to_be_visible(timeout=1500)
+    extend.click()
+    resume = page.get_by_role('button', name='Zur Auswahl zurück')
+    resume.click()
+    expect(detail.locator('.selection-detail__title')).to_have_text('Wuppertal')
+    extend.click()
+    map_panel.locator('.dashboard-values summary').click()
+    map_panel.locator('.dashboard-values__add[aria-label^="Wuppertal zur"]').click()
+    expect(resume).to_be_hidden()
+    expect(detail.locator('.dashboard-selection__marks li')).to_have_text([
+        'Wuppertal (Ortsrollen)×', 'Wuppertal (Ortskarte)×',
+    ])
+    expect(detail.locator('.dashboard-selection__evidence')).to_have_text('2 Belege')
+    detail.locator('summary', has_text='Belege für diese Auswahl').click()
+    detail.get_by_role('button', name='NIM_023 5').click()
+    expect(page.locator('.archiv-row--detail .inline-detail__head-sig')).to_have_text('UAKUG/NIM_023 5')
+    page.locator('#btn-statistik').click()
+    expect(detail.locator('.dashboard-selection__evidence')).to_have_text('2 Belege')
+    detail.press('Escape')
+    expect(resume).to_be_hidden()
     page.close()
