@@ -38,6 +38,25 @@ This section carries what the next session needs. Accepted future work lives in 
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
 
+### 2026-12-12 Dashboard reading
+
+Two independent agents used the visible interface without a route or expected results. Project rules supplied general source criticism. The first read `bd49bcf` at 1280 × 800. The second checked the changed interface after reload at that width and by touch at 360 × 740. The recording cut stayed fixed (graph SHA-256 prefix `b62a74714b95`). Both reached catalogue entries through the place selection, evidence disclosure and signature.
+
+- The diagram counts 628 place statements and the map refers to 144 documents. Zürich has 63 statements in 42 documents. The review `NIM_004 2` mentions Zürich (Box 1 row 65). Wuppertal has two statements in two documents. `NIM_005 17` gives a contract place (Box 1 row 1205) and `NIM_023 5` a performance place (Box 2 row 134). Neither statement has a bound date. These findings do not establish travel.
+- The first reader found the A/B totals below the plot. The full linked cut and Zürich share 42 documents. Zürich and Wuppertal share none. The second reader independently checked the intersection using the place filter and opened the Zürich review on the phone. The return path ends at the catalogue entry. The row references above were checked separately against the export.
+- Before a reference was pinned, the empty panel reported zero coverage. Adjacent A/B labels overlapped. The amended chart uses the existing coverage line for both denominators and overlap, suppresses the premature count and fits the plot to the panel. The browser regression in `tests/frontend/test_dashboard_coverage.py` checks both widths, reference creation and clearing, changed B, overlap and number bounds.
+- Both readers reported losing sight of the selected place as the detail opened. The second used text search to find Wuppertal low in the diagram. Parallel loads initially failed, individual loads after refresh succeeded. These observations remain for the team run. The exercise excludes original documents, the other paired tasks and academic acceptance.
+
+### 2026-12-12 Recording authority
+
+The [worksheet comparison](#2026-12-12-recording-sheets-and-chronology) uses the displayed Google Sheets values read on 12 December and the exports retained in `bd49bcf`. For repeated names, a second check compared role frequencies within equal-sized groups sharing signature, folio, type and name. Cancelling matching roles gives a minimum difference of 71 out of 1,661 grouped rows in Box 1 and 61 out of 139 in Box 2. These figures overlap the worksheet comparison. They identify differences in distributions, without pairing repeated rows or inferring the direction of revision.
+
+- Mobility. In Box 1, `NIM_005 15` accounts for 68 of the 71 differences across types. Both versions have the same 20 place statements by name and multiplicity. The export records 19 contract places and one residence. The online version marks all 20 as mentions. Zürich occurs five times (export rows 985, 991, 997, 1008, 1020). Neither reading proves five visits. In Box 2, `NIM_023 5` retains Wuppertal as a performance place. The change from `Probenbeginn` to `probe` concerns a separate date. The Wuppertal contract-place witness in Box 1 row 1205 has no matching online row for `NIM_005 17`. The two-document result applies to this cut.
+- Performance evidence. Box 2 records six stage-role rows as `Aufführung` locally and `Aufnahme` online (99, 100, 158, 171, 181, 194). For `NIM_023 11`, both object titles say the contract was unfulfilled. Local notes preserve this qualification alongside separate roles. The online role column reads `nicht eingehalten` for seven comparable rows (200, 202–207). The listed May dates cannot establish that the performances took place.
+- Coverage. All five changed object statuses read `begonnen` locally and `erledigt` online. Two of these folios, `NIM_134 4_3` and `4_29`, have 33 and two local links respectively and none under the same key online in Box 5. Completion flags cannot establish that an export is complete.
+
+The cataloguing team needs to identify the authoritative export for each disputed sheet and whether changes encode a revised role vocabulary, a source correction or partial coverage. Keep the existing cut until the scope and the treatment of repeated witnesses are confirmed. The [acceptance plan](plan.md#technical-evidence-for-the-human-run) uses that cut.
+
 ### 2026-12-12 Grouping identifiers
 
 - Baseline `f9c7288`. Rebuilt both graphs from the same versioned recording exports. The [model](data-model.md) now preserves grouping identifiers as text. All 172 references agree with their 151 source rows. This corrects the collapse reported below for 93 references across 75 rows. The set of RDF identifiers is unchanged. The only other content change removes the unsupported publication year and its provenance for Q731927 under [AF-11](../data/reports/reconciliation-register.md). No other cache entry changed.

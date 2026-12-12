@@ -1,9 +1,11 @@
 import { el } from '../utils/dom.js';
 
-const documentCount = count => `${count} ${count === 1 ? 'Dokument' : 'Dokumente'}`;
+export const documentCount = count => `${count} ${count === 1 ? 'Dokument' : 'Dokumente'}`;
 const denominator = count => `${count} ${count === 1 ? 'Dokument' : 'Dokumenten'}`;
 
 export function chartCoverageSummary({ cutIds, aggregates, coverage = {} }, selectedIds = []) {
+  // A comparison without a reference has no denominator or missing witnesses.
+  if (coverage === null) return { overview: '', selection: '' };
   const cut = new Set(cutIds);
   const represented = new Set(aggregates.flatMap(item => item.recordIds || []));
   const visible = new Set(coverage.visibleRecordIds || represented);

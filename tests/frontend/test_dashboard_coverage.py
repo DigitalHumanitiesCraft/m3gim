@@ -9,6 +9,37 @@ pytestmark = pytest.mark.frontend
 
 
 @pytest.mark.parametrize('width', [360, 1280])
+def test_comparison_requires_reference_and_separates_values(frontend_server, browser_context, width):
+    page = browser_context.new_page()
+    page.set_viewport_size({'width': width, 'height': 800})
+    page.goto(frontend_server + '#statistik?ort=Z%C3%BCrich', wait_until='networkidle')
+    panel = page.locator('.dashboard-panel[data-panel-id="a"]')
+    panel.get_by_label('Diagramm in Panel A').select_option('comparison')
+    status = panel.locator('.dashboard-chart-status')
+    expect(panel.locator('.dashboard-empty')).to_contain_text('fehlt Referenz A')
+    expect(status).to_be_hidden()
+    panel.get_by_label('Vergleichsdimension').select_option('place')
+    panel.get_by_label('Vergleichsmaß').select_option('share')
+    panel.get_by_role('button', name='Aktuellen Schnitt als A merken').click()
+    expect(status).to_contain_text('Überschneidung: 42')
+    page.goto(page.url.replace('ort=Z%C3%BCrich', 'ort=Wuppertal'), wait_until='networkidle')
+    expect(status).to_have_text('Referenz A: 42 Dokumente. Auswahl B: 2 Dokumente. Überschneidung: 0.')
+    values = panel.locator('.dashboard-compare__value')
+    expect(values.first).to_be_visible()
+    assert panel.locator('.dashboard-compare').evaluate(
+        'svg => svg.clientWidth <= svg.parentElement.clientWidth'
+    )
+    assert values.evaluate_all("""labels => {
+        const boxes = labels.map(label => label.getBoundingClientRect());
+        return boxes.every((r, i) => boxes.slice(i + 1).every(q =>
+            r.right <= q.left || r.left >= q.right || r.bottom <= q.top || r.top >= q.bottom));
+    }""")
+    panel.get_by_role('button', name='Referenz A löschen').click()
+    expect(status).to_be_hidden()
+    page.close()
+
+
+@pytest.mark.parametrize('width', [360, 1280])
 def test_place_label_opens_its_own_witnesses(frontend_server, browser_context, width):
     page = browser_context.new_page()
     page.set_viewport_size({'width': width, 'height': 740})

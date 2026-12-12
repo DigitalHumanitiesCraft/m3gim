@@ -63,6 +63,8 @@
 }
 .dashboard-treemap__label { fill: var(--color-text-inverse); font-weight: var(--weight-semibold); }
 .dashboard-sankey, .dashboard-treemap .dashboard-svg { min-width: 0; }
+.dashboard-compare { min-width: 0; }
+.dashboard-compare__label, .dashboard-compare__value { font-size: 18px; }
 .dashboard-sankey__label { pointer-events: all; font-size: 16px; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
 .dashboard-time__mark + .tick text, .dashboard-svg .tick text { font-size: 15px; }
 .dashboard-breadcrumb, .dashboard-local-focus, .dashboard-time-range {

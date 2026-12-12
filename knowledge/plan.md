@@ -30,7 +30,7 @@ E-301 governs source fidelity. Unknown types and inseparable composites remain n
 
 The phone tab repair reached `main` in `6e250ad`. The two interface rounds remain separate. The fifth reading of `ui-variant-r2` at `c4e2480` withheld acceptance. Keep the approved view budgets and initially folded filters. Review the outstanding reader-facing text, date grouping, live counts and phone layout on a stable revision before the next independent reading. [journal.md](journal.md) records the findings.
 
-Next executable step: record the project lead's task-set review toward 0.9. Reconcile the divergent box exports with the cataloguing team before importing corrections. Recheck the graph after any import. Technical verification and publication do not establish scholarly acceptance; A12 and the complete unaided execution and interpretation of T1–T10 remain unobserved.
+Next executable step: record the project lead's task-set review toward 0.9. Confirm [recording authority](journal.md#2026-12-12-recording-authority) with the cataloguing team before importing corrections. Recheck the graph after any import. The project team has yet to complete A12 and T1–T10 unaided.
 
 ## Search, places and dashboard
 
@@ -68,7 +68,7 @@ This table specifies the result to demonstrate. The existing story-coverage tabl
 | A9. Geometry and access | Real dense content at 390, 800, 1440 and 2048 pixels; two dense panels plus a 300-pixel detail; normal/reduced motion; open, replace and close detail | Remaining container width governs panel stacking/dialog placement. Verify map centring after resize, bounded horizontal/vertical content, complete source scrolling and reachable close/back controls. Every selectable SVG bar, band or node has an equivalent keyboard-operable selection path, using native lists or a tested roving interaction. Escape restores focus to the correct originating panel. Labels name unit and outcome. Chronik positions and network layout/zoom retain their invariants. |
 | A10. Persistence and comparison | Reload, direct legacy URLs, browser back/forward, undo/redo, pinned A against B and changed dataset | Active cut, typed predicates and panel configuration restore without duplicated history events. Both comparison denominators and overlapping IDs remain visible. Invalid saved predicates and stale references cannot broaden silently. |
 | A11. Actual extraction | Select an aggregate, add sources to existing Korb, download aggregate table and source exports | Downloads match independent record and dimension-witness sets and distinguish filter witnesses from further document context. They include count unit, denominator and dataset identity. Explicit basket add is a deduplicated union. Existing CSV/BibTeX/JSON-LD/GEXF and network exports retain their guarantees; source/debug columns stay out of ordinary display. |
-| A12. Research interpretation | Guided T1–T10 plus the paired-view tasks below | A researcher completes the task without coaching, identifies what is counted, distinguishes co-mention from bound assertion and cites the evidence. Agent review prepares this run but cannot replace its acceptance. |
+| A12. Research interpretation | T1–T10 plus the paired-view tasks below | A researcher completes the task without coaching, identifies what is counted, distinguishes co-mention from bound assertion and cites the evidence. Agent review prepares this run but cannot replace its acceptance. |
 
 Paired-view acceptance tasks are treemap to work/type matrix with the source documents of a selected category; temporal brush to matrix with an explanation of undated context; Sankey role to map with explicit statement/document counts and missing coordinates; and UpSet intersection to time distribution with the matching source records. An A/B task additionally asks the researcher to identify both denominators and shared documents before interpreting a difference.
 
@@ -83,8 +83,8 @@ Separate reviewers checked the plan for source and story adequacy and the implem
 | Register acceptance | The implementation now labels composers, separates actions and expands complete role/co-mention lists in the shared detail | A researcher reaches and interprets sourced properties, recorded roles, co-mentions and attesting documents without help |
 | Work/part binding | E-301 removes the single-work inference that assigned Amneris and Venus to Tristan und Isolde through `NIM_004_34` | Verify explicit index bindings and source-local composites; retain every other part as unassigned |
 | Search interpretation | The project lead accepted the revised text/place search test; common controls and bound entity/role semantics passed agent checks | Broader research interpretation of role-bound and co-mentioned results remains part of A12 |
-| Orte and dashboard acceptance | The compact navigator and coordinated panels implement the approved direction | Focused A4–A11 checks passed; the combined regression result is in Git history. A12 and T1–T10 require guided research interpretation |
-| Guided acceptance | Delegated technical verification is complete; remaining research paths have not received full human acceptance | Record successful research interpretation and remaining failures separately |
+| Orte and dashboard acceptance | The compact navigator and coordinated panels implement the approved direction | Focused A4–A11 checks passed; the combined regression result is in Git history. A12 and T1–T10 require unaided interpretation by researchers |
+| Human acceptance | Delegated technical verification is complete; remaining research paths have not received full human acceptance | Record successful research interpretation and remaining failures separately |
 
 ## Place evidence and remaining mobility scope
 
@@ -164,7 +164,7 @@ Checks of the versioned cut on 2026-12-12 complement the samples above. [Sheet d
 - T6–T7. Verified independent role chips in both samples and navigation to `NIM_007_5_2` with a changed signature and URL in one detail. Check source meaning and citability.
 - T8. The 1959 statements appear in Chronik, but the document year is 1968. This sample demonstrates separate dates. It cannot satisfy a requirement for a derived document year.
 - T9–T10. The place drill-down preserves the filter. Wuppertal lacks admitted coordinates. Check exclusions and return to the witness. B725 is blank in both object tables and C725 reads `11_62`. The [handover](../data/reports/source-errors-handover-2026-09-01.md) identifies the defect. The intended signature needs editorial confirmation.
-- A12 remains unobserved. Record success, wrong turns and stalls for each unaided task and the five paired comparisons above. Ask for the unit, overlap where applicable, the source row and the limits of the claim. Record T5 and T8 limitations explicitly before judging task success.
+- The [independent A12 exercise](journal.md#2026-12-12-dashboard-reading) covered the place pair and A/B comparison. The team run is outstanding. Record success, wrong turns and stalls for each unaided task and the five paired comparisons above. Ask for the unit, overlap where applicable, the source row and the limits of the claim. Record T5 and T8 limitations explicitly before judging task success.
 
 ## Source and model limits requiring acceptance
 
