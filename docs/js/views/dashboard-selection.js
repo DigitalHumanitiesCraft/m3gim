@@ -4,6 +4,7 @@ import { detailDisclosure } from '../ui/detail-disclosure.js';
 import { getFilter, setFilter } from '../ui/filter-state.js';
 import { navigateToView } from '../ui/router.js';
 import { isInKorb, toggleKorb } from '../ui/basket.js';
+import { formatDate } from '../utils/date-parser.js';
 import { formatSignatur, roleLabel } from '../utils/format.js';
 import { aggregateExportRows } from './statistik-data.js';
 import { downloadCsv, downloadJson, unitLabel } from './dashboard-shared.js';
@@ -19,18 +20,24 @@ const WITNESS_KINDS = Object.freeze({
 });
 
 function witnessKind(item) {
+  if (item.kind === 'place-statement' && item.roleLabel) {
+    return item.roleLabel[0].toLocaleUpperCase('de-AT') + item.roleLabel.slice(1);
+  }
   return WITNESS_KINDS[item.kind] || WITNESS_KINDS[item.sourceRef?.kind]
     || WITNESS_KINDS[item.dimension] || 'Beleg';
 }
 
 function witnessText(store, item) {
-  const main = item.label || item.value || item.originalValue || item.key || 'Ohne Anzeigeform';
+  if (item.kind === 'place-statement' && item.roleLabel) {
+    return [item.place || item.label, formatDate(item.date)].filter(Boolean).join(', ');
+  }
+  const main = item.label || item.value || item.originalValue || 'Ohne Anzeigeform';
   const role = item.roleLabel || (item.role ? roleLabel(store, item.role) : '');
   const details = [role, item.anchorDate || item.date,
     item.association === 'derived-single-work' ? 'aus genau einem Werk im Dokument abgeleitet' : null,
     item.association === 'unassigned' ? 'keinem Werk zugeordnet' : null]
     .filter(value => value && !String(main).includes(String(value)));
-  return details.length ? `${main} · ${details.join(' · ')}` : main;
+  return details.length ? `${main} (${details.join(', ')})` : main;
 }
 
 function witnessSource(item) {
@@ -49,7 +56,7 @@ function witnessList(store, items, emptyLabel) {
       el('span', {}, witnessText(store, item)),
       el('button', { type: 'button', className: 'ui-action', onClick: () => navigateToView('bestand', {
         recordId: item.recordId, preserveFilter: true,
-      }) }, record ? formatSignatur(record['rico:identifier']) : item.recordId),
+      }) }, record ? formatSignatur(record['rico:identifier']) : 'Dokument ohne Signatur'),
       hasOriginal ? null : el('span', { className: 'dashboard-selection__source-state' }, 'Originalstelle nicht erfasst')));
   }
   return list;
@@ -100,7 +107,7 @@ export function createDashboardSelection({ host, store, fingerprint, getQueryWit
     content.appendChild(actions);
     if (marks.length > 1) {
       content.appendChild(el('p', { className: 'dashboard-selection__union' },
-        `ODER-Auswahl aus ${marks.length} Markierungen; ${merged.recordIds.length} distinkte Dokumente.`));
+        `ODER-Auswahl aus ${marks.length} Markierungen`));
       const chips = el('ul', { className: 'dashboard-selection__marks' });
       marks.forEach((mark, index) => chips.appendChild(el('li', {},
         el('span', {}, mark.label), el('button', { type: 'button', className: 'ui-action',
@@ -108,7 +115,9 @@ export function createDashboardSelection({ host, store, fingerprint, getQueryWit
       content.appendChild(chips);
     }
     content.appendChild(el('p', { className: 'dashboard-selection__evidence' },
-      `${merged.witnesses.length} ${merged.witnesses.length === 1 ? 'Beleg' : 'Belege'} · ${merged.sourceRefs.length} ${merged.sourceRefs.length === 1 ? 'Quellenstelle' : 'Quellenstellen'}`));
+      merged.witnesses.length === merged.sourceRefs.length
+        ? `${merged.witnesses.length} ${merged.witnesses.length === 1 ? 'Beleg' : 'Belege'}`
+        : `${merged.witnesses.length} ${merged.witnesses.length === 1 ? 'Beleg' : 'Belege'}, ${merged.sourceRefs.length} ${merged.sourceRefs.length === 1 ? 'Quellenstelle' : 'Quellenstellen'}`));
     const bindings = new Set(marks.map(mark => mark.dimensions?.binding));
     const associations = new Set(merged.witnesses.map(item => item.association));
     if (bindings.has('co-mention')) content.appendChild(el('p', { className: 'dashboard-note' },
@@ -125,7 +134,7 @@ export function createDashboardSelection({ host, store, fingerprint, getQueryWit
       `Warum passen diese Dokumente zum Filter? (${queryWitnesses.length})`,
       witnessList(store, queryWitnesses, 'Keine Trefferbelege vorhanden.')));
     if (merged.witnesses.length) {
-      content.appendChild(detailDisclosure(`Belege für diese Auswahl (${merged.witnesses.length})`,
+      content.appendChild(detailDisclosure('Belege für diese Auswahl',
         witnessList(store, merged.witnesses, 'Keine Belege vorhanden.')));
     }
     const list = el('ul', { className: 'dashboard-selection__records' });
@@ -133,17 +142,15 @@ export function createDashboardSelection({ host, store, fingerprint, getQueryWit
       const record = store.records.get(id);
       const open = el('button', { type: 'button', className: 'ui-action', dataset: { recordId: id }, onClick: () => navigateToView('bestand', {
         recordId: id, preserveFilter: true,
-      }) }, record ? `${formatSignatur(record['rico:identifier'])} · ${record['rico:title'] || '(ohne Titel)'}` : id);
+      }) }, record ? `${formatSignatur(record['rico:identifier'])} – ${record['rico:title'] || '(ohne Titel)'}` : 'Dokument ohne Signatur');
       list.appendChild(el('li', {}, open));
     }
     const count = merged.recordIds.length;
     const documents = `${count} ${unitLabel('documents', count)}`;
-    content.appendChild(detailDisclosure(`Quellen ansehen (${documents})`, list));
-    const units = [...new Set(marks.map(mark => mark.unit || 'documents'))];
+    content.appendChild(detailDisclosure('Quellen ansehen', list));
     detail.open({ title: marks.length === 1 ? marks[0].label : 'Kombinierte Belegauswahl',
       kicker: 'Dashboard-Belege',
-      subtitle: units.length === 1 && units[0] === 'documents' ? documents
-        : `${documents} · Gezählt werden: ${units.map(unit => unitLabel(unit, 2)).join(' / ')}`,
+      subtitle: documents,
       content, trigger: lastTrigger });
     onHighlight(new Set(merged.recordIds));
   }

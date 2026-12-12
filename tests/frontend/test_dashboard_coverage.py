@@ -8,6 +8,28 @@ from playwright.sync_api import expect
 pytestmark = pytest.mark.frontend
 
 
+@pytest.mark.parametrize('width', [360, 1280])
+def test_place_label_opens_its_own_witnesses(frontend_server, browser_context, width):
+    page = browser_context.new_page()
+    page.set_viewport_size({'width': width, 'height': 740})
+    page.goto(frontend_server + '#statistik')
+    page.locator('[data-preset="place-roles-map"]').click()
+    chart = page.locator('.dashboard-sankey')
+    expect(page.locator('.dashboard-chart-status').first).to_contain_text('weder Reise noch Auftritt')
+    assert chart.evaluate('svg => svg.clientWidth <= svg.parentElement.clientWidth')
+    chart.locator('.dashboard-sankey__label', has_text='Zürich').click()
+    detail = page.locator('.selection-detail__panel')
+    expect(detail.locator('.selection-detail__title')).to_have_text('Zürich')
+    expect(detail.locator('.selection-detail__subtitle')).to_have_text('42 Dokumente')
+    detail.locator('summary', has_text='Belege für diese Auswahl').click()
+    roles = detail.locator('.dashboard-selection__witness-kind')
+    expect(roles).to_have_count(63)
+    expect(roles.filter(has_text='Erwähnt')).to_have_count(7)
+    expect(roles.filter(has_text='Aufführungsort')).to_have_count(0)
+    detail.press('Escape')
+    expect(detail).to_be_hidden()
+
+
 @pytest.mark.parametrize('width', [390, 1440])
 def test_receipt_explains_absent_work_without_changing_filter(frontend_server, browser_context, width):
     page = browser_context.new_page()
@@ -15,7 +37,7 @@ def test_receipt_explains_absent_work_without_changing_filter(frontend_server, b
     page.goto(frontend_server + '#statistik?suche=Z%C3%BCrich', wait_until='networkidle')
     first = page.locator('.dashboard-panel[data-panel-id="a"]')
     second = page.locator('.dashboard-panel[data-panel-id="b"]')
-    expect(first.locator('.dashboard-chart-status')).to_contain_text('45 von 45 Dokumenten')
+    expect(first.locator('.dashboard-chart-status')).to_have_text('45 Dokumente')
     first.locator('.dashboard-values > summary').click()
     url = page.url
     first.locator('.dashboard-values__select').filter(has_text='Quittung').click()

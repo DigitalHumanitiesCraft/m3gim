@@ -631,7 +631,10 @@ export function aggregatePlaceSankey(store, ids, placeStatements = []) {
       type: { key: getDocTypeId(record) || '__missing__', label: getDocTypeId(record) ? dftLabel(store, getDocTypeId(record)) : 'Ohne Dokumenttyp' },
       role: { key: statement.roleId || statement.role || '__missing__', label: statement.roleLabel || roleLabel(store, statement.roleId || statement.role) || 'Rolle nicht erfasst' },
       place: { key: cityOf(statement.place), label: cityOf(statement.place) },
-      source, witness: witness('place-statement', statementKey, statement.place, statement.recordId, statement) });
+      source, witness: witness('place-statement', statementKey, statement.place, statement.recordId, statement, {
+        roleLabel: statement.roleLabel || roleLabel(store, statement.roleId || statement.role) || 'Rolle nicht erfasst',
+        date: statement.date,
+      }) });
   }
   const pathValues = [...paths.values()];
   const makeGroups = (left, right) => {

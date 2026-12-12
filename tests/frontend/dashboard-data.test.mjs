@@ -6,6 +6,32 @@ import {
   idsForSet,
 } from '../../docs/js/views/statistik-data.js';
 
+import { storeFromShipped } from './_shipped.mjs';
+import { baseRecords } from '../../docs/js/data/records-for.js';
+import { buildOccurrences } from '../../docs/js/data/place-evidence.js';
+
+test('shipped document types partition the entire dashboard cut', async () => {
+  const store = await storeFromShipped();
+  const ids = new Set(baseRecords(store).map(record => record['@id']));
+  const leaves = node => node.children?.length ? node.children.flatMap(leaves) : node.recordIds;
+  const assigned = leaves(aggregateTreemap(store, ids));
+  assert.equal(assigned.length, ids.size);
+  assert.deepEqual(new Set(assigned), ids);
+});
+
+test('Zürich place evidence distinguishes mentions from performance places', async () => {
+  const store = await storeFromShipped();
+  const ids = new Set(baseRecords(store).map(record => record['@id']));
+  const model = aggregatePlaceSankey(store, ids, buildOccurrences(store));
+  const paths = model.paths.filter(path => path.place.label === 'Zürich');
+  assert.equal(paths.length, 63);
+  assert.equal(new Set(paths.map(path => path.recordId)).size, 42);
+  assert.equal(paths.filter(path => path.witness.roleLabel === 'erwähnt').length, 7);
+  assert.ok(paths.every(path => path.witness.roleLabel === path.role.label));
+  assert.ok(paths.every(path => path.role.key !== 'm3gim-vocab:performancePlace'));
+  assert.ok(model.paths.some(path => path.role.key === 'm3gim-vocab:performancePlace'));
+});
+
 const source = (sheet, row) => ({ 'm3gim-ontology:xlsxSource': {
   'm3gim-ontology:xlsxSheet': sheet, 'm3gim-ontology:xlsxRow': row,
 } });

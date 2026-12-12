@@ -121,6 +121,7 @@ export function renderStatistik(store, container) {
       const selected = button.dataset.preset === active?.id;
       button.setAttribute('aria-pressed', String(selected));
     }
+    presetStatus.classList.toggle('visually-hidden', Boolean(active));
     presetStatus.textContent = active ? `Aktiv: ${active.label}` : 'Freie Kombination';
   }
 

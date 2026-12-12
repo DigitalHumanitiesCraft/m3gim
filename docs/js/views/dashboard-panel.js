@@ -17,7 +17,7 @@ export const CHARTS = Object.freeze([
   { id: 'treemap', label: 'Dokumenttypen-Treemap', render: renderTreemap, unit: 'Dokumente' },
   { id: 'matrix', label: 'Matrix', render: renderMatrix, unit: 'Dokumente' },
   { id: 'time', label: 'Zeitverteilung', render: renderTime, unit: 'Dokumente' },
-  { id: 'sankey', label: 'Ortsaussagen-Sankey', render: renderSankey, unit: 'Ortsaussagen' },
+  { id: 'sankey', label: 'Ortsrollen', render: renderSankey, unit: 'Ortsaussagen' },
   { id: 'upset', label: 'Mengenschnitte (UpSet)', render: renderUpSet, unit: 'Dokumente' },
   { id: 'comparison', label: 'A/B-Vergleich', render: renderComparison, unit: 'Dokumente oder Anteil' },
   { id: 'map', label: 'Ortskarte', render: renderPlaceMap, unit: 'Dokumente' },
@@ -179,7 +179,7 @@ export function createDashboardPanel({ id, host, initial, context, onState }) {
     }));
     const controls = specificControls(panel, state, context);
     for (const control of controls.primary) header.appendChild(control);
-    header.appendChild(el('span', { className: 'dashboard-panel__unit' }, `Einheit: ${chart.unit}`));
+    if (chart.id === 'comparison') header.appendChild(el('span', { className: 'dashboard-panel__unit' }, chart.unit));
     const reset = el('button', { type: 'button', className: 'ui-action dashboard-panel__action',
       onClick: () => { state = normalizePanelConfig({ chart: state.chart, config: DEFAULTS[state.chart] }, state.chart); onState(state); draw(); } }, 'Ansicht zurücksetzen');
     controls.display.push(reset);

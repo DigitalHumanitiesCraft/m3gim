@@ -3,7 +3,7 @@ import { aggregatePlaceSankey } from './statistik-data.js';
 import { CHART_COLORS, svgEl, bindSvgAction, appendAccessibleList, emptyState, setHighlighted } from './dashboard-shared.js';
 
 const PIXELS_PER_STATEMENT = 1.25;
-const NODE_GAP = 17;
+const NODE_GAP = 20;
 
 function unique(values, keyOf) {
   return [...new Map(values.map(value => [keyOf(value), value])).values()];
@@ -57,7 +57,7 @@ function layout(model, width) {
   const laid = new Map();
   model.stages.forEach((stage, stageIndex) => {
     const sorted = [...stage.nodes].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'de'));
-    let cursor = 0;
+    let cursor = 12;
     for (const node of sorted) {
       const h = node.statementCount * PIXELS_PER_STATEMENT;
       laid.set(`${stage.stage}:${node.key.replace(`${stage.stage}:`, '')}`, { ...node, x: stageX[stageIndex], y: cursor, h, w: 18 });
@@ -83,8 +83,8 @@ export function renderSankey(host, context) {
     model = sankeyForPaths(complete, paths);
   } else model = sankeyForPaths(complete, complete.paths);
   const links = model.links;
-  const width = 760;
-  const height = Math.max(300, ...model.stages.map(stage => (
+  const width = 540;
+  const height = 20 + Math.max(300, ...model.stages.map(stage => (
     model.statementCount * PIXELS_PER_STATEMENT + Math.max(0, stage.nodes.length - 1) * NODE_GAP
   )));
   const svg = svgEl('svg', { class: 'dashboard-svg dashboard-sankey', viewBox: `0 0 ${width} ${height}`,
@@ -114,10 +114,10 @@ export function renderSankey(host, context) {
       const group = svgEl('g', { class: 'dashboard-mark dashboard-sankey__node' });
       group.append(svgEl('rect', { x: node.x, y: node.y, width: node.w, height: node.h,
         fill: CHART_COLORS[stageIndex] }));
-      const anchor = stageIndex === 2 ? 'end' : 'start';
-      const tx = stageIndex === 2 ? node.x - 5 : node.x + node.w + 5;
+      const anchor = ['start', 'middle', 'end'][stageIndex];
+      const tx = [node.x + node.w + 5, width / 2, node.x - 5][stageIndex];
       group.append(svgEl('text', { x: tx, y: node.y + Math.min(node.h - 1, 11),
-        'text-anchor': anchor, class: 'dashboard-sankey__label' }, `${item.label} · ${item.statementCount}`));
+        'text-anchor': anchor, class: 'dashboard-sankey__label' }, `${item.label} (${item.statementCount})`));
       setHighlighted(group, item, context.highlightedIds); bindSvgAction(group, item, context); svg.appendChild(group);
     }
   });
@@ -129,9 +129,10 @@ export function renderSankey(host, context) {
     for (const node of model.stages.flatMap(stage => stage.nodes)) select.appendChild(el('option', { value: node.key }, node.label));
     controls.append(select, el('button', { type: 'button', className: 'ui-action', onClick: () => context.onConfig({ focus: select.value }) }, 'Zweig lokal fokussieren'));
   }
-  host.append(controls, el('p', { className: 'dashboard-note' },
-    `${model.statementCount} konkrete Ortsaussagen in ${model.recordIds.length} Dokumenten. Die Bänder beschreiben Quellenbelege zwischen Dokumenttyp, Ortsrolle und Ort.`));
+  host.appendChild(controls);
+  const unit = model.statementCount === 1 ? 'Ortsangabe' : 'Ortsangaben';
+  const overview = `${model.statementCount} ${unit} nach Dokumenttyp, Rolle und Ort. Eine Nennung allein belegt weder Reise noch Auftritt.`;
   const aggregates = [...model.stages.flatMap(stage => stage.nodes), ...model.links, ...model.pathAggregates];
   appendAccessibleList(host, aggregates, context);
-  return { aggregates, destroy() { clear(host); } };
+  return { aggregates, coverage: { overview }, destroy() { clear(host); } };
 }

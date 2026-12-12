@@ -3,6 +3,11 @@ import { aggregateMatrix, MATRIX_PAIRS } from './statistik-data.js';
 import { appendAccessibleList, emptyState, selectionIntersects, unitLabel } from './dashboard-shared.js';
 
 const PAGE = 14;
+const BINDING_LABELS = {
+  'co-mention': 'im selben Dokument genannt', recorded: 'im Dokument erfasst',
+  statement: 'in derselben Angabe erfasst', relationship: 'Beziehung erfasst',
+  derived: 'Zuordnung abgeleitet', unassigned: 'Werk nicht zugeordnet',
+};
 const DIMENSION_LABELS = Object.freeze({
   doctype: 'Dokumenttyp', time: 'Zeit', work: 'Werk', composer: 'Komponist',
   stagepart: 'Bühnenrolle', person: 'Person', institution: 'Institution',
@@ -96,13 +101,13 @@ export function renderMatrix(host, context) {
         'aria-label': `${row.label} lokal fokussieren`, onClick: () => context.onConfig({ rows: [row.key], page: 0 }) }, '↘')));
     for (const column of shownColumns) {
       const cell = data.cells.find(value => value.row.key === row.key && value.column.key === column.key);
-      if (!cell) { tr.appendChild(el('td', { className: 'dashboard-matrix__empty' }, '–')); continue; }
+      if (!cell) { tr.appendChild(el('td', { className: 'dashboard-matrix__empty', 'aria-label': 'Kein Beleg' })); continue; }
       const value = measure === 'row-share' ? cell.count / Math.max(1, rowTotals.get(row.key)) : cell.count;
       const text = measure === 'row-share' ? `${Math.round(value * 100)} %` : String(value);
       const maxCell = Math.max(...data.cells.map(item => item.count), 1);
       const quantile = Math.max(1, Math.ceil(5 * cell.count / maxCell));
       const button = el('button', { type: 'button', className: `dashboard-matrix__cell dashboard-matrix__cell--q${quantile}`,
-        dataset: { tip: `${cell.label}; ${cell.binding === 'co-mention' ? 'Dokument-Co-Mention' : cell.binding}`, tipWrap: '' },
+        dataset: { tip: [cell.label, BINDING_LABELS[cell.binding]].filter(Boolean).join(' – '), tipWrap: '' },
         'aria-label': `${cell.label}: ${text}`,
         onClick: () => context.onSelect(cell, button) }, text);
       button._dashboardAggregate = cell;
@@ -122,10 +127,10 @@ export function renderMatrix(host, context) {
   if (focusedColumns.length) controls.appendChild(el('button', { type: 'button', className: 'ui-action', onClick: () => context.onConfig({ columns: [] }) }, 'Alle Spalten'));
   if (controls.childNodes.length) host.appendChild(controls);
   const bindingNote = data.pair.binding === 'co-mention'
-    ? 'Die Zellen verbinden getrennt belegte Dimensionen innerhalb desselben Dokuments.'
+    ? 'Ein Dokument kann mehrere Angaben enthalten und in mehreren Zellen vorkommen.'
     : data.pair.binding === 'explicit-vs-co-mention'
-      ? 'Explizite Beziehungen und Dokument-Co-Mentionen historisch belegter Akteurspaare bleiben als getrennte Spalten sichtbar.'
-      : 'Die Zellen beruhen auf der angegebenen Bindung; abgeleitete Werk-Partie-Zuordnungen sind in den Belegen gekennzeichnet.';
+      ? 'Getrennte Spalten unterscheiden erfasste Beziehungen und gemeinsame Nennungen.'
+      : 'Die Einzelbelege zeigen, wie die Angaben zusammengehören.';
   host.appendChild(el('p', { className: 'dashboard-note' }, bindingNote));
   const axes = [...rows.map(row => axisAggregate(data.cells, 'row', row, data.denominator, data.pair)),
     ...columns.map(column => axisAggregate(data.cells, 'column', column, data.denominator, data.pair))];

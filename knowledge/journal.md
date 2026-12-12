@@ -38,6 +38,13 @@ This section carries what the next session needs. Accepted future work lives in 
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
 
+### 2026-12-12 Place evidence in the dashboard
+
+- A click on a place label could select the band underneath it. Opening the place showed repeated names and signatures without the recorded roles. The dashboard now keeps the role and statement date with each witness. The source and role identifiers remain available for export. The paired map counts documents, the bands count place statements.
+- Verified on the shipped cut. The treemap leaves contain each of 188 document IDs exactly once. Matrix cells count distinct documents within a combination and can overlap across cells. The 628 place statements concern 144 documents. Zürich has 63 statements in 42 documents, seven explicitly marked as mentions and none assigned the performance-place role. This is a result about the recording.
+- Reused the house density measurement on main at 1280 × 800, 360 × 740 and 390 × 844. The default dashboard showed 142, 31 and 32 text elements with 85, 17 and 22 controls respectively. The place pair showed 106, 28 and 31 with 43, 17 and 20 controls. Both stayed within the approved dashboard limits. The R2 checkout remains separate.
+- Regression checks in `tests/frontend/dashboard-data.test.mjs` and `tests/frontend/test_dashboard_coverage.py` cover the partition, the role distinction and label activation at desktop and phone widths.
+
 ### 2026-12-12 Recording sheets and chronology
 
 - Compared the six live recording workbooks with the actual inputs at `8503560` (last input change `5826d69`). The June copies are in a separate folder. The v2 workbook contains only an example. The form response tab has a header only. The KUG exchange area lists a 2025 inventory workbook and scans in the primary source folder. These listings establish no later complete set of recording exports.

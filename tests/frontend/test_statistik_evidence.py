@@ -7,7 +7,6 @@ import pytest
 pytest.importorskip("playwright")
 from playwright.sync_api import expect
 
-
 TASK4_IDS = {
     "m3gim-data:NIM_004_18", "m3gim-data:NIM_004_24",
     "m3gim-data:NIM_004_29", "m3gim-data:NIM_005_17",
@@ -153,7 +152,7 @@ def test_stacked_interval_dates_remain_selectable_with_document_sources(frontend
     detail = page.locator(".selection-detail__panel")
     expect(detail.locator(".dashboard-selection__records button")).to_have_count(3)
     expect(detail.locator(".dashboard-selection__evidence")).to_have_text(
-        "3 Belege · 3 Quellenstellen"
+        "3 Belege"
     )
     detail.locator('.detail-disclosure > summary', has_text='Belege für diese Auswahl').click()
     expect(detail.locator(".detail-disclosure[open] .dashboard-selection__witnesses li")).to_have_count(3)

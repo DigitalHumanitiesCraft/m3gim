@@ -8,7 +8,7 @@ test('coverage counts distinct documents in B despite duplicate cells and refere
   ] }, ['reference']);
   assert.match(result.overview, /^1 von 2 Dokumente/);
   assert.match(result.selection, /1 Dokument außerhalb des aktuellen Filters/);
-  assert.match(result.selection, /^Auswahl: 1 von 1 Dokument in dieser Auswertung/);
+  assert.doesNotMatch(result.selection, /1 von 1/);
   assert.doesNotMatch(result.selection, /ohne Eintrag/);
 });
 

@@ -64,7 +64,9 @@ export function buildMap(mapCell, countries, evidence, state, opts) {
       const [x, y] = transform.apply([node.x, node.y]);
       return x >= 0 && y >= 0 && x <= width && y <= height;
     });
-    status.textContent = `${visible.length} von ${nodes.length} Kartenpunkten im Ausschnitt`;
+    status.textContent = visible.length === nodes.length
+      ? `${nodes.length} ${nodes.length === 1 ? 'Kartenpunkt' : 'Kartenpunkte'} im Ausschnitt`
+      : `${visible.length} von ${nodes.length} Kartenpunkten im Ausschnitt`;
     const highlighted = nodes[active];
     const occupied = [];
     const labels = new Set();

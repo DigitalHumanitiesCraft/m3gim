@@ -38,7 +38,7 @@ export function renderTreemap(host, context) {
   host.appendChild(crumbs);
   const drawing = el('div', { className: 'dashboard-drawing dashboard-treemap' });
   host.appendChild(drawing);
-  const width = Math.max(420, drawing.clientWidth || 720), height = 330;
+  const width = Math.max(320, drawing.clientWidth || 420), height = 330;
   const svg = svgEl('svg', { viewBox: `0 0 ${width} ${height}`, class: 'dashboard-svg',
     role: 'group', 'aria-label': `Treemap der Dokumenttypen. ${focus.count} Dokumente.` });
   drawing.appendChild(svg);
@@ -57,7 +57,8 @@ export function renderTreemap(host, context) {
     if (markWidth >= 86 && markHeight >= 35) {
       const label = svgEl('text', { x: leaf.x0 + 7, y: leaf.y0 + 17, class: 'dashboard-treemap__label' });
       const available = Math.max(5, Math.floor((markWidth - 14) / 7));
-      const short = item.label.length > available ? `${item.label.slice(0, available - 1)}…` : item.label;
+      const text = item.residual ? item.label.split(' · ')[0] + ' (direkt)' : item.label;
+      const short = text.length > available ? `${text.slice(0, available - 1)}…` : text;
       label.append(svgEl('tspan', {}, short), svgEl('tspan', { x: leaf.x0 + 7, dy: 15 }, String(item.count)));
       group.appendChild(label);
     }

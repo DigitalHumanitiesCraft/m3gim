@@ -9,6 +9,7 @@ function mapAggregate(group, denominator) {
   const recordIds = [...group.records].sort();
   const witnesses = group.evidence.map(statement => ({
     kind: 'place-statement', key: placeStatementKey(statement), recordId: statement.recordId,
+    place: statement.place, roleLabel: placeRoleLabel(statement),
     label: `${statement.place} · ${placeRoleLabel(statement)} · ${statement.date || 'ohne eigenes Datum'}`,
     role: statement.roleId || statement.role || null, date: statement.date,
     documentDate: statement.documentDate, primaryAnchor: statement.recordDate,
@@ -70,10 +71,16 @@ export function renderPlaceMap(host, context) {
     if (selectedCity) centre(selectedCity);
   }).catch(() => { if (!destroyed) emptyState(mapHost, 'Die Karten-Geometrie konnte nicht geladen werden. Die Ortsbelege bleiben in der Werteliste erreichbar.'); });
   const missing = eligible.filter(statement => !hasGeo(statement));
-  host.appendChild(el('p', { className: 'dashboard-note' },
-    `${groups.length} Orte; ${new Set(missing.map(value => value.recordId)).size} Dokumente mit Ortsaussagen ohne Kartenpunkt.`));
+  const missingCount = new Set(missing.map(value => value.recordId)).size;
+  const places = groups.length === 1 ? 'Ein genannter Ort' : `${groups.length} genannte Orte`;
+  const gap = missingCount === 1 ? 'einem Dokument' : `${missingCount} Dokumenten`;
+  host.appendChild(el('p', { className: 'dashboard-note' }, missingCount
+    ? `${places}. Bei ${gap} fehlen Ortskoordinaten ganz oder teilweise.`
+    : places));
   appendAccessibleList(host, aggregates, { ...context, onSelect: select });
-  return { aggregates, highlight, destroy() {
+  const count = new Set(eligible.map(statement => statement.recordId)).size;
+  const overview = count === 1 ? 'Ein Dokument mit Ortsangaben' : `${count} Dokumente mit Ortsangaben`;
+  return { aggregates, coverage: { overview }, highlight, destroy() {
     destroyed = true; cancelAnimationFrame(centreFrame); cancelAnimationFrame(settleFrame);
     map?.destroy(); clear(host);
   } };

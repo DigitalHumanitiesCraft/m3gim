@@ -8,13 +8,16 @@ export function chartCoverageSummary({ cutIds, aggregates, coverage = {} }, sele
   const represented = new Set(aggregates.flatMap(item => item.recordIds || []));
   const visible = new Set(coverage.visibleRecordIds || represented);
   const included = [...represented].filter(id => cut.has(id)).length;
-  const overview = `${included} von ${denominator(cut.size)} im aktuellen Filter in dieser Auswertung.`;
+  const overview = coverage.overview ?? (included === cut.size || coverage.dimensions
+    ? documentCount(included)
+    : `${included} von ${denominator(cut.size)}`);
   const selected = [...new Set(selectedIds)];
   if (!selected.length) return { overview, selection: '' };
   const inCut = selected.filter(id => cut.has(id));
   const matched = selected.filter(id => represented.has(id));
   const shown = matched.filter(id => visible.has(id));
-  const notes = [`Auswahl: ${matched.length} von ${denominator(selected.length)} in dieser Auswertung.`];
+  const notes = matched.length === selected.length ? []
+    : [`${matched.length} von ${denominator(selected.length)} der Auswahl in dieser Auswertung.`];
   if (matched.length > shown.length) notes.push(
     `${documentCount(matched.length - shown.length)} außerhalb der angezeigten Zeilen oder Spalten; über die Liste erreichbar.`);
   const outside = selected.length - inCut.length;
@@ -38,11 +41,15 @@ export function chartCoverageSummary({ cutIds, aggregates, coverage = {} }, sele
 
 export function createChartCoverage(options) {
   const overview = el('p', { className: 'dashboard-chart-status' });
+  if (options.chart === 'treemap' && !options.config.path?.length) {
+    overview.classList.add('dashboard-chart-status--total');
+  }
   const selection = el('p', { className: 'dashboard-chart-selection', 'aria-live': 'polite' });
   const element = el('div', { className: 'dashboard-coverage' }, overview, selection);
   function highlight(ids) {
     const summary = chartCoverageSummary(options, ids);
     overview.textContent = summary.overview;
+    overview.hidden = !summary.overview;
     selection.textContent = summary.selection;
     selection.hidden = !summary.selection;
   }
