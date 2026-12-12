@@ -8,6 +8,26 @@ import pytest
 
 pytest.importorskip("playwright")
 
+
+@pytest.mark.frontend
+def test_task7_folio_can_be_reopened_by_its_own_address(frontend_server, browser_context):
+    from playwright.sync_api import expect
+
+    page = browser_context.new_page()
+    page.set_viewport_size({"width": 360, "height": 740})
+    page.goto(frontend_server + "#bestand/m3gim-data%3ANIM_007_5_1")
+    detail = page.locator(".archiv-row--detail .inline-detail")
+    signature = detail.locator(".inline-detail__head-sig")
+    expect(signature).to_have_text("UAKUG/NIM_007 5_1")
+    detail.get_by_role("button", name="Nächste Seite").click()
+    expect(page).to_have_url(frontend_server + "#bestand/m3gim-data%3ANIM_007_5_2")
+    expect(signature).to_have_text("UAKUG/NIM_007 5_2")
+    page.reload()
+    expect(detail).to_have_count(1)
+    expect(signature).to_have_text("UAKUG/NIM_007 5_2")
+    page.close()
+
+
 TASK4_IDS = {
     "m3gim-data:NIM_004_18",
     "m3gim-data:NIM_004_24",

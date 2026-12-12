@@ -38,6 +38,25 @@ This section carries what the next session needs. Accepted future work lives in 
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
 
+### 2026-12-12 M12 handoff
+
+The local candidate keeps the application at `2be7ab2` and adds checks only. The served and pipeline graphs share SHA-256 `2583bb752779c0815542a2dd59c48cca84f916267f63641a44cf1693ae892a0b`. Use the commit introducing this entry for the tests. Start at `#statistik` with the [local server](../CLAUDE.md) and [task samples](plan.md#source-backed-task-samples).
+
+#### Recording decisions
+
+The 400 unresolved rows address fifteen keys. All match the corresponding versioned workbook rows. Comparing displayed values with the eleven-tab read of 12 December, ignoring trailing empty cells, confirms all 399 rows in Boxes 5 and 9 at the same positions. Matching the text does not establish a target.
+
+- Box 5, 441–711. The 271 rows address ten subfolios of NIM_137. The [nine Bayreuth entries](#2026-12-12-source-coverage) are a subset. Keep programme rows 720–724 distinct from their individual items. The cataloguing team must verify whether the numbered parts need their own records or corrected references.
+- Box 5, 712–825. Another 114 rows address NIM_137 11_62. Verify the blank B725 against the original. C725 alone cannot establish that identity.
+- Box 9, 2–15. Fourteen rows refer to NIM_168 2_3, 2_1 and 2_2. Object row 1003 describes folio 2. Verify each component before assigning any row to the parent.
+- Box 1, 875. The untyped Tätigkeitslisten entry references NIM_005 1-29. Neither that key nor 1_29 matches. The online tab lacks this entry. Verify the notation and [recording authority](#2026-12-12-recording-authority) before considering a replacement import.
+
+#### Technical review
+
+- T1–T4 reproduced the [document cut](plan.md#technical-evidence-for-the-human-run), guest roles, nine country facets and the nine-record intersection. Warsaw, Copenhagen and Belgrade in the sample lack admitted country values. T5 showed separate source roles. T6 retained independent parts in both records. T7 now reopens page two at 360 pixels after reload. T8 found no derived year across the loader. T9 showed three persons, two institutions and the document in the two-mode network for NIM_023 5. The fonds creator remains excluded there. T10 points to B725. The positive examples requested in T5 and T8 remain unavailable under E-301.
+- A12 checks cover the five [paired tasks](plan.md), including the exact return of all 106 selected documents through the time buckets after a three-way intersection. The plotted years alone cover a proper subset. The role and source path is documented [below](#2026-12-12-source-coverage). Independent review and unaided human acceptance remain separate.
+- Restart with `python -m pytest tests -m "not data_quality"` and `node --test tests/frontend/*.test.mjs` in the project environment with Chromium. Run `python -m pytest tests -m data_quality --tb=short` separately. The source checks still flag unresolved keys, missing signature and its graph omission, 26 worked-on records without links, role and type vocabulary discrepancies and missing types. The orphan test prints exact row ranges and parent context without changing any assignment.
+
 ### 2026-12-12 Source coverage
 
 - Rechecked the eleven worksheet tabs against the [recording comparison](#2026-12-12-recording-authority). The versioned import remains the basis. Of 5,714 populated link rows, 5,268 resolve directly and 46 through existing folio normalization. The 400 unmatched rows comprise 385 in Box 5, fourteen in Box 9 and one in Box 1. Object row 725 lacks a signature in both versions. Its folio 11_62 alone cannot identify the target of 114 links.

@@ -23,7 +23,6 @@ wird mit einer vollstaendigen Objekttabelle von selbst gruen.
 """
 
 import importlib.util
-import re
 import sys
 from pathlib import Path
 
@@ -31,13 +30,14 @@ import pytest
 
 REPO_ROOT = Path(__file__).parent.parent
 REPORT_SCRIPT = REPO_ROOT / "scripts" / "report-cataloguing.py"
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+from _common import link_record_key, parent_folio, resolve_record_key
 
 
 def _report_module():
     """Der Erschliessungsreport als Modul; sein Dateiname traegt Bindestriche."""
     if "report_cataloguing" in sys.modules:
         return sys.modules["report_cataloguing"]
-    sys.path.insert(0, str(REPO_ROOT / "scripts"))
     spec = importlib.util.spec_from_file_location(
         "report_cataloguing", REPORT_SCRIPT)
     module = importlib.util.module_from_spec(spec)
@@ -53,77 +53,36 @@ def _norm(value) -> str:
     return "" if s.lower() in ("", "nan", "none") else s
 
 
-def _objekt_id(sig: str, folio: str) -> str:
-    # Spiegel der Pipeline-Regel (transform.py): signatur + " " + folio,
-    # Literal "Folio" ist kein Folio.
-    if folio and folio.lower() != "folio":
-        return f"{sig} {folio}"
-    return sig
-
-
 @pytest.mark.data_quality
 def test_every_verknuepfung_hits_a_record(xlsx_verknuepfungen, graph):
-    df = xlsx_verknuepfungen
-
-    sig_col = next(
-        (c for c in df.columns
-         if isinstance(c, str) and c.strip().lower() in ("", "archivsignatur")),
-        df.columns[0],
-    )
-    folio_col = next(
-        (c for c in df.columns
-         if isinstance(c, str) and "folio" in c.lower()),
-        None,
-    )
-    assert folio_col is not None, "Folio-Spalte nicht gefunden"
-
     known = {
-        n.get("rico:identifier")
-        for n in graph
-        if isinstance(n, dict) and n.get("rico:identifier")
+        node["rico:identifier"] for node in graph
+        if node.get("@type") in ("rico:Record", "rico:RecordSet")
     }
-    assert len(known) > 500, "Datensatz unplausibel klein, Lauf pruefen"
-
-    orphans: dict[str, dict[str, int]] = {}
-    sig = None
+    assert len(known) > 500
+    missing = {}
     checked = 0
-    for _, row in df.iterrows():
-        sig_val = _norm(row.get(sig_col))
-        if sig_val:
-            sig = sig_val
-        if not sig or not sig.startswith("UAKUG"):
-            continue
-        if not (_norm(row.get("typ")) or _norm(row.get("name"))):
+    for _, row in xlsx_verknuepfungen.iterrows():
+        if not any(_norm(row.get(field)) for field in ("name", "rolle", "datum", "anmerkung")):
             continue
         checked += 1
-        folio = _norm(row.get(folio_col))
-        objekt_id = _objekt_id(sig, folio)
-        if objekt_id in known:
+        signature = _norm(row["archivsignatur"])
+        folio = _norm(row.get("folio"))
+        if resolve_record_key(link_record_key(signature, folio), known):
             continue
-        # Spiegel der deterministischen Folio-Join-Reparatur der Pipeline:
-        # eine Bindestrichform gilt als getroffen, wenn ihre Unterstrichform
-        # ein Objekt trifft.
-        if "-" in objekt_id and objekt_id.replace("-", "_") in known:
-            continue
-        orphans.setdefault(sig, {})
-        orphans[sig][folio or "(ohne Folio)"] = (
-            orphans[sig].get(folio or "(ohne Folio)", 0) + 1
-        )
+        group = row["_xlsx_sheet"], signature, folio
+        missing.setdefault(group, []).append(int(row["_xlsx_row"]))
 
-    assert checked > 1000, "Verknuepfungstabelle unplausibel klein"
-
-    if orphans:
-        lines = ["Verknuepfungszeilen ohne Objekt (Signatur / Folio: Zeilen):"]
-        for s in sorted(orphans):
-            total = sum(orphans[s].values())
-            folien = ", ".join(
-                f"{f}: {n}" for f, n in sorted(orphans[s].items())
-            )
-            lines.append(f"  {s}  ({total} Zeilen)  ->  {folien}")
-        lines.append(
-            "Fix: fehlende Objektzeilen anlegen oder Signatur/Folio "
-            "korrigieren, siehe data/reports/source-errors-handover-*.md"
-        )
+    assert checked > 1000
+    if missing:
+        total = sum(map(len, missing.values()))
+        lines = [f"{total} Verknüpfungen ohne eindeutiges Objekt. Elternfolien dienen nur zur Orientierung."]
+        for (sheet, signature, folio), rows in missing.items():
+            parent = parent_folio(folio)
+            context = f", Elternfolio {parent}" if parent and link_record_key(signature, parent) in known else ""
+            consecutive = len(rows) > 1 and rows[-1] - rows[0] + 1 == len(rows)
+            span = f"{rows[0]}–{rows[-1]}" if consecutive else ", ".join(map(str, rows))
+            lines.append(f"{sheet}, Z. {span} ({len(rows)}): {signature} {folio}{context}")
         pytest.fail("\n".join(lines))
 
 
@@ -132,9 +91,8 @@ def test_every_objektzeile_carries_a_signature(xlsx_objekte):
     """Objektzeilen mit Inhalt, aber ohne archivsignatur.
 
     Der Objekt-Identifier ist signatur + " " + folio. Fehlt die Signatur,
-    verwirft `build_konvolut_hierarchy` die Zeile, und alle Verknuepfungen,
-    die ihr Folio adressieren, werden zu Waisen. Bekannter Fall Zeile 725,
-    Folio 11_62 des Konvoluts UAKUG/NIM_137 mit 114 Verknuepfungszeilen.
+    überspringt die Pipeline die Zeile. Bekannter Fall Zeile 725,
+    Folio 11_62. Die fehlende Signatur muss das Team bestimmen.
     """
     df = xlsx_objekte
     folio_col = next(
@@ -164,7 +122,7 @@ def test_every_objektzeile_carries_a_signature(xlsx_objekte):
             felder = ", ".join(f"{k}={v}" for k, v in sorted(content.items()))
             lines.append(f"  Zeile {line_no}  ->  {felder}")
         lines.append(
-            "Fix: Signatur nachtragen oder die Zeile entfernen, siehe "
+            "Signatur anhand des Originals prüfen, siehe "
             "data/reports/source-errors-handover-*.md"
         )
         pytest.fail("\n".join(lines))

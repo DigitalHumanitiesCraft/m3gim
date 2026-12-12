@@ -78,6 +78,8 @@ def test_upset_shows_membership_and_applies_three_way_intersection(
     page.goto(frontend_server + "#statistik?dash-panel-a=" + quote(json.dumps(config)),
               wait_until="networkidle")
     panel = page.locator('.dashboard-panel[data-panel-id="a"]')
+    time = page.locator('.dashboard-panel[data-panel-id="b"]')
+    time.get_by_label("Diagramm in Panel B").select_option("time")
     expect(panel.locator(".dashboard-upset__sets li")).to_have_count(3)
     expect(panel.locator(".dashboard-upset__membership")).to_have_count(21)
     triple = panel.locator(".dashboard-upset__row").evaluate_all("""rows => rows.filter(row =>
@@ -88,9 +90,23 @@ def test_upset_shows_membership_and_applies_three_way_intersection(
     expect(panel.locator(".dashboard-upset__membership")).to_have_count(21)
     panel.locator(".dashboard-values summary").click()
     panel.locator(".dashboard-values__select").filter(has_text="106 Dokumente").click()
-    expect(page.locator(".dashboard-selection__records button")).to_have_count(106)
+    records = page.locator(".dashboard-selection__records button")
+    expect(records).to_have_count(106)
+    selected = set(records.evaluate_all("buttons => buttons.map(b => b.dataset.recordId)"))
     page.get_by_role("button", name="Auswahl als Filter anwenden", exact=True).click()
     expect(page.locator("#tab-statistik .vs-status__count .fs-option__count")).to_have_text("106 von 188")
+    plotted = time.locator(".dashboard-time__mark").evaluate_all(
+        "marks => marks.flatMap(mark => mark._dashboardAggregate.recordIds)"
+    )
+    # The axis omits intervals and undated records. The list must restore the whole cut.
+    assert plotted and len(plotted) == len(set(plotted))
+    time.locator(".dashboard-values summary").click()
+    recovered = []
+    for bucket in time.locator(".dashboard-values__select").all():
+        bucket.click()
+        recovered.extend(records.evaluate_all("buttons => buttons.map(b => b.dataset.recordId)"))
+    assert set(plotted) < selected
+    assert len(recovered) == len(selected) and set(recovered) == selected
     page.get_by_role("button", name="Letzte Filteränderung rückgängig", exact=True).click()
     expect(page.locator("#tab-statistik .vs-status__count .fs-option__count")).to_have_text("188")
     assert page.evaluate("JSON.parse(localStorage.getItem('m3gim-korb') || '[]').length") == 0

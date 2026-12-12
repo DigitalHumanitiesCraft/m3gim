@@ -63,7 +63,7 @@ The data findings live operationally under `data/reports/`. The errors that can 
 - Adapting the frontend: [architecture.md](architecture.md) § Frontend → [design.md](design.md).
 - Stabilising the reviewed application: [specification.md](specification.md) → [plan.md](plan.md) → [research-framework.md](research-framework.md) § Evaluation. The plan distinguishes implemented behaviour, observed checks and human acceptance.
 - Comparing place roles in the dashboard and checking excluded rows: [source coverage](journal.md#2026-12-12-source-coverage) and [human checks](plan.md#technical-evidence-for-the-human-run).
-- Checking a finding before acceptance: [T1–T10 and A12](plan.md#technical-evidence-for-the-human-run) → [worksheet comparison](journal.md#2026-12-12-recording-sheets-and-chronology) → [grouping identifiers](journal.md#2026-12-12-grouping-identifiers).
+- Checking a finding before acceptance: [candidate and unresolved targets](journal.md#2026-12-12-m12-handoff) → [T1–T10 and A12](plan.md#technical-evidence-for-the-human-run) → [worksheet comparison](journal.md#2026-12-12-recording-sheets-and-chronology) → [grouping identifiers](journal.md#2026-12-12-grouping-identifiers).
 - Recording data: [recording-guide.md](recording-guide.md), which is German and addressed to the cataloguing team, then [data.md](data.md).
 - Entering from the research side: [research-framework.md](research-framework.md) → [specification.md](specification.md).
 

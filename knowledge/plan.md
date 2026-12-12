@@ -24,6 +24,8 @@ related: [INDEX, specification, research-framework, data, data-model, architectu
 
 ## Current state and next action
 
+Hold the [local M12 candidate](journal.md#2026-12-12-m12-handoff) for independent review. The dashboard and graph are unchanged since `2be7ab2`. Run the [task samples](#source-backed-task-samples) and the A12 pairs on this cut. The team owns identification of missing items and recording authority. Keep R2 separate.
+
 The partner-review prerelease `0.9-rc.1` (E-305) is published with the visible label `Prüffassung für Projektpartner`. The annotated tag `v0.9-rc.1` resolves to `2079f27`, and the [GitHub prerelease](https://github.com/DigitalHumanitiesCraft/m3gim/releases/tag/v0.9-rc.1) carries the reviewed notes. The site served from `main` runs later untagged commits on top of that tag while still naming 0.9-rc.1 ([journal.md](journal.md) § Open); tags stay with the user.
 
 E-301 governs source fidelity. Unknown types and inseparable composites remain neutral statements with their original values, an unmatched link or missing archival identifier remains a reported defect, and separate source witnesses establish neither a shared identity nor a historical occurrence. The generated and shipped JSON-LD must be graph-identical (E-107). Running figures of the application basis and of the data mirror stand in the [quality snapshot](../data/reports/quality-snapshot.md).
