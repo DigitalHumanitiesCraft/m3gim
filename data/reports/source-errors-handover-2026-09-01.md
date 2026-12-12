@@ -8,7 +8,7 @@ Diese Liste führt nur Fehler, die in den Erfassungstabellen selbst zu beheben s
 
 Reihenfolge nach Datei, damit ein Blatt am Stück durchgearbeitet werden kann. Die vier mit **[Kopfzeile]** markierten Punkte stehen zuerst, weil eine fehlende oder mit Daten überschriebene Kopfzeile die Pipeline zu dauerhaften Notbehelfen zwingt und zugleich echte Datenwerte verloren gehen.
 
-## Objekttabelle (`M3GIM-Objekte.xlsx`)
+## Objekttabelle (`M3GIM-Objekte.csv`)
 
 | Fundstelle | Feld | Ist-Wert | Zu tun |
 |---|---|---|---|
@@ -175,6 +175,16 @@ Der Ortsindex führt Städte. Die Verknüpfungstabelle trägt daneben Spielstät
 | Box 5, `UAKUG/NIM_137` Folio 12_9 (Zeile 853) | typ | `institution` mit dem Namen `Bayreuth` | Prüfen, ob der Ort oder die Festspiele gemeint sind, und Typ oder Namen entsprechend setzen. Der Eintrag steht heute als Institution `Bayreuth` neben dem Ort |
 
 Die Kurzform `Tristan` neben `Tristan und Isolde` ist oben unter den Werktiteln in Kurzform geführt; die Abnahmelektüre bestätigt diesen Punkt.
+
+### Prüfung der Verknüpfungen am 12.12.2026
+
+Die Zeilennummern beziehen sich auf die importierten CSV-Dateien. Die Live-Tabelle hat stellenweise eine andere Reihenfolge und einen anderen Umfang.
+
+| Fundstelle | Feld | Befund und Prüfung |
+|---|---|---|
+| Box 1, Zeile 3352, `UAKUG/NIM_11`, Folio 1 | name | Das Namensfeld endet mit Komma und Leerzeichen. Am Brief prüfen, ob ein Vorname belegt ist. |
+| Box 4, Zeile 310, `UAKUG/NIM_073`, Folio 33_1_3 | name | Der Vorname beginnt mit zwei Großbuchstaben. Schreibweise prüfen. Die längere Namensform in Zeile 88 allein belegt keine Personenidentität. |
+| Box 6, Zeile 2, `UAKUG/NIM_139`, Folio 104 | rolle | Bei gleicher Person steht im Import `Komponist:in`, im Google Sheet `sänger:in`. Die Rolle am Dokument prüfen. |
 
 ## Personenindex (`M3GIM-Personenindex.xlsx`)
 

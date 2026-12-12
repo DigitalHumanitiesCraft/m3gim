@@ -1,7 +1,7 @@
 /** Pure projection of the selected records onto dated chronology lanes. */
 
 import { formatDate, splitQualifier } from '../utils/date-parser.js';
-import { ensureArray, roleIdOf, roleLabel } from '../utils/format.js';
+import { asWikidataId, ensureArray, roleIdOf, roleLabel } from '../utils/format.js';
 import { extractXlsxSource } from '../utils/provenance.js';
 
 const FAMILIES = ['ort', 'person', 'werk', 'part', 'institution'];
@@ -52,7 +52,7 @@ function sourceLabel(store, role, fallback) {
 }
 
 function identityOf(node, name) {
-  return node && (node['@id'] || node.wikidata) || name.trim().toLocaleLowerCase('de-AT');
+  return asWikidataId(node) || node?.['@id'] || node?.wikidata || name.trim().toLocaleLowerCase('de-AT');
 }
 
 function makeCollector() {
@@ -61,7 +61,7 @@ function makeCollector() {
     const meta = dateMeta(date);
     if (!rows.has(meta.key)) {
       rows.set(meta.key, { ...meta, sources: [], lanes: Object.fromEntries(
-        FAMILIES.map(family => [family, []])), _sources: new Map(), _entries: new Map() });
+        FAMILIES.map(family => [family, []])), _sources: new Map() });
     }
     return rows.get(meta.key);
   }
@@ -96,7 +96,6 @@ function makeCollector() {
       entry = { key, family, name, roles: [], recordIds: [], evidence: [], notes: [] };
       entry._name = normalizedName;
       entry._identity = identity;
-      row._entries.set(`${row.key}\u001f${key}`, entry);
       row.lanes[family].push(entry);
     } else if (entry._identity === entry._name && identity !== normalizedName) {
       entry._identity = identity;
@@ -239,7 +238,6 @@ export function buildChronikTimeline(store, records) {
       }
     }
     delete row._sources;
-    delete row._entries;
     return row;
   };
   const undated = collector.rows.has('undated') ? clean(collector.rows.get('undated')) : null;

@@ -96,13 +96,13 @@ def test_bound_role_from_real_controls_has_no_false_zurich_performance(frontend_
     tree = page.locator('#tab-bestand [data-facet="verknuepfung"]')
     group = tree.locator('.fs-option--group', has=page.locator('.fs-option__label', has_text='Ort')).filter(has_text='42').first
     group.get_by_role('button', name='Untertypen einblenden').click()
-    role = tree.locator('.fs-option--child', has=page.locator('.fs-option__label', has_text='Auffuehrungsort')).first
+    role = tree.locator('.fs-option--child', has=page.locator('.fs-option__label', has_text='Aufführungsort')).first
     role.focus()
     role.press('Enter')
     expect(page.locator('#tab-bestand .vs-status__count .fs-option__count')).to_have_text('0 von 188')
     assert 'praedikat=' in page.url
     expect(page.locator('#tab-bestand .filter-strip')).to_contain_text('Zürich')
-    expect(page.locator('#tab-bestand .filter-strip')).to_contain_text('Auffuehrungsort')
+    expect(page.locator('#tab-bestand .filter-strip')).to_contain_text('Aufführungsort')
     page.reload()
     expect(page.locator('#tab-bestand .vs-status__count .fs-option__count')).to_have_text('0 von 188')
 

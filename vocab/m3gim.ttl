@@ -1124,8 +1124,8 @@ m3gim-vocab:departure a skos:Concept ;
     skos:inScheme m3gim-vocab:annotationRoles .
 
 m3gim-vocab:performancePlace a skos:Concept ;
-    skos:prefLabel "auffuehrungsort"@de ;
-    skos:altLabel "performance place"@en ;
+    skos:prefLabel "aufführungsort"@de ;
+    skos:altLabel "auffuehrungsort"@de , "performance place"@en ;
     skos:definition "Ort, an dem eine Aufführung stattfand. Der Wert steht auch an Institutionen, die dann als Ortsvertreter dienen."@de ;
     skos:editorialNote "Der Name behält die Ortsendung, weil der Begriff keinen Datumszwilling hat, mit dem er zusammenfallen könnte, und weil performance bereits vergeben ist."@de ;
     skos:inScheme m3gim-vocab:annotationRoles .

@@ -7,7 +7,7 @@ status: active
 language: en
 version: 0.9
 created: 2026-02-19
-updated: 2026-12-09
+updated: 2026-12-12
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -28,15 +28,37 @@ This journal records decision provenance and substantive transitions. Its rows r
 
 This section carries what the next session needs. Accepted future work lives in [plan.md](plan.md), decisions that wait on the project lead in [specification.md](specification.md) § Open decisions, source findings in [`../data/reports/source-errors-handover-2026-09-01.md`](../data/reports/source-errors-handover-2026-09-01.md) and authority findings in [`../data/reports/reconciliation-register.md`](../data/reports/reconciliation-register.md).
 
-- Decided by the user, 2026-12-09: the filter column starts folded at every width (commit `2ad9243` on `ui-variant-r2`, taken over from `ui-variant-sidebar`), rather than raising the density limits. Next: a fresh acceptance reader on `ui-variant-r2`. Still open there: vocabulary label `auffuehrungsort` and the data findings Wagner variants, trailing comma in `Gruder-Guntram,`, `Wien, —`, `UAKUG/NIM_005` as title.
-- Not accepted, 2026-11-18: the interface variant 0.10.0 on the branch `ui-variant` (`258ce91`, pushed, not merged, not published) stays at status built. The fresh acceptance reader of 2026-11-18 (entry below) did not accept it. Its material findings, unfixed: density limits exceeded in six of seven views, the start view names neither subject nor first step, provenance and Wikidata values sit in tooltips that show internal field names, raw identifiers and an internal working note, facets sit behind closed disclosures, the phone bar shows icons without words, the detail repeats the row and stacks boxes, browser back leaves the application, and the views are named by technique with `Orte` twice. Next step: the user decides whether a further round builds against these findings; each fix is followed by a new fresh reader. To look at it on screen, run `python -m http.server 8010 --bind 127.0.0.1 --directory docs` in a checkout of `ui-variant` and open http://127.0.0.1:8010/.
-- Finding for the user, 2026-11-15: the site served from `main` runs the untagged commit `3f75a46` on top of tag `v0.9-rc.1` while naming 0.9-rc.1. The next version is 0.10.0 with a three-place tag, which the user sets.
-- Follow-ups of the data check of 2026-12-09 (entry below): extend `identityOf` in `docs/js/views/chronik-timeline-data.js` to read `m3gim-ontology:authorityReference`, with a test, so Bayreuth no longer appears twice in the 1953 chronicle; decide whether the BibTeX evidence note counts a location and its place-date annotation from the same row once; rerun the Wikidata enrichment so values coarser than a year leave cache and dataset (AF-11).
+- The fifth reading of `ui-variant-r2` remains open. Check the treatment of free text against the project lead's decision before accepting it. Verify quality flags, undated place labels and the 1953 place grouping on that branch separately. The role label already uses the umlaut there.
+- The earlier `ui-variant` remains unaccepted. Its November reading is historical evidence. The current review concerns the second round.
+- The release label still identifies `0.9-rc.1` on a later code base. The user controls tags and publication.
+- Settle the scope of the recording sheets before any replacement. Confirm the role discrepancy at NIM_139 folio 104. The BibTeX count for a location and its dating on one row remains undecided. The Wikidata cache and dataset still need the precision correction described in AF-11.
 - Unchecked by a person: the scholarly validation of tasks T1 to T10 and acceptance scenario A12 remains open as recorded in [plan.md](plan.md) § Remaining acceptance.
 
 ## Entries
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
+
+### 2026-12-12 Recording sheets and chronology
+
+- Compared the six live recording workbooks with the actual inputs at `8503560` (last input change `5826d69`). The June copies are in a separate folder. The v2 workbook contains only an example. The form response tab has a header only. The KUG exchange area lists a 2025 inventory workbook and scans in the primary source folder. These listings establish no later complete set of recording exports.
+- Compared displayed values after normalising line endings and empty trailing cells. Excluded headers and empty rows. Cancelled identical rows one for one, preserving multiplicity. Paired remaining rows only where the key occurred once on either side. Keys were signature and folio for objects, local ID for indices, signature, folio, type and name for links. Link pairs are comparison candidates because grouping IDs are sparse and mutable. Unpaired rows do not establish additions or deletions.
+- Objects have the same keys. Of 1,007 populated rows, 45 differ in workflow fields. Processing status differs five times and the link and four index status columns each differ 43 times. The work index differs at W133 and W134 in composer and part, with one title and one note difference. The person index differs at P299 and has 47 additional unnumbered rows and a changed name header. The organisation index has one additional unnumbered row. The place index matches.
+- Link rows by sheet, with field differences counted within candidate pairs. Box 6 lacks the local empty grouping column, aligned by header. Boxes 3, 7, 8 and Typ-Rolle have no matching live tab.
+
+| Box | Identical | Paired differences | Local unpaired | Live unpaired | Grouping ID | Role | Note |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1608 | 41 | 1948 | 80 | 8 | 33 | 1 |
+| 2 | 60 | 78 | 247 | 70 | 56 | 59 | 7 |
+| 4 | 350 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 5 | 1037 | 0 | 60 | 0 | 0 | 0 | 0 |
+| 6 | 364 | 1 | 0 | 0 | 0 | 1 | 0 |
+| 9 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+- Kept the tracked inputs. The record set NIM_005 lacks its own title. Object row 76 assigns the title to a record whose folio reads `folio`. The existing handover asks the team to resolve the intended level. The reported Vienna dash was absent as a literal in the import.
+- The user chose folded filters at all widths on 2026-12-09 (`2ad9243` on `ui-variant-r2`). The accepted density limits stay in force. The phone repair is present on main. The uncommitted changes in the separate R2 checkout were left untouched.
+- The transformation dispatches unmodelled types directly to the neutral annotation handler. Removed unused diagnostic formatting that suggested a dropped row. The original source fields remain attached.
+- The chronology now resolves authority references through the shared helper and drops an unused entry map. The 1953 calendar regression reproduced the split and now retains all 16 pieces of evidence under one place key. The separately recorded institution stays separate.
+- Regenerated the graph and model page after making the German role spelling preferred. The graph diff is limited to the export timestamp, the concept and reference labels and the recorded spelling on 82 references. The source date remains unchanged. The calendar and vocabulary regressions both failed before their respective corrections.
 
 ### 2026-12-09 Fifth acceptance reading of `ui-variant-r2`
 

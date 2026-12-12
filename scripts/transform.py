@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""
+r"""
 M³GIM transform — step 3 of the pipeline.
 
 Produces JSON-LD in RiC-O 1.1 format with m3gim extensions.
@@ -22,27 +22,26 @@ Usage:
     python scripts/transform.py
 """
 
-import os
-import sys
-import re
-import json
 import hashlib
-import pandas as pd
+import json
+import os
+import re
+import sys
 from collections import Counter
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
+import pandas as pd
 from _common import (
+    atomic_write_json,
     attach_xlsx_source,
     build_xlsx_source,
     extract_bearbeitungsnotiz,
     find_object_folio_column,
     has_record_content,
     is_approved_match,
-    load_concept_meta,
-    load_index as _load_index,
     link_record_key,
-    atomic_write_json,
+    load_concept_meta,
     load_objekte,
     load_role_concepts,
     load_role_meta,
@@ -50,8 +49,8 @@ from _common import (
     parent_folio,
     resolve_record_key,
     strip_zero_date_padding,
-    INDEX_HEADER_SHIFTS,
 )
+from _common import load_index as _load_index
 
 # Windows console defaults to cp1252; force UTF-8
 if sys.stdout.encoding != "utf-8":
@@ -528,7 +527,7 @@ def normalize_dating(value: str) -> str:
 # (guardrail 'verify foreign terms'): "Name nicht eindeutig auffindbar",
 # "Vorname fehlt"/"ohne Vornamen", "Rolle Unsicher: ..."/"(??)",
 # "Tippfehler uebernommen".
-def create_record_id(signatur: str, folio: str = None) -> str:
+def create_record_id(signatur: str, folio: str | None = None) -> str:
     """URI from Signatur (+ Folio)."""
     # UAKUG/NIM_028 → m3gim-data:NIM_028
     # UAKUG/NIM_003 + 1_1 → m3gim-data:NIM_003_1_1
@@ -698,7 +697,7 @@ def build_index_lookup(df: pd.DataFrame) -> dict:
     return lookup
 
 
-def convert_objekt(row: pd.Series, folio_col: str = None,
+def convert_objekt(row: pd.Series, folio_col: str | None = None,
                    xlsx_row: int | None = None) -> dict:
     """Converts an Objekt row to a JSON-LD record.
 
@@ -843,7 +842,7 @@ def _build_folio_page_hierarchy(records: list, konvolut_members: dict) -> None:
         ]
 
 
-def build_konvolut_hierarchy(df: pd.DataFrame, folio_col: str = None,
+def build_konvolut_hierarchy(df: pd.DataFrame, folio_col: str | None = None,
                              annotation_seen: dict | None = None
                              ) -> tuple[list, list, list]:
     """Detects Konvolute and builds the hierarchy.
@@ -886,11 +885,10 @@ def build_konvolut_hierarchy(df: pd.DataFrame, folio_col: str = None,
         # content): they are no object and, lacking a Folio, would all land on
         # the same collection @id (source artefact, e.g. NIM_137). A row with
         # Folio or with title/type/date/status stays.
-        if not folio:
-            if not has_record_content(row):
-                record_drop("Objektzeile ohne Folio und ohne Inhalt",
-                            f"{sig} Zeile {int(idx) + 2}")
-                continue
+        if not folio and not has_record_content(row):
+            record_drop("Objektzeile ohne Folio und ohne Inhalt",
+                        f"{sig} Zeile {int(idx) + 2}")
+            continue
 
         # XLSX row number: pandas idx is 0-based, XLSX header is row 1
         record = convert_objekt(row, folio_col, xlsx_row=int(idx) + 2)
@@ -1444,29 +1442,28 @@ def process_verknuepfungen(df: pd.DataFrame, indices: dict) -> dict:
         # (data.md § The link mechanism, data-model.md § Mobility perspectives). Der Annotationsknoten wird in add_relations
         # als Top-Level-Entity gebaut.
         ortdatum_ste_emitted = False
-        if 'ort' in typen and 'datum' in typen:
-            if ort_val and datum_val:
-                ortdatum_ste_emitted = True
-                ste_rel = {
-                    "typ": "spatiotemporal",
-                    "name": ort_val,  # name wird als Event-Ort verwendet
-                    "ort": ort_val,
-                    "datum": datum_val,
-                    "rolle": rolle,
-                    "anmerkung": anmerkung,
-                    "_source": source_info,
-                    "recordedType": recorded_type,
-                    "recordedValue": recorded_value,
-                    "recordedRole": recorded_role,
-                }
-                # Ortsindex-Lookup, damit der Annotations-Zweig in add_relations_to_records
-                # Wikidata-Enrichment (Koordinaten, Land) auf das atPlace-Subobjekt
-                # anwenden kann (Mobilitaets-Atlas-Vorarbeit).
-                ort_lookup = indices.get("ort", {}).get(ort_val.strip().lower())
-                if ort_lookup and 'wikidata_id' in ort_lookup:
-                    ste_rel["wikidata_id"] = ort_lookup["wikidata_id"]
-                    ste_rel["_index"] = ort_lookup
-                relations.setdefault(objekt_id, []).append(ste_rel)
+        if 'ort' in typen and 'datum' in typen and ort_val and datum_val:
+            ortdatum_ste_emitted = True
+            ste_rel = {
+                "typ": "spatiotemporal",
+                "name": ort_val,  # name wird als Event-Ort verwendet
+                "ort": ort_val,
+                "datum": datum_val,
+                "rolle": rolle,
+                "anmerkung": anmerkung,
+                "_source": source_info,
+                "recordedType": recorded_type,
+                "recordedValue": recorded_value,
+                "recordedRole": recorded_role,
+            }
+            # Ortsindex-Lookup, damit der Annotations-Zweig in add_relations_to_records
+            # Wikidata-Enrichment (Koordinaten, Land) auf das atPlace-Subobjekt
+            # anwenden kann (Mobilitaets-Atlas-Vorarbeit).
+            ort_lookup = indices.get("ort", {}).get(ort_val.strip().lower())
+            if ort_lookup and 'wikidata_id' in ort_lookup:
+                ste_rel["wikidata_id"] = ort_lookup["wikidata_id"]
+                ste_rel["_index"] = ort_lookup
+            relations.setdefault(objekt_id, []).append(ste_rel)
 
         # Reine ort-Zeile mit Mobilitaets-Rolle -> datumslose Annotation
         # (E-97). Additiv zur flachen rico:hasOrHadLocation (kein Index-Regress):
@@ -2102,17 +2099,8 @@ def add_relations_to_records(records: list, relations: dict,
             # er betrifft im Bestand ausschliesslich die Anmerkungsspalte und
             # sagt nichts ueber die Entitaet im Dokument aus.
 
-            handler = RELATION_HANDLERS.get(t)
-            if handler is None:
-                # The type is captured but not modelled ("dokument",
-                # "aktivitaet"). It goes into the reason, so each such type
-                # gets its own tally line with Signatur and source row as
-                # samples instead of hiding behind one shared count; the full
-                # list is the failure message of test_66.
-                where = _rel_location(rel)
-                detail = f"{identifier} ({where})" if where else identifier
-                _rel_neutral(ctx, rel, entry, name)
-                continue
+            # Preserve unmodelled types as source statements (E-301).
+            handler = RELATION_HANDLERS.get(t, _rel_neutral)
             handler(ctx, rel, entry, name)
 
         # Erwähnte Personen → rico:hasOrHadSubject (statt einer eigenen Kante)
@@ -2499,10 +2487,10 @@ def main():
 
     print()
     print("=" * 60)
-    print(f"Export abgeschlossen")
+    print("Export abgeschlossen")
     print(f"  Records:    {len(records)}")
     print(f"  Konvolute:  {len(konvolute)}")
-    print(f"  Fonds:      1")
+    print("  Fonds:      1")
     print(f"  Graph:      {len(graph)} Entitaeten")
     print(f"  Ausgabe:    {output_path}")
     size_kb = output_path.stat().st_size / 1024
@@ -2512,4 +2500,4 @@ def main():
 
 
 if __name__ == "__main__":
-    exit(main() or 0)
+    sys.exit(main() or 0)

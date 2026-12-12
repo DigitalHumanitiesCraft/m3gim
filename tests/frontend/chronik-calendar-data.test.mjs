@@ -13,6 +13,17 @@ function calendarGroup(rows, key = 'day-1953-07-26', label = '26. Juli 1953') {
   return { kind: 'group', key, label, start: 0, end: 1, y: 10, height: 250, year: 1953, rows };
 }
 
+test('Bayreuth in 1953 has one place key and retains all dated witnesses', () => {
+  const rows = buildChronikTimeline(store, baseRecords(store)).rows.filter(row => row.year === 1953);
+  const places = rows.flatMap(row => row.lanes.ort.filter(entry => entry.name.toLowerCase() === 'bayreuth'));
+  const group = aggregateCalendarGroup(calendarGroup(rows, 'year-1953', '1953'));
+  const entries = group.lanes.ort.filter(entry => entry.name.toLowerCase() === 'bayreuth');
+  assert.equal(places.flatMap(entry => entry.evidence).length, 16);
+  assert.deepEqual(entries.map(entry => entry.key), ['ort:wd:Q3923']);
+  assert.deepEqual(entries[0].evidence, places.flatMap(entry => entry.evidence));
+  assert.deepEqual(new Set(entries[0].recordIds), new Set(places.flatMap(entry => entry.recordIds)));
+});
+
 test('shipped dense day preserves every scoped role statement', () => {
   const timeline = buildChronikTimeline(store, baseRecords(store));
   const row = timeline.rows.find(item => item.key === '1953-07-26');

@@ -7,7 +7,7 @@ status: complete
 language: en
 version: 0.9
 created: 2026-02-19
-updated: 2026-12-09
+updated: 2026-12-12
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -76,6 +76,8 @@ Earlier corpus inspection found datings from 1919 to 2010, including a poster an
 Cataloguing is selective and unfinished. Title and document type are the best covered fields, creation date is middling, extent and language are thin, and only a growing selection of convolutes is opened down to the folio. Any analysis of this material carries that coverage with it. Which convolutes carry folios, and how far each field reaches, is in the quality snapshot.
 
 ## Source format
+
+For repeatable builds the tracked inputs remain the baseline. The live sheets diverge in both directions. The [December comparison](journal.md#2026-12-12-recording-sheets-and-chronology) identifies missing tabs and changes by field. Before replacing a box export, reconcile its scope, row references and grouping identifiers with the cataloguing team.
 
 The authoritative source format is the CSV export of the spreadsheet. The reason is that the XLSX export converts date, folio and bundling columns into cell types and thereby invents precision the recording does not carry, a bare month becoming the first of that month and a year-less entry becoming a calendar date of the export year (E-152). The CSV export passes the recorded text through unchanged.
 
@@ -182,7 +184,7 @@ Every composite type resolves into a target entity with typed properties by the 
 
 `Typ-Rolle.csv` is the source of the role values. It lists, per link type, the roles the dropdown offers, and it is therefore the authoritative list of what may be recorded. The document does not repeat it. The concepts these values resolve onto, with their definitions and their German display labels, are in [`../vocab/m3gim.ttl`](../vocab/m3gim.ttl) and in the generated model page `docs/datenmodell.html`. Neither list is a superset of the other, because the value list carries values the vocabulary has not yet taken up and the vocabulary carries concepts specified ahead of the recording.
 
-Role normalisation removes the colon suffixes `:in` and `:innen` and levels capitalization. A bare trailing `in` is preserved because it can be part of a word stem. Subsequent vocabulary resolution keeps an incoming alias in `m3gim-ontology:derivedFromRole` when it differs from the concept's preferred label. The earlier spelling and gender-suffix normalisations remain traceable through the source cell. The vocabulary supplies the display labels; changing their gendered form remains an editorial decision.
+Role normalisation removes the colon suffixes `:in` and `:innen` and levels capitalization. A bare trailing `in` is preserved because it can be part of a word stem. Subsequent vocabulary resolution keeps an incoming alias in `m3gim-ontology:derivedFromRole` when it differs from the concept's preferred label. The earlier spelling and gender-suffix normalisations remain traceable through the source cell. For `performancePlace`, the recorded spelling `auffuehrungsort` remains a German alternative label and the preferred label reads `aufführungsort`. The vocabulary supplies the display labels; changing their gendered form remains an editorial decision.
 
 Two legacy role-column patterns require special handling. `CONTRACT_STATUS_ROLES` prevents an unfulfilled-contract status from being treated as a role. The current export records `Vertrag nicht eingehalten` in `anmerkung`; the pipeline preserves it as `rico:generalDescription` at the affected data point. A date role inherited by the place half of an `ort, datum` composite is stripped from the place because it supplies no place role.
 

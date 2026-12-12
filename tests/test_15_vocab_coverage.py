@@ -8,10 +8,8 @@ Testbasis: data/google-spreadsheet/ vs. data/output/m3gim.jsonld.
 
 from collections import Counter
 
-
 from _helpers import ensure_list
 from test_13_finanzen import ALLOWED_CURRENCIES
-
 
 # ---------------------------------------------------------------------------
 # Rollen-Normalisierung: jeder XLSX-Rolle-Wert hat ein eindeutiges Ziel
@@ -184,6 +182,21 @@ def _recorded_role(entity):
     return role
 
 
+def test_performance_place_keeps_recorded_spelling(records):
+    mentions = [
+        entity
+        for record in records
+        for prop in ("rico:hasOrHadLocation", "m3gim-ontology:hasAssociatedAgent")
+        for entity in ensure_list(record.get(prop))
+        if isinstance(entity, dict) and _recorded_role(entity) == "auffuehrungsort"
+    ]
+    assert mentions
+    for entity in mentions:
+        assert entity["role"]["@id"] == "m3gim-vocab:performancePlace"
+        assert entity["role"]["skos:prefLabel"] == "aufführungsort"
+        assert entity["m3gim-ontology:derivedFromRole"] == "auffuehrungsort"
+
+
 def _collect_output_roles(records):
     roles = Counter()
     for r in records:
@@ -203,7 +216,7 @@ def test_output_roles_are_all_normalized(records):
     roles = _collect_output_roles(records)
     offenders = [
         (r, c) for r, c in roles.items()
-        if r.endswith(":in") or r.endswith(":innen") or r != r.lower()
+        if r.endswith((":in", ":innen")) or r != r.lower()
     ]
     assert not offenders, f"Nicht-normalisierte Rollen im Output: {offenders[:10]}"
 

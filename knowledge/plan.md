@@ -7,7 +7,7 @@ status: active
 language: en
 version: 0.9
 created: 2026-09-06
-updated: 2026-12-09
+updated: 2026-12-12
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -28,9 +28,9 @@ The partner-review prerelease `0.9-rc.1` (E-305) is published with the visible l
 
 E-301 governs source fidelity. Unknown types and inseparable composites remain neutral statements with their original values, an unmatched link or missing archival identifier remains a reported defect, and separate source witnesses establish neither a shared identity nor a historical occurrence. The generated and shipped JSON-LD must be graph-identical (E-107). Running figures of the application basis and of the data mirror stand in the [quality snapshot](../data/reports/quality-snapshot.md).
 
-The interface variant 0.10.0 on the branch `ui-variant` was not accepted by the fresh acceptance reader of 2026-11-18. Its findings, the unmerged phone-tab repair on `hotfix-phone-tabs` and the folded-sidebar question are listed in [journal.md](journal.md) § Open, which is the single address for them.
+The phone tab repair reached `main` in `6e250ad`. The two interface rounds remain separate. The fifth reading of `ui-variant-r2` at `c4e2480` withheld acceptance. Keep the approved view budgets and initially folded filters. Review the outstanding reader-facing text, date grouping, live counts and phone layout on a stable revision before the next independent reading. [journal.md](journal.md) records the findings.
 
-Next executable step: record the project lead's task-set review toward 0.9. Integrate source corrections when their authoritative values and locations are supplied, then regenerate and recheck the graph. Technical verification and publication do not establish scholarly acceptance; A12 and the complete unaided execution and interpretation of T1–T10 remain unobserved.
+Next executable step: record the project lead's task-set review toward 0.9. Reconcile the divergent box exports with the cataloguing team before importing corrections. Recheck the graph after any import. Technical verification and publication do not establish scholarly acceptance; A12 and the complete unaided execution and interpretation of T1–T10 remain unobserved.
 
 ## Search, places and dashboard
 
