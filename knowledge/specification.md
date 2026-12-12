@@ -7,7 +7,7 @@ status: reviewed
 language: en
 version: 0.9
 created: 2026-06-17
-updated: 2026-11-15
+updated: 2026-12-12
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -83,14 +83,14 @@ The requirements per research question are set out as epics and stories below an
 
 The stories operationalize the stable research contract below. They require visible evidence, filtering and a path to the source across changing data states. Historical interpretation remains part of the human evaluation.
 
-The seven epics are the questions the project partners and the talk abstract put to the fonds. Their relation to the research questions is set out in [research-framework.md](research-framework.md). A story is fulfilled when the data points it names are visible, filterable and lead back to the record. The acceptance instrument is the task set in [research-framework.md](research-framework.md) § Evaluation. Where the dataset carries a dimension only in part, the story says so, and [plan.md](plan.md) records implementation gaps and acceptance evidence for each story.
+The seven epics are the questions the project partners and the talk abstract put to the fonds. Their relation to the research questions is set out in [research-framework.md](research-framework.md). A story is fulfilled when the data points it names are visible, filterable and lead back to the record. Acceptance combines the [research tasks](research-framework.md#evaluation) and the [A12 comparisons](plan.md#required-verification-scenarios). Where the dataset carries a dimension only in part, the story says so, and [plan.md](plan.md) records implementation gaps and acceptance evidence for each story.
 
 ### Epic 1. Which places does the estate attest?
 
 - As a musicologist I want to see every place data point of the result set with the place role in which the place stands at the record, the date explicitly attached to that place statement, and the attesting record, so that I can compare place references and cite their evidence. Document dates and the document time anchor remain separately labelled.
 - As a musicologist I want to group places by country and by time and restrict the result set by place role, time and country, without any role being excluded silently, so that I can compare the geographical distribution of indexed documents and inspect its dating and coverage limits.
 
-The dataset carries the place with its role and the record. A date stands at the place where the annotation carries both, and country coverage depends on location enrichment. Place-role and country facets restrict the shared document cut. The Orte view provides the primary place list and complete source evidence, with an optional geographic companion. Selection opens evidence without changing the shared filter; filtering and transfer to the Chronik are explicit actions. Place and role counts name distinct attesting documents. Multiple graph paths from one source row count as one place statement, while independent rows remain separate. A journey or realized appearance requires additional evidence binding and scholarly source assessment (E-294).
+The dataset carries the place with its role and the record. A date stands at the place where the annotation carries both, and country coverage depends on location enrichment. Place-role and country facets restrict the shared document cut. The Orte view provides the primary place list and complete source evidence, with an optional geographic companion. Selection opens evidence without changing the shared filter; filtering and transfer to the Chronik are explicit actions. Shared place and role facets count distinct attesting documents. Dashboard role bands count place statements. The role picker narrows the evidence list only. Downloads retain the full selection and identify filter evidence separately. Multiple graph paths from one source row count as one place statement, while independent rows remain separate. A journey or realized appearance requires additional evidence binding and scholarly source assessment (E-294).
 
 ### Epic 2. Which stage parts did she sing?
 
@@ -147,7 +147,7 @@ The cataloguing status is not a research subject. It stays as a data point in th
 
 The project lead authorised `0.9-rc.1` as the partner-review prerelease on 2026-09-09, labelled `Prüffassung für Projektpartner` and identified by Git tag `v0.9-rc.1`. It packages the technically verified application while explicitly retaining the documented source defects and pending scholarly acceptance. This designation does not change the acceptance criteria for 0.9 or 1.0. [plan.md](plan.md) owns its publication and verification state.
 
-Version 0.9 is the state in which every story of § Epics and user stories is fulfilled in the interface as far as the dataset carries it, the data reach the interface completely and correctly, and the project lead has accepted the task set of [research-framework.md](research-framework.md) § Evaluation: tasks 1–9 in the browser and task 10 against the cataloguing artefacts. Version 1.0 is the same state after the project partners have run the task set and accepted the result. Data keep growing between and after both versions without changing either definition.
+Version 0.9 is the state in which every story of § Epics and user stories is fulfilled in the interface as far as the dataset carries it, the data reach the interface completely and correctly, and the project lead has completed and accepted T1–T9 in the browser, T10 against the cataloguing artefacts and the five A12 comparisons without coaching. Version 1.0 is the same state after the project partners have run the task set and accepted the result. Data keep growing between and after both versions without changing either definition.
 
 ## Stable research contract
 

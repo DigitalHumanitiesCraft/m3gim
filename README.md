@@ -1,10 +1,10 @@
 # M³GIM: Mapping Mobile Musicians
 
-M³GIM is a digital humanities pilot study on the mobility and the knowledge production of a twentieth-century mezzo-soprano, built on the partial fonds UAKUG/NIM at the university archive of the University of Music and Performing Arts Graz. The cataloguing team records the material in tables, a Python pipeline transforms that recording into JSON-LD modelled in RiC-O 1.1 with the m3gim extension and AgRelOn, and a static single-page application on GitHub Pages makes every recorded data point traceable back to the record and the source cell that carries it. Promptotyping is the context and knowledge engineering method behind the repository, so the maintained knowledge base in `knowledge/` is the source of truth and the code is the derived artefact.
+M³GIM is a digital humanities pilot study on the mobility and the knowledge production of a twentieth-century mezzo-soprano, built on the partial fonds UAKUG/NIM at the university archive of the University of Music and Performing Arts Graz. The cataloguing team records the material in tables, a Python pipeline transforms that recording into JSON-LD modelled in RiC-O 1.1 with the m3gim extension and AgRelOn, and a static single-page application on GitHub Pages links dashboard findings to records and supporting source rows. Links without an identified record remain in the [cataloguing review](knowledge/journal.md#recording-decisions). Promptotyping is the context and knowledge engineering method behind the repository, so the maintained knowledge base in `knowledge/` is the source of truth and the code is the derived artefact.
 
 The published application is available at [dhcraft.org/m3gim](https://dhcraft.org/m3gim). Local changes become available there only after publication. The [current plan](knowledge/plan.md) records the locally implemented state, verification and pending user acceptance.
 
-The current prerelease is [0.9-rc.1, Prüffassung für Projektpartner](https://github.com/DigitalHumanitiesCraft/m3gim/releases/tag/v0.9-rc.1). It provides the technically verified application for partner review. Known source defects and scholarly acceptance remain open; the release notes state the verification scope and link to the findings. [CHANGELOG.md](CHANGELOG.md) records each version with its review status and the unreleased local work.
+The tagged [partner preview 0.9-rc.1](https://github.com/DigitalHumanitiesCraft/m3gim/releases/tag/v0.9-rc.1) identifies `2079f27`. The [local M12 candidate](knowledge/journal.md#2026-12-12-m12-finish) includes later dashboard corrections. The project lead and partners still need to assess the [tasks and paired comparisons](knowledge/plan.md#technical-evidence-for-the-human-run). [CHANGELOG.md](CHANGELOG.md) records the release history.
 
 ## Structure
 
@@ -32,7 +32,7 @@ m3gim/
 
 The tab bar carries three groups, Material with Bestand and the register pages of the Indizes, Perspektiven with Chronik, Orte, Netzwerk and Dashboard, and Werkzeug with the Korb. The views and their rules are described in [`knowledge/specification.md`](knowledge/specification.md) and [`knowledge/design.md`](knowledge/design.md).
 
-Running figures on holdings, link rate and authority coverage live in the generated quality snapshot [`data/reports/quality-snapshot.md`](data/reports/quality-snapshot.md) and not in this file.
+The [quality snapshot](data/reports/quality-snapshot.md) describes holdings and authority coverage at generation time. The [M12 reconciliation](knowledge/journal.md#2026-12-12-m12-handoff) distinguishes graph records, linked documents and place statements. In the dashboard, choosing a role in the evidence list leaves the full selection available for export. A recorded performance place alone does not establish an appearance or a journey.
 
 ## Running it locally
 
@@ -60,7 +60,7 @@ The full run has eight steps in this order, each callable on its own:
 python scripts/explore.py            # source structure        -> data/reports/exploration-report.md
 python scripts/validate.py           # source check            -> data/reports/validation-report.md
 python scripts/transform.py          # source to JSON-LD       -> data/output/m3gim.jsonld
-python scripts/build-views.py        # publication             -> docs/data/m3gim.jsonld
+python scripts/build-views.py        # local frontend copy     -> docs/data/m3gim.jsonld
 python scripts/audit-data.py         # source against JSON-LD, console report only
 python scripts/report-quality.py     # running figures         -> data/reports/quality-snapshot.md
 python scripts/report-cataloguing.py # cataloguing worklist    -> data/reports/cataloguing-report.md
@@ -87,7 +87,7 @@ node --test tests/frontend/*.test.mjs             # JS unit tests of the fronten
 python vocab/check-coverage.py                    # vocabulary coverage, read-only console report
 ```
 
-The suite has two layers. The invariants check model, pipeline and frontend contract and are green whenever the code is sound. The Datenspiegel asserts that the source is clean, is deliberately red while known source errors exist, and its failure messages are the finding list for the cataloguing team. Red in the Datenspiegel is expected, red in the invariants is a bug.
+The invariants check the model, pipeline and frontend contract. Investigate any failure. The Datenspiegel tests source quality separately. Compare failures with the [recorded findings](data/reports/source-errors-handover-2026-09-01.md) before attributing them to known recording errors.
 
 The browser suite under `tests/frontend/` starts its HTTP server and Chromium itself, with isolated contexts for the research paths. Install `pip install playwright` and `playwright install chromium`, then run `pytest tests/frontend/ -m "frontend and not data_quality"`. Browserless local runs may skip this optional dependency; candidate verification requires it. The test responsibilities and limits are in [`knowledge/testing.md`](knowledge/testing.md).
 

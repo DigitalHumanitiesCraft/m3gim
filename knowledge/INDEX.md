@@ -23,7 +23,7 @@ related: [specification, plan, data, data-model, recording-guide, research-frame
 
 # M³GIM Knowledge Base
 
-This page is the entry point into the knowledge base of the project. It orders the documents by their Promptotyping function, names the storage zones of the repository, gives reading paths and defines the constitutive terms. The maintained documents define the project contract; statements about implemented behaviour must be checked against the current code. Dataset figures carry their own timestamp in the [quality snapshot](../data/reports/quality-snapshot.md).
+This page is the entry point into the knowledge base of the project. It orders the documents by their Promptotyping function, names the storage zones of the repository, gives reading paths and defines the constitutive terms. The maintained documents define the project contract; statements about implemented behaviour must be checked against the current code. For dashboard counts start with the [M12 reconciliation](journal.md#2026-12-12-m12-handoff). For selection and filter evidence see the [A7 and A11 checks](testing.md#frontend-checks).
 
 ## Documents
 

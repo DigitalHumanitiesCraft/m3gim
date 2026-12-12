@@ -168,13 +168,13 @@ Three consequences follow for anyone working with the data.
 
 A question about all documents naming a person is answered over the recorded name or admitted authority reference. There is no independent top-level person register in the graph; person mentions are embedded. A name group alone establishes no identity.
 
-Everything that holds only in the context of one document hangs on the embedded node, which concerns the role, the source cell and the quality flag.
+The embedded node preserves the role and source reference in the context of the document.
 
 On conversion to RDF, the local blank node retains the role and source-cell context of its mention. The Wikidata reference does not merge that node with other mentions of the same entity. This prevents document-specific roles from becoming global assertions about a person or city (E-301).
 
 Two further shape decisions are worth knowing. The alias `name` stands for the RiC-O name property and `role` for the role property in the emitted context, so the serialization reads shorter than the term names suggest. And the figures describing the export sit on the root node of the serialization, which carries no type, so no domain can be given for them and they are not addressable. A node for the dataset itself would make them so.
 
-A person or an institution mentioned in the content is serialized as a subject of the record with the corresponding agent type rather than through a project property for mentions, which keeps the model conformant, and the role value for a mention separates a recorded mention from an unrecorded role.
+A person recorded as `erwähnt` appears under `rico:hasOrHadSubject`. Institutions and ensembles with the same role remain under `m3gim-ontology:hasAssociatedAgent`. Read the recorded role on both paths to distinguish a mention from an unspecified role.
 
 ## Mobility perspectives
 

@@ -28,16 +28,19 @@ This journal records decision provenance and substantive transitions. Its rows r
 
 This section carries what the next session needs. Accepted future work lives in [plan.md](plan.md), decisions that wait on the project lead in [specification.md](specification.md) § Open decisions, source findings in [`../data/reports/source-errors-handover-2026-09-01.md`](../data/reports/source-errors-handover-2026-09-01.md) and authority findings in [`../data/reports/reconciliation-register.md`](../data/reports/reconciliation-register.md).
 
-- Use the [corrected M12 candidate](#2026-12-12-m12-finish) for the next independent reading. The cataloguing team owns the [unresolved targets](#recording-decisions).
+- The project lead still needs to assess the [corrected M12 candidate](#2026-12-12-m12-finish) in an unaided [T1–T10 and A12 run](plan.md#remaining-acceptance). The cataloguing team owns the [unresolved targets](#recording-decisions).
 - The fifth reading of `ui-variant-r2` on 2026-12-09 withheld acceptance of `c4e2480`. Only a changed, stable revision awaits review against the dated findings and [plan](plan.md). The project lead decides the scope of free text. Include quality flags, undated place labels, the 1953 place grouping and the T6 examples in that review.
 - The earlier `ui-variant` remains unaccepted. Its November reading is historical evidence. The second round remains separate from the M12 review on main.
 - The release label still identifies `0.9-rc.1` on a later code base. The user controls tags and publication.
-- Settle the scope of the recording sheets before any replacement. Confirm the role discrepancy at NIM_139 folio 104. The BibTeX count for a location and its dating on one row remains undecided. AF-11 remains open for other rounded publication dates without cached precision. Q731927 is corrected.
-- Unchecked by a person: the scholarly validation of tasks T1 to T10 and acceptance scenario A12 remains open as recorded in [plan.md](plan.md) § Remaining acceptance.
+- Settle the scope of the recording sheets before any replacement. Confirm the role discrepancy at NIM_139 folio 104. The BibTeX count for a location and its dating on one row remains undecided. AF-11 remains open for rounded publication dates without cached precision beyond the [corrected Q731927 case](#2026-12-12-grouping-identifiers).
 
 ## Entries
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
+
+### 2026-12-12 Documentation review
+
+Checked the versioned tables, loader, graph and browser assertions at `b91cd26`. The [source description](data.md) now distinguishes header repair from row recovery. The [test notes](testing.md#frontend-checks) separate the automated leaf check from the parent comparison. The [acceptance plan](plan.md#remaining-acceptance) keeps all five A12 comparisons with the unaided tasks. No change to the candidate or recording authority.
 
 ### 2026-12-12 M12 finish
 

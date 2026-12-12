@@ -59,7 +59,7 @@ This table specifies the result to demonstrate. The existing story-coverage tabl
 
 | Check | Source or operation | Required observation |
 |---|---|---|
-| A1. Bound place roles | `NIM_073_33_1_3`, `NIM_137_1`; Zürich/receiving source rows | Zürich performance-place gives zero; Bayreuth keeps the two matching statements; Zürich receiving counts 13 supporting documents. A co-mention query retains its different meaning. Check both row evidence and document sets. |
+| A1. Bound place roles | `NIM_073_33_1_3`, `NIM_137_1`; Zürich/receiving source rows | Zürich performance-place gives zero; Bayreuth includes Box 4 row 334 and Box 5 row 353 among the matching statements; Zürich receiving counts 13 supporting documents. A co-mention query retains its different meaning. Check both row evidence and document sets. |
 | A2. Typed identity and query removal | Free text Zürich (45 documents), typed Zürich (42), Stadttheater Zürich; institution/place collisions Bayreuth, New York and Prinzregententheater; Nordwestdeutscher Rundfunk; `Wagner, Wieland`/`Wagner, WIeland`, `Wien`/`wien` and Cosi fan tutte variants; document suggestion `NIM_023_5` | Typing leaves cut/chips/URL/history unchanged. Enter without an active suggestion commits free text; active-option selection preserves family/raw value and only commits its filter. An entity cannot retain the draft as a hidden filter. A document suggestion selects its exact ID, while its separate open action preserves the committed cut. Removing a filter restores rare suggestions. Names and variants round-trip without Q-ID merging. |
 | A3. Facets and intersections | Link kinds person/institution/work; exact/inclusive UpSet combinations | Baseline OR gives 184 and all three give 106. Exact/exclusive membership is checked against independently calculated sets. URL, undo and chip removal reproduce the same result. |
 | A4. Place source conservation | All current place source rows; `NIM_005_15` Warsaw row 903 | Every source statement remains identifiable, including independent duplicate wordings; the mirrored Warsaw graph path counts once. Every Sankey stage conserves the same source-reference set and every band opens its exact sources. E-301 requires comparison against source keys, beyond the earlier 652-entry baseline. |
@@ -154,7 +154,7 @@ These examples were first checked against the versioned data of 2026-09-06. E-30
 | T7 | `NIM_007_5_1` advances from page one to page two; the signature and URL change and one detail stays open | Verify that the displayed page and its evidence remain citable. All 51 Folio pages were opened by the verifier. |
 | T8 | `NIM_007_11` has own date 1968-11-18 at object row 135 and separate statement date 1959-09-05 from performance/rehearsal at Box 1 rows 3081/3087 | Read the separate 1959 statement groups and 1968 document group, keeping Zürich as the dispatch place on 1968-11-18. Neither 1959 statement specifies a place. |
 | T9 | `NIM_023_5` carries Malaniuk as contracting party (Box 2 row 128), Fues as conductor (129), Mahler as composer (138), Herminghaus as signatory (140), institutions (135/136), Wuppertal (134) and Das Lied von der Erde (137) | Compare the appropriate view subsets, including the creator exception and places with/without coordinates. |
-| T10 | Object-table row 725 has Folio `11_62` but no archival signature; its intended record is absent from the graph | Reach the source finding through the cataloguing artefacts and identify the cell requiring editorial correction. |
+| T10 | Object cell B725 is blank and C725 reads `11_62`. The target of the corresponding Box 5 references remains unresolved. | Reach the source finding through the cataloguing artefacts and identify the cell requiring editorial correction. |
 
 ## Technical evidence for the human run
 
@@ -178,4 +178,4 @@ Further limits remain the ambiguous work/part binding, sparse residence and cont
 
 ## Remaining acceptance
 
-After technical verification, the project lead runs tasks 1–10 with the recorded examples and current data state, records interpretation failures or accepted limits, and decides version 0.9. Partner acceptance establishes 1.0 under the existing definition. Publication, archiving and external communication do not follow from a local commit.
+After technical verification, the project lead runs T1–T10 and the five [A12 comparisons](#required-verification-scenarios) without coaching on the recorded examples and current data state, records interpretation failures or accepted limits, and decides version 0.9. Partner acceptance establishes 1.0 under the existing definition. Publication, archiving and external communication do not follow from a local commit.

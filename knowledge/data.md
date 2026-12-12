@@ -95,12 +95,12 @@ Six tables carry the material. The object table holds the record metadata, the l
 | link table | signature column with a blank header, `Folio`, `datenpunkt_id` or `data_id`, `typ`, `name`, `rolle`, `anmerkung` |
 | person index | `m3gim_id`, name, `wikidata_id`, `lebensdaten`, `anmerkung` |
 | organization index | `m3gim_id`, name, `wikidata_id`, `ort`, `assoziierte_person`, `anmerkung` |
-| place index | name, plus a column marking what was added during recording |
+| place index | `m3gim_id`, `name`, marker for additions during recording |
 | work index | `m3gim_id`, title, `wikidata_id`, composer, `rolle/stimme`, `anmerkung` |
 
 The bundling column of the link table carries two spellings, `datenpunkt_id` in some sheets and `data_id` in others. Both name the same value and the loader merges them. The signature column of the link table has a blank header and is filled only where the signature changes, so it is recognized by position and forward-filled per sheet.
 
-Several index sheets have lost their header row, meaning a data value stands where the column name belongs. The name columns of the person, place and work index and one identifier column of the organization index are affected. The pipeline recognizes those columns by position and pushes the leaked value back into the data.
+The versioned person index has a blank B1. Values occupy A1 in the place index, B1 in the organization index and B1 and D1 in the work index. `load_index` restores column names by position. In the place index it checks the identifier pattern before renaming `Turin` to `m3gim_id`. These headers do not become data rows. A separate legacy branch recovers a shifted first row in other layouts.
 
 The folio column of the object table is called `folio nr` today and was called `folio` and an unnamed column before. The pipeline accepts all variants through a heuristic column detection with a regular expression fallback.
 
@@ -112,7 +112,7 @@ Identity comes from `m3gim_id` where a row carries one. Rows sharing that explic
 
 Within an explicitly recorded identity, consistent values can be consolidated with all their source witnesses. Conflicting scalar values remain unresolved instead of choosing the first row. The associated-person field of the organization index is multi-valued and retains each recorded value with its provenance.
 
-In the work index the title alone is not an identity, because different works share it. The key is the pair of title and composer. A link row naming only a title and matching more than one index entry is not resolved. The work then appears with its title, without a composer, and with the quality flag for an ambiguous name, and the ambiguity enters the validation report.
+An index identifier (`m3gim_id`) identifies a work entry. Rows without an identifier remain separate. The title retrieves candidates, which may differ in composer. If the title matches several entries, the link retains its recorded wording without borrowing a composer. `name_ambiguous` marks the ambiguity during transformation. The graph exposes no such quality flag.
 
 ### Convolutes, folios and record identity
 
@@ -202,7 +202,7 @@ The legacy `m3gim-ontology:datingRank` remains available as vocabulary metadata.
 
 Persons are set as surname, given name, with a nobiliary particle following the given name. Places carry the customary German name and keep the historical form of the source. Institutions carry the official designation without a legal form. Works carry the title of the source, with the composer as a separate field.
 
-Two kinds of place duplicate are consolidated before normalization. A trailing space produces a second entry of the same place and is trimmed away. A place given with a street address becomes its own place entry linked to the plain place by `skos:broader`. A free-text mixture of place and time in one cell is split into an annotation node carrying the place and the date separately.
+Trimming surrounding whitespace can merge spelling variants. A street address does not establish a `skos:broader` link to a city. The shipped graph uses that property for document types. For combined place and date values see [Composite link types](#composite-link-types).
 
 ## Processing status
 

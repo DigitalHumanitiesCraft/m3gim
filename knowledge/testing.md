@@ -7,7 +7,7 @@ status: complete
 language: en
 version: 0.9
 created: 2026-02-19
-updated: 2026-12-09
+updated: 2026-12-12
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -124,10 +124,10 @@ These checks establish referential integrity. A consolidation also needs a conte
 
 ## Frontend checks
 
-The [M12 review](journal.md#2026-12-12-dashboard-review) found two gaps beyond the passing browser cases. The following cases now run in `tests/frontend/test_dashboard_coverage.py`. The time partition runs in `tests/frontend/test_dashboard_map.py`.
+The [M12 review](journal.md#2026-12-12-dashboard-review) found two gaps beyond the passing browser cases. `tests/frontend/test_dashboard_coverage.py` exercises the selections and downloads. Check category identity and the parent total separately. The time partition runs in `tests/frontend/test_dashboard_map.py`.
 
 - A7. With no filters, choose `Ortsrollen + Karte`. Select Wuppertal in the map value list and add Wuppertal from the diagram list. Compare source identities across both marks. The union must count each place statement once while retaining distinct rows of the same document. Repeat for all shared cities. For Bayreuth inspect Box 5 row 198 in both panels. Preserve the recorded word even when the role mapping is absent.
-- A11. Open `#statistik?ort=Bayreuth`, select the treemap leaf `Presse (direkt)` (`press:direct`) and expand the filter evidence. Check the [leaf and parent counts](journal.md#2026-12-12-m12-finish) separately. Check the actual selection CSV and source JSON against the filter rows and document-type rows separately. Check panel CSV per mark as well. A filter definition alone cannot identify the supporting rows. For a Bayreuth reference against Zürich, inspect the filter rows for each side of the overlap and combine the current Bayreuth category with its map mark.
+- A11. Open `#statistik?ort=Bayreuth`, expand the filter evidence for `Presse (direkt)` (`press:direct`) and compare the [leaf and parent counts](journal.md#2026-12-12-m12-finish). The browser test selects the first `Presse` match and checks the leaf totals. It does not assert the key or select the parent `press`. Check the actual selection CSV and source JSON against the filter rows and document-type rows separately. Check panel CSV per mark as well. A filter definition alone cannot identify the supporting rows. For a Bayreuth reference against Zürich, inspect the filter rows for each side of the overlap and combine the current Bayreuth category with its map mark.
 
 Node tests exercise the production DOM-free modules with real vocabulary and shipped-graph fixtures for research semantics, plus synthetic boundary cases. Shared selector integration is supplemented by independent source-backed expected sets. Filter-event tests restore browser substitutes and filter state after every run. Retired helpers lose their exclusive tests once the distinct guarantees remain covered through production paths.
 

@@ -7,7 +7,7 @@ status: complete
 language: en
 version: 0.9
 created: 2026-02-19
-updated: 2026-12-09
+updated: 2026-12-12
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -179,7 +179,7 @@ The guiding question is whether the tool makes the research questions answerable
 
 ### Task set
 
-Each task succeeds or fails without an intermediate grade. The observation records whether it was solved, how many wrong paths arose, and where the person stalled. Tasks 1–9 run in the browser; task 10 uses the cataloguing report and source-error handover. The project lead accepts version 0.9 after completing this set. Version 1.0 is the same state after the project partners have run the set and accepted the result. Automated runs prepare evidence and do not replace either acceptance.
+Each task succeeds or fails without an intermediate grade. The observation records whether it was solved, how many wrong paths arose, and where the person stalled. Tasks 1–9 run in the browser; task 10 uses the cataloguing report and source-error handover. For version 0.9 the project lead assesses these tasks and the five [A12 comparisons](plan.md#required-verification-scenarios) without coaching. Version 1.0 is the same state after the project partners have run the set and accepted the result. Automated runs prepare evidence and do not replace either acceptance.
 
 The stable scope is document-centred (E-282). Shared filters select documents; places, persons, works and dates appearing together in that selection need not belong to one historical occurrence. Each task requires the researcher to inspect the source before asserting that connection. Missing and undated evidence remain explicit.
 
@@ -205,7 +205,7 @@ For the cataloguing team
 ### Measures of success
 
 - Task success. The share of tasks solved without help, per persona. A task that two out of three people fail names a defect of the interface and not a single case.
-- Return to the source. For every finding a task produces, the path to the attesting document must lie within the application itself. If the return fails, the finding is unusable for a publication.
+- Return to the source. For T1–T9 follow the finding to the attesting record in the application. For T10 follow the handover entry to the source cell. If the return fails, the finding is unusable for a publication.
 - Honesty of the display. Does the person state on her own that a statement rests on a part of the holdings? The coverage line of every view and the date of the data state are the places where this can be read.
 - Misreading. Every place at which a person takes a figure for a statement about the whole holdings, while it means the catalogued part, counts as a finding against the display.
 

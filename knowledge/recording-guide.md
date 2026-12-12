@@ -7,7 +7,7 @@ status: complete
 language: de
 version: 0.9
 created: 2026-09-05
-updated: 2026-12-09
+updated: 2026-12-12
 authors: [Christopher Pollin]
 generated-with: Codex
 related: [data, data-model]
@@ -33,7 +33,7 @@ Die Erschließung umfasst Kernmetadaten, inhaltliche Verknüpfungen und vertieft
 
 **Schicht 3, Interpretation.** Honorare, Nebenleistungen und vertragliche Konditionen werden mit ihrem Quellenbezug ergänzt. Die aktuell genutzten Finanztypen und die offene Alt-Konvention `detail` sind unten unterschieden.
 
-Copy-Paste aus der Quelle oder aus bestehenden Einträgen reduziert Übertragungsfehler. In jeder Zeile wird das Erfassungsdatum mitgeführt.
+Copy-Paste aus der Quelle oder aus bestehenden Einträgen reduziert Übertragungsfehler. Die Objekttabelle führt das Erfassungsdatum je Zeile. Die Verknüpfungsblätter haben dafür keine eigene Spalte.
 
 ### Erfassungs-Workflow
 
@@ -105,11 +105,11 @@ Auswahllisten gelten für die gesamte betreffende Spalte. Neue Werte müssen auc
 
 #### Ereignisse
 
-Ereignisse werden direkt in der Verknüpfungstabelle erfasst, nicht in einem eigenen Index. Als Ereignis gelten die Festspiele und vergleichbare Rahmenveranstaltungen. Die Verknüpfungstabelle hat keine eigene Datumsspalte. Ein Datum steht in einer eigenen Zeile mit dem Typ `datum` und dem Datum im Feld `name`.
+Ereignisse werden direkt in der Verknüpfungstabelle erfasst, nicht in einem eigenen Index. Als Ereignis gelten die Festspiele und vergleichbare Rahmenveranstaltungen. Die Verknüpfungstabelle hat keine eigene Datumsspalte. Ein Datum kann als `datum` im Feld `name` oder als Teil einer kombinierten Angabe wie `ort, datum` stehen. Das folgende Beispiel stammt aus `Box_1.csv`, Zeile 2961.
 
-| archivsignatur | typ | name | rolle |
-|---|---|---|---|
-| UAKUG/NIM_028 | ereignis | Münchner Sommerfestspiele 1958 | rahmenveranstaltung |
+| archivsignatur | Folio | typ | name | rolle |
+|---|---|---|---|---|
+| UAKUG/NIM_007 | 3 | ereignis | Bayreuther Festspiele | rahmenveranstaltung |
 
 #### Details der dritten Schicht
 
