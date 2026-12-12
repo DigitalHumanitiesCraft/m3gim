@@ -2403,8 +2403,8 @@ def main():
     # "1_29" kein Objekt trifft; sie bleiben Befund fuer das Team. Die
     # Reparatur wird je Paar gemeldet und erlischt von selbst, sobald die
     # Quelle einheitlich schreibt.
-    known_ids = {r.get("rico:identifier") for r in records}
-    known_ids.update(k.get("rico:identifier") for k in konvolute)
+    record_keys = {r["rico:identifier"] for r in records}
+    known_ids = record_keys | {k["rico:identifier"] for k in konvolute}
     repaired = {}
     for objekt_id in list(relations.keys()):
         candidate = resolve_record_key(objekt_id, known_ids)
@@ -2421,17 +2421,13 @@ def main():
             for _ in rels:
                 record_drop("Verknuepfung ohne Objekt", objekt_id)
 
-    # Relations zu Records hinzufuegen (mit Enrichment-Daten). stage_roles ist
-    # ein über beide Aufrufe geteiltes Dedup-Registry für StageRole-Entitäten (E-96).
+    # A generated RecordSet receives a link only when no catalogued Record
+    # owns that signature. NIM_137 has both a collective row and a wrapper.
+    targets = records + [k for k in konvolute if k["rico:identifier"] not in record_keys]
     stage_roles = {}
     record_annotations, performances = add_relations_to_records(
-        records, relations, enrichment_data, stage_roles, annotation_seen)
-    # Relations auch zu Konvolut-Records (falls Verknuepfungen am Konvolut haengen)
-    konvolut_annotations, performances_k = add_relations_to_records(
-        konvolute, relations, enrichment_data, stage_roles, annotation_seen)
-    annotations = (list(annotations) + list(record_annotations)
-                   + list(konvolut_annotations))
-    performances = list(performances) + list(performances_k)
+        targets, relations, enrichment_data, stage_roles, annotation_seen)
+    annotations.extend(record_annotations)
     stage_role_nodes = list(stage_roles.values())
     normalize_containers(records + konvolute)
 

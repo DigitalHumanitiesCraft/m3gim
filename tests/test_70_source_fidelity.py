@@ -104,6 +104,36 @@ def test_legacy_statement_paths_have_no_event_or_participation_entailment():
         assert not list(graph.objects(m3[local_name], RDFS.subPropertyOf)), local_name
 
 
+def test_each_link_reaches_only_its_most_specific_target(graph, xlsx_verknuepfungen):
+    nodes = {node["@id"]: node for node in graph}
+    targets = {}
+    actual = defaultdict(set)
+    for kind in ("rico:RecordSet", "rico:Record"):
+        for node in graph:
+            if node.get("@type") != kind:
+                continue
+            targets[node["rico:identifier"]] = node["@id"]
+            parts = [node]
+            for field in ("hasAnnotation", "hasPerformance"):
+                for ref in ensure_list(node.get(M3 + field)):
+                    parts.append(nodes[ref["@id"]])
+            for part in _walk(parts):
+                if any(prop in part for prop in RECORDED):
+                    actual[_source_key(part)].add(node["@id"])
+
+    expected = {}
+    for _, row in xlsx_verknuepfungen.iterrows():
+        if not any(_text(row.get(f)) for f in ("name", "rolle", "datum", "anmerkung")):
+            continue
+        key = link_record_key(_text(row["archivsignatur"]), _text(row.get("folio")))
+        resolved = resolve_record_key(key, targets.keys())
+        if resolved:
+            expected[row["_xlsx_sheet"], int(row["_xlsx_row"])] = {targets[resolved]}
+    assert actual == expected
+    assert actual["Box 5", 344] == {"m3gim-data:NIM_137_collection"}
+    assert actual["Box 1", 644] == {"m3gim-data:NIM_004"}
+
+
 def test_grouping_ids_match_each_source_row(graph, xlsx_verknuepfungen):
     observed = defaultdict(set)
     for node in _walk(graph):

@@ -8,7 +8,7 @@ import {
 
 import { storeFromShipped } from './_shipped.mjs';
 import { baseRecords } from '../../docs/js/data/records-for.js';
-import { buildOccurrences } from '../../docs/js/data/place-evidence.js';
+import { buildOccurrences, groupPlaces } from '../../docs/js/data/place-evidence.js';
 
 test('shipped document types partition the entire dashboard cut', async () => {
   const store = await storeFromShipped();
@@ -30,6 +30,28 @@ test('Zürich place evidence distinguishes mentions from performance places', as
   assert.ok(paths.every(path => path.witness.roleLabel === path.role.label));
   assert.ok(paths.every(path => path.role.key !== 'm3gim-vocab:performancePlace'));
   assert.ok(model.paths.some(path => path.role.key === 'm3gim-vocab:performancePlace'));
+});
+
+test('place comparisons retain every source row and share map groups', async () => {
+  const store = await storeFromShipped();
+  const ids = new Set(baseRecords(store).map(record => record['@id']));
+  const places = buildOccurrences(store).filter(item => ids.has(item.recordId));
+  const groups = groupPlaces(places);
+  const model = aggregatePlaceSankey(store, ids, places);
+  const comparison = aggregateComparison(store, ids, { recordIds: [...ids] }, 'place', 'count',
+    { placeStatements: places });
+  assert.equal(model.statementCount, 628);
+  assert.equal(model.stages[2].nodes.length, groups.length);
+  for (const group of groups) {
+    const node = model.stages[2].nodes.find(item => item.label === group.city);
+    assert.equal(node.count, group.evidence.length);
+    assert.deepEqual(new Set(node.recordIds), group.records);
+    assert.equal(comparison.rows.find(row => row.label === group.city).idsB.length, group.records.size);
+  }
+  const b = model.stages[2].nodes.find(item => item.label === 'Bayreuth');
+  assert.equal(b.count, 64);
+  assert.ok(b.sourceRefs.some(ref => ref.sheet === 'Box 1' && ref.row === 3569));
+  assert.equal(model.paths.filter(path => path.place.label === 'Bayeuth').length, 1);
 });
 
 const source = (sheet, row) => ({ 'm3gim-ontology:xlsxSource': {

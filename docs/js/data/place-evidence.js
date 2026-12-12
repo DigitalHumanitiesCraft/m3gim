@@ -94,6 +94,7 @@ export function buildOccurrences(store) {
         role: roleToken(location.role),
         roleId: roleIdOf(location.role),
         roleLabel: roleLabel(store, location.role),
+        recordedRole: location['m3gim-ontology:recordedRole'],
         recordId: record['@id'],
         source: 'loc',
         sources: ['loc'],

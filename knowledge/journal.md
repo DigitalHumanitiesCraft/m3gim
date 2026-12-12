@@ -38,7 +38,17 @@ This section carries what the next session needs. Accepted future work lives in 
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
 
+### 2026-12-12 Source coverage
+
+- Rechecked the eleven worksheet tabs against the [recording comparison](#2026-12-12-recording-authority). The versioned import remains the basis. Of 5,714 populated link rows, 5,268 resolve directly and 46 through existing folio normalization. The 400 unmatched rows comprise 385 in Box 5, fourteen in Box 9 and one in Box 1. Object row 725 lacks a signature in both versions. Its folio 11_62 alone cannot identify the target of 114 links.
+- Both Box 5 versions give Bayreuth at rows 445, 501, 505, 565, 567, 607, 611, 666 and 670. The corresponding NIM_137 folios are 7_29, 8_1, 8_30, 9_1, 9_27, 10_1, 10_27, 11_1 and 11_21. Row 501 continues the signature at 499. Object rows 720–724 describe parent programmes 7–11. None of the nine specific keys exists. The exclusion precedes frontend filtering. The team must resolve the intended object level before any reassignment.
+- Compared with `827c1ef`, nineteen rows now reach only the collective Record at object row 710. Its wrapper lost duplicate links and nine redundant annotation nodes disappeared. Box 1 row 644 still belongs to the NIM_004 RecordSet. The row test in `test_70_source_fidelity.py` and an independent read reproduced one target per resolved row. Pipeline and served JSON-LD agree. Of 1,007 Records, three folio metadata records fall outside the loader and 816 unlinked documents outside the 188-document cut.
+- Dashboard, map and comparison now use the same 91 place groups for 628 statements in 144 documents. Bayreuth has 64 statements in 49 documents, including eleven mentions, eight contract places in five documents, thirteen performance places and four dated performance entries. The role picker narrows the evidence list alone. Applying the Wuppertal document selection includes all eighteen place statements of its two documents. Box 2 row 134 supplies no date. The date at row 132 is a separate assertion.
+- An independent browser reading at 1280 and 360 pixels found the units and reopened NIM_004 7 at Box 1 row 160. It identified small phone lettering and uncertainty between performance and performance place. The follow-up enlarged labels, explained those roles on selection and suppressed repeated role labels. The position check holds Wuppertal through opening and closing. Return uses the Dashboard tab. T1–T10 and A12 still require [human review](plan.md#technical-evidence-for-the-human-run).
+
 ### 2026-12-12 Place role frequencies
+
+Historical internal diagnostic. The dashboard comparison above replaces these figures in the review workflow.
 
 Does the distribution of places in the linked documents change when the recorded role and the density of cataloguing are taken into account?
 

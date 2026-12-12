@@ -116,7 +116,7 @@ In the work index the title alone is not an identity, because different works sh
 
 ### Convolutes, folios and record identity
 
-Record identity is the archival signature plus the optional folio, joined by a space. Convolutes are aggregating units serialized as `rico:RecordSet` with children on folio level as `rico:Record`. Links hang on the most granular level available. Where a collective row and its folio rows share one signature, the aggregate keeps a suffix on its identifier so the two do not collide.
+Record identity is the archival signature plus the optional folio, joined by a space. Convolutes are aggregating units serialized as `rico:RecordSet` with children on folio level as `rico:Record`. Links hang on the most granular level available. For a shared signature the catalogued collective Record receives its own rows once. The generated RecordSet receives only links without a matching Record. A missing subfolio stays unresolved even when its parent is present. Where a collective row and its folio rows share one signature, the aggregate keeps a suffix on its identifier so the two do not collide.
 
 Part of the main holdings is not yet resolved into individual items. Such a record stands at top level without a folio, but it denotes a collective unit whose folio cataloguing is pending rather than a single document. The pipeline sets `m3gim-ontology:unresolvedAggregate` on those records. The property follows from the holdings group of the signature and not from the content of the row, so main-holdings convolute signatures carry it while posters, sound carriers and any record with a folio do not.
 

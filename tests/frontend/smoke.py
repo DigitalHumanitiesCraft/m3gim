@@ -485,7 +485,7 @@ def main() -> int:
                 else:
                     results.append(("FAIL", "anchor:NIM_004_1:dedup           ",
                                     f"Malaniuk {malaniuk_count}x sichtbar"))
-                # E-97-Kontrakt: typisierter Mobilitaets-Chip mit Datum "—".
+                # E-97 keeps a typed place without deriving a date from the document.
                 # Belegt, dass der datumslose ZIELORT/ABSENDEORT-Chip real
                 # rendert (nicht nur der generische ORT-Chip aus hasOrHadLocation).
                 ort_block = page.locator(
@@ -494,11 +494,11 @@ def main() -> int:
                                      has_text="Ort & Ereignis")
                 ).first
                 ort_text = ort_block.inner_text() if ort_block.count() else ""
-                has_zielort = "ZIELORT" in ort_text or "ABSENDUNG" in ort_text
-                has_dash = "—" in ort_text   # em dash fuer datumslos
-                if has_zielort and has_dash:
+                has_zielort = "ZIELORT" in ort_text and "Zürich" in ort_text
+                has_dash = "—" in ort_text
+                if has_zielort and "New York" in ort_text and not has_dash:
                     results.append(("OK", "anchor:NIM_004_1:ortsrolle-chip  ",
-                                    "ZIELORT/ABSENDEORT-Chip mit Datum '—' gerendert"))
+                                    "Zürich und New York ohne Datumsplatzhalter"))
                 else:
                     results.append(("FAIL", "anchor:NIM_004_1:ortsrolle-chip  ",
                                     f"zielort={has_zielort}, dash={has_dash} | "

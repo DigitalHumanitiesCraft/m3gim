@@ -2,54 +2,18 @@ import { el, clear } from '../utils/dom.js';
 import { aggregatePlaceSankey } from './statistik-data.js';
 import { CHART_COLORS, svgEl, bindSvgAction, appendAccessibleList, emptyState, setHighlighted } from './dashboard-shared.js';
 
-const PIXELS_PER_STATEMENT = 1.25;
-const NODE_GAP = 20;
+const PIXELS_PER_STATEMENT = 0.72;
+const NODE_GAP = 26;
 
-function unique(values, keyOf) {
-  return [...new Map(values.map(value => [keyOf(value), value])).values()];
-}
+const ROLE_INK = new Map([
+  ['m3gim-vocab:contractPlace', CHART_COLORS[1]],
+  ['m3gim-vocab:mentioned', CHART_COLORS[0]],
+  ['m3gim-vocab:performancePlace', CHART_COLORS[2]],
+  ['m3gim-vocab:performance', CHART_COLORS[3]],
+]);
 
-function aggregatePaths(paths, denominator, key, label, extra = {}) {
-  const witnesses = unique(paths.map(path => path.witness), item => item.id || item.key);
-  const sourceRefs = unique(paths.filter(path => path.source).map(path => ({
-    ...path.source, recordId: path.recordId,
-  })), item => JSON.stringify([item.recordId, item.sheet, item.row, item.datenpunkt]));
-  const recordIds = [...new Set(paths.map(path => path.recordId))].sort();
-  return { key, label, recordIds, count: paths.length, statementCount: paths.length,
-    unit: 'statements', denominator, witnesses, sourceRefs,
-    descriptor: { type: 'records', ids: recordIds }, ...extra };
-}
-
-function sankeyForPaths(base, paths) {
-  const denominator = base.statementCount;
-  const stages = ['type', 'role', 'place'].map((stage, stageIndex) => {
-    const groups = new Map();
-    for (const path of paths) {
-      if (!groups.has(path[stage].key)) groups.set(path[stage].key, []);
-      groups.get(path[stage].key).push(path);
-    }
-    return { stage, stageIndex, nodes: [...groups].map(([key, members]) => aggregatePaths(
-      members, denominator, `${stage}:${key}`, members[0][stage].label, { stage },
-    )) };
-  });
-  const links = [];
-  for (const [leftStage, rightStage] of [['type', 'role'], ['role', 'place']]) {
-    const groups = new Map();
-    for (const path of paths) {
-      const key = JSON.stringify([leftStage, path[leftStage].key, rightStage, path[rightStage].key]);
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(path);
-    }
-    for (const [key, members] of groups) links.push(aggregatePaths(members, denominator, key,
-      `${members[0][leftStage].label} → ${members[0][rightStage].label}`,
-      { left: members[0][leftStage], right: members[0][rightStage], leftStage, rightStage }));
-  }
-  const pathAggregates = paths.map(path => aggregatePaths([path], denominator,
-    `path:${path.statementKey}`, `${path.type.label} → ${path.role.label} → ${path.place.label}`, {
-      dimensions: { doctype: path.type.label, placerole: path.role.label, place: path.place.label },
-    }));
-  return { ...base, paths, stages, links, pathAggregates, statementCount: paths.length,
-    recordIds: [...new Set(paths.map(path => path.recordId))] };
+function roleInk(key) {
+  return ROLE_INK.get(key) || 'var(--color-text-tertiary)';
 }
 
 function layout(model, width) {
@@ -69,20 +33,14 @@ function layout(model, width) {
 
 export function renderSankey(host, context) {
   clear(host);
-  const complete = aggregatePlaceSankey(context.store, context.cutIds, context.placeStatements);
-  let model = complete;
+  const focus = context.config.focus || null;
+  const model = aggregatePlaceSankey(context.store, context.cutIds, context.placeStatements, focus);
   if (!model.statementCount) {
-    emptyState(host, 'Der aktuelle Schnitt enthält keine Ortsaussagen für dieses Diagramm.');
+    emptyState(host, 'Keine Ortsangaben für diese Auswahl.');
+    if (focus) host.appendChild(el('button', { type: 'button', className: 'ui-action',
+      onClick: () => context.onConfig({ focus: null }) }, 'Gesamten Fluss zeigen'));
     return { aggregates: [], destroy() { clear(host); } };
   }
-  const focus = context.config.focus || null;
-  if (focus) {
-    const separator = focus.indexOf(':');
-    const stage = focus.slice(0, separator), key = focus.slice(separator + 1);
-    const paths = complete.paths.filter(path => path[stage]?.key === key);
-    model = sankeyForPaths(complete, paths);
-  } else model = sankeyForPaths(complete, complete.paths);
-  const links = model.links;
   const width = 540;
   const height = 20 + Math.max(300, ...model.stages.map(stage => (
     model.statementCount * PIXELS_PER_STATEMENT + Math.max(0, stage.nodes.length - 1) * NODE_GAP
@@ -91,11 +49,15 @@ export function renderSankey(host, context) {
     role: 'group', 'aria-label': `Sankey der Ortsaussagen. ${model.statementCount} Aussagen in ${model.recordIds.length} Dokumenten.` });
   const nodes = layout(model, width);
   const linkOffsets = new Map();
+  // Order each edge by the opposite endpoint, so ribbons do not cross inside a node.
+  const endpoint = (link, side) => nodes.get(`${link[side + 'Stage']}:${link[side].key}`);
+  const links = model.links.sort((a, b) => endpoint(a, 'left').y - endpoint(b, 'left').y
+    || endpoint(a, 'right').y - endpoint(b, 'right').y);
   for (const link of links) {
     const leftStage = link.leftStage;
     const rightStage = link.rightStage;
-    const left = nodes.get(`${leftStage}:${link.left.key}`), right = nodes.get(`${rightStage}:${link.right.key}`);
-    if (!left || !right) continue;
+    const left = endpoint(link, 'left'), right = endpoint(link, 'right');
+    const ink = roleInk((leftStage === 'role' ? link.left : link.right).key);
     const lk = `${leftStage}:${link.left.key}:out`, rk = `${rightStage}:${link.right.key}:in`;
     const lo = linkOffsets.get(lk) || 0, ro = linkOffsets.get(rk) || 0;
     const lh = link.statementCount * PIXELS_PER_STATEMENT;
@@ -104,7 +66,7 @@ export function renderSankey(host, context) {
     const x0 = left.x + left.w, x1 = right.x, y0 = left.y + lo + lh / 2, y1 = right.y + ro + rh / 2;
     const path = svgEl('path', { class: 'dashboard-mark dashboard-sankey__link',
       d: `M${x0},${y0} C${(x0 + x1) / 2},${y0} ${(x0 + x1) / 2},${y1} ${x1},${y1}`,
-      fill: 'none', stroke: 'var(--accent-muted)', 'stroke-width': lh, opacity: 0.45 });
+      fill: 'none', stroke: ink, 'stroke-width': lh, opacity: 0.43 });
     setHighlighted(path, link, context.highlightedIds); bindSvgAction(path, link, context); svg.appendChild(path);
   }
   model.stages.forEach((stage, stageIndex) => {
@@ -113,11 +75,11 @@ export function renderSankey(host, context) {
       if (!node) continue;
       const group = svgEl('g', { class: 'dashboard-mark dashboard-sankey__node' });
       group.append(svgEl('rect', { x: node.x, y: node.y, width: node.w, height: node.h,
-        fill: CHART_COLORS[stageIndex] }));
+        fill: stage.stage === 'role' ? roleInk(item.key.slice(5)) : 'var(--color-text-secondary)' }));
       const anchor = ['start', 'middle', 'end'][stageIndex];
       const tx = [node.x + node.w + 5, width / 2, node.x - 5][stageIndex];
-      group.append(svgEl('text', { x: tx, y: node.y + Math.min(node.h - 1, 11),
-        'text-anchor': anchor, class: 'dashboard-sankey__label' }, `${item.label} (${item.statementCount})`));
+      group.append(svgEl('text', { x: tx, y: node.y + node.h / 2 + 5,
+        'text-anchor': anchor, class: 'dashboard-sankey__label' }, `${item.label[0].toLocaleUpperCase('de-AT')}${item.label.slice(1)} ${item.statementCount}`));
       setHighlighted(group, item, context.highlightedIds); bindSvgAction(group, item, context); svg.appendChild(group);
     }
   });
@@ -131,7 +93,7 @@ export function renderSankey(host, context) {
   }
   host.appendChild(controls);
   const unit = model.statementCount === 1 ? 'Ortsangabe' : 'Ortsangaben';
-  const overview = `${model.statementCount} ${unit} nach Dokumenttyp, Rolle und Ort. Eine Nennung allein belegt weder Reise noch Auftritt.`;
+  const overview = `${model.statementCount} ${unit}. Eine Nennung belegt weder Reise noch Auftritt.`;
   const aggregates = [...model.stages.flatMap(stage => stage.nodes), ...model.links, ...model.pathAggregates];
   appendAccessibleList(host, aggregates, context);
   return { aggregates, coverage: { overview }, destroy() { clear(host); } };

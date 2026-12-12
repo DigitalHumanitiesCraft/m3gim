@@ -14,8 +14,9 @@
 
 import {
   getDocTypeId, dftLabel, expandDftFilter, ensureArray, entityName,
-  roleIdOf, roleLabel, roleToken, cityOf,
+  roleIdOf, roleLabel, roleToken,
 } from '../utils/format.js';
+import { groupPlaces } from '../data/place-evidence.js';
 import { AGRELON_LABELS } from '../data/constants.js';
 import { documentDateBounds, primaryYear } from '../data/loader.js';
 import { baseIds, recordsFor } from '../data/records-for.js';
@@ -336,6 +337,14 @@ function addMember(index, recordId, member) {
   if (!values.some(value => value.key === member.key && value.witness.sourceKey === member.witness.sourceKey)) values.push(member);
 }
 
+// All panels share the map's case-insensitive grouping. Keep the original
+// place spelling on the witness, including distinct uncorrected spellings.
+function* cityStatements(statements) {
+  for (const { city, evidence } of groupPlaces(statements || [])) {
+    for (const statement of evidence) yield { city, statement };
+  }
+}
+
 function dimensionIndex(store, records, dimension, placeStatements) {
   const index = new Map();
   const recordIds = new Set(records.map(record => record['@id']));
@@ -384,15 +393,15 @@ function dimensionIndex(store, records, dimension, placeStatements) {
     }
   }
   if (['place', 'placerole', 'country'].includes(dimension)) {
-    for (const statement of placeStatements || []) {
+    for (const { city, statement } of cityStatements(placeStatements)) {
       if (!recordIds.has(statement.recordId)) continue;
       const record = store.records.get(statement.recordId);
       if (!record) continue;
-      if (dimension === 'place') member(record, cityOf(statement.place), cityOf(statement.place), statement);
+      if (dimension === 'place') member(record, city, city, statement);
       if (dimension === 'country') member(record, statement.placeCountry || '__missing__', statement.placeCountry || 'Land nicht erfasst', statement);
       if (dimension === 'placerole') {
         const key = statement.roleId || statement.role || '__missing__';
-        member(record, key, statement.roleLabel || roleLabel(store, key) || 'Rolle nicht erfasst', statement);
+        member(record, key, statement.roleLabel || roleLabel(store, key) || 'Ohne Zuordnung', statement);
       }
     }
   }
@@ -477,10 +486,10 @@ function boundMatrixRows(store, records, pair, placeStatements) {
   const cells = [];
   const recordIds = new Set(records.map(record => record['@id']));
   if (pair.id === 'place-placerole') {
-    for (const statement of placeStatements || []) {
+    for (const { city, statement } of cityStatements(placeStatements)) {
       if (!recordIds.has(statement.recordId)) continue;
-      cells.push({ row: { key: cityOf(statement.place), label: cityOf(statement.place) },
-        column: { key: statement.roleId || statement.role || '__missing__', label: statement.roleLabel || roleLabel(store, statement.roleId || statement.role) || 'Rolle nicht erfasst' },
+      cells.push({ row: { key: city, label: city },
+        column: { key: statement.roleId || statement.role || '__missing__', label: statement.roleLabel || roleLabel(store, statement.roleId || statement.role) || 'Ohne Zuordnung' },
         recordId: statement.recordId, witnesses: [witness('place-statement', statement.id || statement.place,
           statement.place, statement.recordId, statement)], binding: 'statement', source: sourceOf(statement) });
     }
@@ -616,10 +625,10 @@ export function aggregateTime(store, ids, grouping = 'year', { stack = null } = 
 }
 
 /** Source-conserving type → place-role → place Sankey model. */
-export function aggregatePlaceSankey(store, ids, placeStatements = []) {
+export function aggregatePlaceSankey(store, ids, placeStatements = [], focus = null) {
   const recordIds = ids instanceof Set ? ids : new Set();
   const paths = new Map();
-  for (const statement of placeStatements) {
+  for (const { city, statement } of cityStatements(placeStatements)) {
     if (!recordIds.has(statement.recordId)) continue;
     const record = store.records.get(statement.recordId);
     if (!record) continue;
@@ -629,14 +638,22 @@ export function aggregatePlaceSankey(store, ids, placeStatements = []) {
     if (paths.has(statementKey)) continue;
     paths.set(statementKey, { statementKey, recordId: statement.recordId,
       type: { key: getDocTypeId(record) || '__missing__', label: getDocTypeId(record) ? dftLabel(store, getDocTypeId(record)) : 'Ohne Dokumenttyp' },
-      role: { key: statement.roleId || statement.role || '__missing__', label: statement.roleLabel || roleLabel(store, statement.roleId || statement.role) || 'Rolle nicht erfasst' },
-      place: { key: cityOf(statement.place), label: cityOf(statement.place) },
+      role: { key: statement.roleId || statement.role || '__missing__', label: statement.roleLabel || roleLabel(store, statement.roleId || statement.role) || 'Ohne Zuordnung' },
+      place: { key: city, label: city },
       source, witness: witness('place-statement', statementKey, statement.place, statement.recordId, statement, {
-        roleLabel: statement.roleLabel || roleLabel(store, statement.roleId || statement.role) || 'Rolle nicht erfasst',
+        roleLabel: statement.roleLabel || roleLabel(store, statement.roleId || statement.role) || 'Ohne Zuordnung',
+        recordedRole: statement.roleId || statement.role ? null : statement.recordedRole,
         date: statement.date,
       }) });
   }
-  const pathValues = [...paths.values()];
+  const pathValues = [...paths.values()].filter(path =>
+    !focus || ['type', 'role', 'place'].some(stage => `${stage}:${path[stage].key}` === focus));
+  const pathAggregates = pathValues.map(path => aggregate({
+    key: `path:${path.statementKey}`, label: `${path.type.label} → ${path.role.label} → ${path.place.label}`,
+    recordIds: [path.recordId], unit: 'statements', denominator: paths.size,
+    witnesses: [path.witness], statementCount: 1,
+    dimensions: { doctype: path.type.label, placerole: path.role.label, place: path.place.label },
+  }));
   const makeGroups = (left, right) => {
     const groups = new Map();
     for (const path of pathValues) {
@@ -645,8 +662,8 @@ export function aggregatePlaceSankey(store, ids, placeStatements = []) {
       const group = groups.get(key); group.records.push(path.recordId); group.witnesses.push(path.witness); group.refs.push(path.source);
     }
     return [...groups.entries()].map(([key, group]) => aggregate({ key, label: `${group.left.label} → ${group.right.label}`,
-      recordIds: group.records, unit: 'statements', denominator: pathValues.length,
-      witnesses: group.witnesses, sourceRefs: group.refs, left: group.left, right: group.right,
+      recordIds: group.records, unit: 'statements', denominator: paths.size,
+      witnesses: group.witnesses, sourceRefs: group.refs, left: group.left, right: group.right, leftStage: left, rightStage: right,
       statementCount: uniqueObjects(group.witnesses, value => value.key).length }));
   };
   const links = [...makeGroups('type', 'role'), ...makeGroups('role', 'place')];
@@ -654,11 +671,11 @@ export function aggregatePlaceSankey(store, ids, placeStatements = []) {
     nodes: uniqueObjects(pathValues.map(path => path[stage]), value => value.key).map(value => {
       const matching = pathValues.filter(path => path[stage].key === value.key);
       return aggregate({ key: `${stage}:${value.key}`, label: value.label,
-        recordIds: matching.map(path => path.recordId), unit: 'statements', denominator: pathValues.length,
+        recordIds: matching.map(path => path.recordId), unit: 'statements', denominator: paths.size,
         witnesses: matching.map(path => path.witness), sourceRefs: matching.map(path => path.source), stage,
         statementCount: matching.length });
     }) }));
-  return { paths: pathValues, links, stages, statementCount: pathValues.length,
+  return { paths: pathValues, pathAggregates, links, stages, statementCount: pathValues.length,
     recordIds: [...new Set(pathValues.map(path => path.recordId))] };
 }
 
@@ -726,13 +743,7 @@ function categoryEntries(store, dimension, placeStatements = []) {
   if (dimension === 'doctype') return aggregateDocTypes(store).map(row => ({ key: row.id || '__missing__', label: row.label, ids: new Set(row.recordIds) }));
   if (dimension === 'composer') return aggregateComposers(store).map(row => ({ key: row.label, label: row.label, ids: new Set(row.recordIds) }));
   if (dimension === 'place' && placeStatements.length) {
-    const places = new Map();
-    for (const statement of placeStatements) {
-      const key = cityOf(statement.place);
-      if (!places.has(key)) places.set(key, new Set());
-      places.get(key).add(statement.recordId);
-    }
-    return [...places].map(([key, ids]) => ({ key, label: key, ids }));
+    return groupPlaces(placeStatements).map(({ city, records }) => ({ key: city, label: city, ids: records }));
   }
   const mapName = { work: 'works', place: 'locations', institution: 'organizations' }[dimension] || 'works';
   return [...(store[mapName] || new Map())].map(([key, entry]) => ({ key, label: key, ids: new Set(entry.records || []) }));

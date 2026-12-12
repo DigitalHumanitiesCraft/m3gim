@@ -40,6 +40,45 @@ def test_comparison_requires_reference_and_separates_values(frontend_server, bro
 
 
 @pytest.mark.parametrize('width', [360, 1280])
+def test_place_keeps_position_and_reopens_source(frontend_server, browser_context, width):
+    page = browser_context.new_page()
+    page.set_viewport_size({'width': width, 'height': 740})
+    page.goto(frontend_server + '#statistik', wait_until='networkidle')
+    page.locator('[data-preset="place-roles-map"]').click()
+    label = page.locator('.dashboard-sankey__label', has_text='Wuppertal')
+    label.evaluate("node => node.scrollIntoView({block: 'center'})")
+    start = label.bounding_box()
+    label.click()
+    detail = page.locator('.selection-detail__panel')
+    expect(detail).to_be_visible()
+    if width == 1280:
+        expect(label).to_be_in_viewport()
+        for axis in ('x', 'y'):
+            assert abs(label.bounding_box()[axis] - start[axis]) < 3
+    detail.press('Escape')
+    expect(detail).to_be_hidden()
+    assert abs(label.bounding_box()['y'] - start['y']) < 3
+    label.click()
+    detail.locator('summary', has_text='Belege für diese Auswahl').click()
+    witness = detail.locator('.dashboard-selection__witnesses li', has_text='Aufführungsort')
+    expect(witness).to_contain_text('Box 2, Zeile 134')
+    expect(witness).not_to_contain_text('1953')
+    witness.get_by_role('button', name='NIM_023 5', exact=False).click()
+    expect(page.locator('.archiv-row--detail .inline-detail__head-sig')).to_have_text('UAKUG/NIM_023 5')
+    # Main keeps panel state on its tab and replaces the current hash.
+    page.locator('#btn-statistik').click()
+    expect(detail.locator('.selection-detail__title')).to_have_text('Wuppertal')
+    detail.press('Escape')
+    expect(label).to_be_visible()
+    label.click()
+    expect(detail.locator('.selection-detail__subtitle')).to_have_text('2 Dokumente')
+    detail.get_by_role('button', name='Auswahl als Filter anwenden').click()
+    expect(page.locator('.dashboard-chart-status').first).to_contain_text('18 Ortsangaben')
+    expect(page.locator('.dashboard-panel[data-panel-id="b"] .dashboard-chart-status')).to_contain_text('2 Dokumente')
+    page.close()
+
+
+@pytest.mark.parametrize('width', [360, 1280])
 def test_place_label_opens_its_own_witnesses(frontend_server, browser_context, width):
     page = browser_context.new_page()
     page.set_viewport_size({'width': width, 'height': 740})
@@ -57,6 +96,23 @@ def test_place_label_opens_its_own_witnesses(frontend_server, browser_context, w
     expect(roles).to_have_count(63)
     expect(roles.filter(has_text='Erwähnt')).to_have_count(7)
     expect(roles.filter(has_text='Aufführungsort')).to_have_count(0)
+    detail.press('Escape')
+    chart.locator('.dashboard-sankey__label', has_text='Bayreuth').click()
+    expect(detail.locator('.selection-detail__subtitle')).to_have_text('49 Dokumente')
+    detail.locator('summary', has_text='Belege für diese Auswahl').click()
+    picker = detail.get_by_role('combobox', name='Belege nach Ortsrolle')
+    rows = detail.locator('.dashboard-selection__witnesses li:visible')
+    for role, count in [('Erwähnt', 11), ('Vertragsort', 8), ('Aufführungsort', 13),
+                        ('Aufführung', 4), ('Ohne Zuordnung', 4)]:
+        picker.select_option(value=role)
+        expect(rows).to_have_count(count)
+        if role == 'Aufführung':
+            expect(detail).to_contain_text('Auch eine Anfrage')
+        if role == 'Aufführungsort':
+            expect(detail).to_contain_text('ohne eigenes Datum')
+    expect(rows.filter(has_text='Box 5, Zeile 198')).to_contain_text('Wortlaut der Rolle „Aufführung“')
+    picker.select_option(value='')
+    expect(rows).to_have_count(64)
     detail.press('Escape')
     expect(detail).to_be_hidden()
 

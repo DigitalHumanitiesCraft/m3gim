@@ -129,11 +129,10 @@ function dateText(annotation) {
 export function eventChipEls(store, events, locations, eventDatings) {
   const chips = [];
   for (const ev of sortDatingsByDate(events)) {
-    const dateDisplay = dateText(ev) || '—';
     chips.push(buildRoleChip({
       prefix: ev.roleLabel || 'EREIGNIS',
       gloss: glossOf(store, ev.roleId),
-      value: `${ev.place || '?'} · ${dateDisplay}`,
+      value: [ev.place || '?', dateText(ev)].filter(Boolean).join(', '),
       cluster: 'ort',
       wikidata: ev.placeWikidata,
       qualityFlag: ev.qualityFlag,

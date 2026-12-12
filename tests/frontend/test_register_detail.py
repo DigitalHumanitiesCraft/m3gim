@@ -55,7 +55,8 @@ def test_authority_link_keyboard_activation_leaves_the_filter_unchanged(
 ):
     browser_context.route("https://www.wikidata.org/**", lambda route: route.fulfill(body="Wikidata"))
     page = browser_context.new_page()
-    page.goto(frontend_server + "#bestand/m3gim-data%3ANIM_137")
+    # The catalogued collective record owns these links, not its synthetic wrapper.
+    page.goto(frontend_server + "#bestand/m3gim-data%3ANIM_137_collection")
     chip = page.locator(".archiv-row--detail .chip--role-pair", has_text="Hindemith, Paul").first
     link = chip.locator("a.badge--wikidata")
     expect(link).to_be_visible()

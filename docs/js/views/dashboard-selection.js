@@ -44,22 +44,54 @@ function witnessSource(item) {
   return item.source || item.sourceRef || null;
 }
 
-function witnessList(store, items, emptyLabel) {
+function witnessList(store, items, emptyLabel, selectedLabel) {
   if (!items.length) return el('p', { className: 'dashboard-selection__empty-evidence' }, emptyLabel);
   const list = el('ul', { className: 'dashboard-selection__witnesses' });
   for (const item of items) {
     const record = store.records.get(item.recordId);
     const source = witnessSource(item);
     const hasOriginal = !!(source?.sheet && source?.row != null);
+    const value = witnessText(store, item);
+    const samePlace = item.kind === 'place-statement' && value === selectedLabel;
     list.appendChild(el('li', {},
       el('span', { className: 'dashboard-selection__witness-kind' }, witnessKind(item)),
-      el('span', {}, witnessText(store, item)),
+      samePlace ? null : el('span', {}, value),
       el('button', { type: 'button', className: 'ui-action', onClick: () => navigateToView('bestand', {
         recordId: item.recordId, preserveFilter: true,
       }) }, record ? formatSignatur(record['rico:identifier']) : 'Dokument ohne Signatur'),
-      hasOriginal ? null : el('span', { className: 'dashboard-selection__source-state' }, 'Originalstelle nicht erfasst')));
+      el('span', { className: 'dashboard-selection__source-state' },
+        hasOriginal ? `${source.sheet}, Zeile ${source.row}` : 'Originalstelle nicht erfasst',
+        item.recordedRole === 'Aufführung' ? ', Wortlaut der Rolle „Aufführung“' : null)));
   }
   return list;
+}
+
+function selectionWitnesses(store, items, mark) {
+  const list = witnessList(store, items, 'Keine Belege vorhanden.', mark?.label);
+  if (mark?.stage !== 'place') return list;
+  const counts = new Map();
+  for (const item of items) {
+    const role = witnessKind(item);
+    counts.set(role, (counts.get(role) || 0) + 1);
+  }
+  if (counts.size < 2) return list;
+  const note = el('p', { className: 'dashboard-note', 'aria-live': 'polite' });
+  const meanings = new Map([
+    ['Aufführungsort', 'Ort ohne eigenes Datum. Ein Auftritt bleibt zu prüfen.'],
+    ['Aufführung', 'Ort und Datum in einer Zeile. Auch eine Anfrage kann so erfasst sein.'],
+    ['Vertragsort', 'Die Ortsrolle allein belegt keine Vertragserfüllung.'],
+  ]);
+  const select = el('select', { className: 'dashboard-panel__select', 'aria-label': 'Belege nach Ortsrolle',
+    onChange: () => {
+      note.textContent = meanings.get(select.value) || '';
+      list.classList.toggle('dashboard-selection__witnesses--one-role', Boolean(select.value));
+      items.forEach((item, index) => {
+        list.children[index].hidden = Boolean(select.value && witnessKind(item) !== select.value);
+      });
+    } }, el('option', { value: '' }, 'Alle Ortsrollen'),
+    ...[...counts].sort((a, b) => b[1] - a[1]).map(([role, count]) =>
+      el('option', { value: role }, `${role} (${count})`)));
+  return el('div', {}, select, note, list);
 }
 
 function mergeMarks(marks) {
@@ -93,7 +125,21 @@ export function createDashboardSelection({ host, store, fingerprint, getQueryWit
   let marks = [];
   let lastTrigger = null;
   let lastPanel = null;
-  const detail = createSelectionDetail({ host, onClose() { marks = []; onHighlight(new Set()); } });
+  let anchor = null;
+  // A side column changes both the panel grid and the SVG's pixel scale.
+  function restorePlace() {
+    if (!anchor?.node.isConnected) return;
+    const { node, body, top } = anchor;
+    body.scrollTop += node.getBoundingClientRect().top - top;
+    node.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  const detail = createSelectionDetail({ host, onClose() {
+    marks = [];
+    onHighlight(new Set());
+    anchor?.svg.style.removeProperty('max-width');
+    restorePlace();
+    anchor = null;
+  } });
 
   function render() {
     const merged = mergeMarks(marks);
@@ -135,7 +181,7 @@ export function createDashboardSelection({ host, store, fingerprint, getQueryWit
       witnessList(store, queryWitnesses, 'Keine Trefferbelege vorhanden.')));
     if (merged.witnesses.length) {
       content.appendChild(detailDisclosure('Belege für diese Auswahl',
-        witnessList(store, merged.witnesses, 'Keine Belege vorhanden.')));
+        selectionWitnesses(store, merged.witnesses, marks.length === 1 ? marks[0] : null)));
     }
     const list = el('ul', { className: 'dashboard-selection__records' });
     for (const id of merged.recordIds) {
@@ -148,11 +194,23 @@ export function createDashboardSelection({ host, store, fingerprint, getQueryWit
     const count = merged.recordIds.length;
     const documents = `${count} ${unitLabel('documents', count)}`;
     content.appendChild(detailDisclosure('Quellen ansehen', list));
+    if (lastTrigger?.matches('.dashboard-sankey__node') && host.clientWidth >= 900) {
+      const svg = lastTrigger.ownerSVGElement;
+      if (anchor?.svg !== svg) {
+        anchor?.svg.style.removeProperty('max-width');
+        svg.style.maxWidth = `${svg.getBoundingClientRect().width}px`;
+      }
+      anchor = { svg, node: lastTrigger, body: lastTrigger.closest('.dashboard-panel__body'),
+        top: lastTrigger.getBoundingClientRect().top };
+    } else {
+      anchor?.svg.style.removeProperty('max-width');
+      anchor = null;
+    }
     detail.open({ title: marks.length === 1 ? marks[0].label : 'Kombinierte Belegauswahl',
-      kicker: 'Dashboard-Belege',
       subtitle: documents,
       content, trigger: lastTrigger });
     onHighlight(new Set(merged.recordIds));
+    restorePlace();
   }
 
   function replace(mark, trigger) {
