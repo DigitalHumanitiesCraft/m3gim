@@ -30,7 +30,7 @@ related: [data-model, research-framework, architecture, journal, testing]
 
 This document is the spec-first anchor of the data model. It describes what the source material is, how the cataloguing team records it, and which properties of the source the pipeline compensates for. A change to the model is anchored here first, then in the vocabulary, then in a test, and last in the pipeline (E-133).
 
-The formal side, meaning classes, properties, controlled vocabularies and serialization, is in [data-model.md](data-model.md). The German recording convention of the archive team is in [recording-guide.md](recording-guide.md). The pipeline implementation is in [architecture.md](architecture.md), the research frame in [research-framework.md](research-framework.md), the requirements in [specification.md](specification.md). Running figures live in the quality snapshot under `data/reports/`, this document carries none.
+The formal side, meaning classes, properties, controlled vocabularies and serialization, is in [data-model.md](data-model.md). The German recording convention of the archive team is in [recording-guide.md](recording-guide.md). The pipeline implementation is in [architecture.md](architecture.md), the research frame in [research-framework.md](research-framework.md), the requirements in [specification.md](specification.md). The quality snapshot under `data/reports/` describes a dated run. [Source coverage](journal.md#2026-12-12-source-coverage) traces the M12 cut through the graph and loader.
 
 ## Source fidelity contract (E-301)
 
@@ -116,7 +116,7 @@ In the work index the title alone is not an identity, because different works sh
 
 ### Convolutes, folios and record identity
 
-Record identity is the archival signature plus the optional folio, joined by a space. Convolutes are aggregating units serialized as `rico:RecordSet` with children on folio level as `rico:Record`. Links hang on the most granular level available. For a shared signature the catalogued collective Record receives its own rows once. The generated RecordSet receives only links without a matching Record. A missing subfolio stays unresolved even when its parent is present. Where a collective row and its folio rows share one signature, the aggregate keeps a suffix on its identifier so the two do not collide.
+Record identity is the archival signature plus the optional folio, joined by a space. Convolutes are aggregating units serialized as `rico:RecordSet` with children on folio level as `rico:Record`. Links hang on the most granular level available. For a shared signature the catalogued collective Record receives its own rows once. The generated RecordSet receives only links without a matching Record. A missing subfolio stays unresolved even when its parent is present. When the signature also identifies a generated RecordSet, the collective Record receives the `_collection` suffix on its JSON-LD `@id`. Both retain the same `rico:identifier`.
 
 Part of the main holdings is not yet resolved into individual items. Such a record stands at top level without a folio, but it denotes a collective unit whose folio cataloguing is pending rather than a single document. The pipeline sets `m3gim-ontology:unresolvedAggregate` on those records. The property follows from the holdings group of the signature and not from the content of the row, so main-holdings convolute signatures carry it while posters, sound carriers and any record with a folio do not.
 

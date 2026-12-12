@@ -124,6 +124,11 @@ These checks establish referential integrity. A consolidation also needs a conte
 
 ## Frontend checks
 
+The [M12 review](journal.md#2026-12-12-dashboard-review) found two gaps beyond the passing browser cases. Use these reproduction steps before accepting a correction.
+
+- A7. With no filters, choose `Ortsrollen + Karte`. Select Wuppertal in the map value list and add Wuppertal from the diagram list. Compare source identities across both marks. The union must count each place statement once while retaining distinct rows of the same document. Repeat for all shared cities. For Bayreuth inspect Box 5 row 198 in both panels. Preserve the recorded word even when the role mapping is absent.
+- A11. Open `#statistik?ort=Bayreuth`, select the directly assigned Presse category and expand the filter evidence. Check the actual selection CSV and source JSON against the filter rows and document-type rows separately. Check panel CSV per mark as well. A filter definition alone cannot identify the supporting rows.
+
 Node tests exercise the production DOM-free modules with real vocabulary and shipped-graph fixtures for research semantics, plus synthetic boundary cases. Shared selector integration is supplemented by independent source-backed expected sets. Filter-event tests restore browser substitutes and filter state after every run. Retired helpers lose their exclusive tests once the distinct guarantees remain covered through production paths.
 
 Browser tests start their own local server and use isolated contexts in a session-scoped Chromium process. The server allows concurrent module loading over persistent HTTP/1.1 connections; failures report request URLs and transport errors. Playwright is required for candidate verification. Setup and commands are maintained in [README.md](../README.md). An unavailable browser supplies no verification evidence.

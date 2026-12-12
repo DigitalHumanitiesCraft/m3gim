@@ -108,11 +108,11 @@ Two properties are declared and emitted only where the source column exists, the
 
 ## Identifiers
 
-An annotation node receives a content-based identifier, a hash over place, role and date prefixed by the record-local identifier, with a stable ordinal suffix where genuine content duplicates occur on one record (E-115). The identifier is thus a pure function of its content and stable against the row order of the source.
+For `ev_` annotations, `_annotation_id` in `scripts/transform.py` combines the record-local identifier with a hash of place, recorded role and date (E-115). Equal inputs on the same record receive ordinal suffixes in encounter order. The separate `perf_` path uses a per-record counter. After a reorder, verify the source rows before identifying a statement across exports.
 
 A stage-part mention receives a deterministic identifier scoped to its source statement. Equal part names do not establish an identity across works or documents. The vocabulary stays separate because it carries relation roles as values and not stage parts as entities.
 
-Documents and convolutes keep the archival signature as their local name. An additional type marker would add no distinction and would break every bookmark a second time, because the record identifier travels into the URL hash of the application.
+Record links use the JSON-LD identifier in the URL hash. The [collective record rule](data.md#convolutes-folios-and-record-identity) distinguishes `NIM_137_collection` from its `NIM_137` RecordSet even though their archival identifiers agree.
 
 ## Controlled vocabularies
 

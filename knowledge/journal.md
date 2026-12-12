@@ -28,8 +28,9 @@ This journal records decision provenance and substantive transitions. Its rows r
 
 This section carries what the next session needs. Accepted future work lives in [plan.md](plan.md), decisions that wait on the project lead in [specification.md](specification.md) § Open decisions, source findings in [`../data/reports/source-errors-handover-2026-09-01.md`](../data/reports/source-errors-handover-2026-09-01.md) and authority findings in [`../data/reports/reconciliation-register.md`](../data/reports/reconciliation-register.md).
 
+- Hold M12 at `d5d0b57`. The [dashboard review](#2026-12-12-dashboard-review) leaves A7 and A11 open for the implementation owner. Recheck a changed revision using [testing.md](testing.md#frontend-checks).
 - The fifth reading of `ui-variant-r2` on 2026-12-09 withheld acceptance of `c4e2480`. Only a changed, stable revision awaits review against the dated findings and [plan](plan.md). The project lead decides the scope of free text. Include quality flags, undated place labels, the 1953 place grouping and the T6 examples in that review.
-- The earlier `ui-variant` remains unaccepted. Its November reading is historical evidence. The current review concerns the second round.
+- The earlier `ui-variant` remains unaccepted. Its November reading is historical evidence. The second round remains separate from the M12 review on main.
 - The release label still identifies `0.9-rc.1` on a later code base. The user controls tags and publication.
 - Settle the scope of the recording sheets before any replacement. Confirm the role discrepancy at NIM_139 folio 104. The BibTeX count for a location and its dating on one row remains undecided. AF-11 remains open for other rounded publication dates without cached precision. Q731927 is corrected.
 - Unchecked by a person: the scholarly validation of tasks T1 to T10 and acceptance scenario A12 remains open as recorded in [plan.md](plan.md) § Remaining acceptance.
@@ -37,6 +38,15 @@ This section carries what the next session needs. Accepted future work lives in 
 ## Entries
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
+
+### 2026-12-12 Dashboard review
+
+Project comparison and independent agent review of `d5d0b57`. The operator reproduced the findings in Chromium against the served graph. The earlier passing tests remain historical results. They did not cover these cases.
+
+- A7 fails. Across all 91 city pairs in the unfiltered value lists, combining map and Sankey doubled the witness rows. Wuppertal showed four witnesses for two source rows, Bayreuth 128 for 64. Document counts stayed at two and 49 respectively. The two projections populate different keys in `mergeMarks`. Box 5 row 198 reads `Aufführung` in the source. The map showed `Ohne Rolle` and the diagram retained the wording under `Ohne Zuordnung`. Neither establishes a realized appearance.
+- In the single Bayreuth mark, selecting `Aufführungsort` left 13 visible rows. Source JSON retained all 64 witnesses in 49 documents. The picker controls the list only.
+- A11 is partial. In the Bayreuth cut, the directly assigned Presse mark showed 15 filter witnesses for 13 documents. The downloaded selection CSV contained 13 document-type rows from Objekte. The JSON contained the same witness kind. Neither download distinguished the filter witnesses. Code inspection found the same limitation in the panel CSV path.
+- Corrected the acceptance status, source display and [test scope](testing.md#frontend-checks). The operator also checked the two NIM_137 identifiers against the shipped graph, distinguished the annotation identifier paths in [data-model.md](data-model.md#identifiers) and separated the September snapshot from the candidate evidence. Application, graph, source tables and human decisions remain unchanged.
 
 ### 2026-12-12 M12 handoff
 

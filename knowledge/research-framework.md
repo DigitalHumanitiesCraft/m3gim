@@ -211,7 +211,7 @@ For the cataloguing team
 
 ### Machine pre-check
 
-Before every round with people the machine check runs, so that a failed task does not rest on a data state that cannot carry the question. The epics on place and time need coverage on those axes, the epic on collaboration a named relationship, the epic on repertoire a reference to a work. The current figures stand in the [quality snapshot](../data/reports/quality-snapshot.md), not in this document.
+Before every round with people the machine check runs, so that a failed task does not rest on a data state that cannot carry the question. The epics on place and time need coverage on those axes, the epic on collaboration a named relationship, the epic on repertoire a reference to a work. Check the [candidate evidence](plan.md#technical-evidence-for-the-human-run) before scoring. The [quality snapshot](../data/reports/quality-snapshot.md) describes its own run. Under E-301 the role pair in task 5 cannot establish a formal relationship, and the separate statement dates in task 8 do not supply a document year. The project lead decides how to evaluate these tasks when the requested example is unavailable.
 
 Time and staffing of the rounds are a matter for project leadership.
 
