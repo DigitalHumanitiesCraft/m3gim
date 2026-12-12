@@ -16,7 +16,7 @@ import { applyArchivFilter } from '../ui/router.js';
 import { REGISTER_ENTITY_TYPE, entityFacet } from '../data/entity-types.js';
 import { WIKIDATA_ICON_SVG, AGRELON_LABELS, roleClusterFor } from '../data/constants.js';
 import {
-  groupRolesByWork, groupPerformanceDatings, sortDatingsByDate,
+  groupPerformanceDatings, sortDatingsByDate,
   nodeTipLines, qualityTipLines, workComposer,
 } from './record-detail-data.js';
 
@@ -44,25 +44,9 @@ export function agentChipEls(store, entities) {
   }));
 }
 
-/**
- * Works and Buehnenrollen -> chips. A role hangs under its work as a sub-line
- * of the work chip where the data resolves the link (groupRolesByWork); a role
- * without a resolvable work stays a free Rolle chip (Projektleitung,
- * 2026-09-04).
- */
+// E-301: neither a single work nor a matching part name binds a separate role row.
 export function workChipEls(works, performanceRoles, store) {
-  const { groups, looseRoles } = groupRolesByWork(works, performanceRoles);
-  const chips = [];
-  for (const { work, roles } of groups) {
-    const chip = workChipEl(work, store);
-    if (roles.length === 0) { chips.push(chip); continue; }
-    chips.push(el('span', { className: 'chip-group' },
-      chip,
-      el('span', { className: 'chip-group__sub' }, ...roles.map(stageRoleChipEl)),
-    ));
-  }
-  chips.push(...looseRoles.map(stageRoleChipEl));
-  return chips;
+  return [...works.map(work => workChipEl(work, store)), ...performanceRoles.map(stageRoleChipEl)];
 }
 
 function workChipEl(w, store) {

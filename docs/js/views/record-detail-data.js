@@ -237,50 +237,6 @@ export function groupPerformanceDatings(datings) {
   return { seasons: bundling, rest: sortDatingsByDate(loose) };
 }
 
-/** Umlaut- and diacritic-insensitive comparison key for a Partie name. */
-function partKey(value) {
-  return String(value || '').trim().toLowerCase()
-    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
-    .normalize('NFD').replace(/[̀-ͯ]/g, '');
-}
-
-/**
- * Hang the Buehnenrollen of a record on their work.
- *
- * The data gives two resolvable paths and no third: a record with exactly one
- * MusicalWork holds the whole Besetzung of that work, and a role whose name
- * equals the `m3gim-ontology:sungPart` of a work is that work's Partie (the
- * field may name two, separated by a slash). A record with several works and a
- * flat Besetzung list carries no link at all, because the Verknuepfungen sheet
- * lists works and roles as two independent runs of rows; those roles stay
- * loose rather than being guessed onto a work (Projektleitung, 2026-09-04).
- *
- * @returns {{groups: Array<{work: Object, roles: Object[]}>, looseRoles: Object[]}}
- */
-export function groupRolesByWork(works, performanceRoles) {
-  const groups = works.map(work => ({ work, roles: [] }));
-  const musical = groups.filter(g => g.work['@type'] === 'm3gim-ontology:MusicalWork');
-  const single = musical.length === 1 ? musical[0] : null;
-
-  const byPart = new Map();
-  for (const g of groups) {
-    const part = g.work['m3gim-ontology:sungPart'];
-    if (!part) continue;
-    for (const one of String(part).split('/')) {
-      const key = partKey(one);
-      if (key && !byPart.has(key)) byPart.set(key, g);
-    }
-  }
-
-  const looseRoles = [];
-  for (const role of performanceRoles) {
-    const group = single || byPart.get(partKey(role.name));
-    if (group) group.roles.push(role);
-    else looseRoles.push(role);
-  }
-  return { groups, looseRoles };
-}
-
 // =========================================================================
 // Chip content: the fields of a node that the chip itself does not print.
 // =========================================================================

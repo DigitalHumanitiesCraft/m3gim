@@ -4,10 +4,8 @@
  * Lauf:
  *   node --test tests/frontend/auftritt-grouping.test.mjs
  *
- * Getestet: Datumsordnung der Datierungen, Buendelung der Auffuehrungen unter
- * ihrer Spielzeit und die Zuordnung Buehnenrolle -> Werk. Alle Fixtures tragen
- * echte Werte aus `docs/data/m3gim.jsonld` (UAKUG/NIM_022 1_1 und
- * UAKUG/NIM_139 104), dazu je ein Anker am erzeugten Datenstand.
+ * Tests chronology and independent stage role rows against
+ * UAKUG/NIM_022 1_1 and UAKUG/NIM_139 104 in docs/data/m3gim.jsonld.
  */
 
 import { test } from 'node:test';
@@ -15,7 +13,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 import {
-  sortDatingsByDate, groupPerformanceDatings, groupRolesByWork, partitionRecord,
+  sortDatingsByDate, groupPerformanceDatings, partitionRecord,
 } from '../../docs/js/views/record-detail-data.js';
 import { loadArchive } from '../../docs/js/data/loader.js';
 import { withConcepts } from './_concepts.mjs';
@@ -121,56 +119,6 @@ test('groupPerformanceDatings: eine Spielzeit ohne Auffuehrungen bleibt ein einf
   assert.deepEqual(rest.map(d => d.roleId), ['m3gim-vocab:season']);
 });
 
-// Die drei Werke von UAKUG/NIM_022 1_1 mit ihrer gesungenen Partie, Box 2
-// Zeilen 22 bis 24; die Schreibweise "Magdalene" weicht von der Buehnenrolle
-// "Magdalena" (Zeile 25) ab, das ist der Quellbefund.
-const NIM_022_WORKS = [
-  { '@type': 'm3gim-ontology:MusicalWork', name: 'Die Meistersinger von Nürnberg', 'm3gim-ontology:sungPart': 'Magdalene' },
-  { '@type': 'm3gim-ontology:MusicalWork', name: 'Tristan und Isolde', 'm3gim-ontology:sungPart': 'Brangäne' },
-  { '@type': 'm3gim-ontology:MusicalWork', name: 'Das Rheingold', 'm3gim-ontology:sungPart': 'Fricka' },
-];
-
-test('groupRolesByWork: mehrere Werke loesen ueber die gesungene Partie auf', () => {
-  const roles = [{ name: 'Magdalena' }, { name: 'Brangäne' }, { name: 'Fricka' }];
-  const { groups, looseRoles } = groupRolesByWork(NIM_022_WORKS, roles);
-  assert.deepEqual(groups.map(g => [g.work.name, g.roles.map(r => r.name)]), [
-    ['Die Meistersinger von Nürnberg', []],
-    ['Tristan und Isolde', ['Brangäne']],
-    ['Das Rheingold', ['Fricka']],
-  ]);
-  // Magdalena bleibt frei, weil die Quelle die Partie "Magdalene" schreibt.
-  assert.deepEqual(looseRoles.map(r => r.name), ['Magdalena']);
-});
-
-test('groupRolesByWork: ein einziges Werk nimmt die ganze Besetzung auf', () => {
-  const works = [{ '@type': 'm3gim-ontology:MusicalWork', name: 'Tristan und Isolde', 'm3gim-ontology:sungPart': 'Brangäne' }];
-  const roles = [{ name: 'Tristan' }, { name: 'Isolde' }, { name: 'König Marke' }];
-  const { groups, looseRoles } = groupRolesByWork(works, roles);
-  assert.equal(groups.length, 1);
-  assert.deepEqual(groups[0].roles.map(r => r.name), ['Tristan', 'Isolde', 'König Marke']);
-  assert.equal(looseRoles.length, 0);
-});
-
-test('groupRolesByWork: eine Partie mit zwei Namen bindet beide Rollen', () => {
-  // UAKUG/NIM_004_10 fuehrt "Waltraute/Zweite Norn" als eine sungPart-Zelle.
-  const works = [
-    { '@type': 'm3gim-ontology:MusicalWork', name: 'Götterdämmerung', 'm3gim-ontology:sungPart': 'Waltraute/Zweite Norn' },
-    { '@type': 'm3gim-ontology:MusicalWork', name: 'Tristan und Isolde', 'm3gim-ontology:sungPart': 'Brangäne' },
-  ];
-  const { groups, looseRoles } = groupRolesByWork(works, [
-    { name: 'Waltraute' }, { name: 'Zweite Norn' }, { name: 'Hagen' },
-  ]);
-  assert.deepEqual(groups[0].roles.map(r => r.name), ['Waltraute', 'Zweite Norn']);
-  // Die uebrige Besetzung bleibt frei, die Quelle verknuepft sie mit keinem Werk.
-  assert.deepEqual(looseRoles.map(r => r.name), ['Hagen']);
-});
-
-test('groupRolesByWork: ohne Werk bleibt jede Rolle frei', () => {
-  const { groups, looseRoles } = groupRolesByWork([], [{ name: 'Fricka' }]);
-  assert.equal(groups.length, 0);
-  assert.deepEqual(looseRoles.map(r => r.name), ['Fricka']);
-});
-
 test('Datenstand: NIM_022 1_1 traegt eine Spielzeit mit vierzehn Auffuehrungen', async () => {
   const store = await realStore();
   const record = store.bySignatur.get('UAKUG/NIM_022 1_1');
@@ -181,11 +129,9 @@ test('Datenstand: NIM_022 1_1 traegt eine Spielzeit mit vierzehn Auffuehrungen',
   assert.equal(seasons[0].dates.length, 14);
   assert.equal(rest.length, 0);
 
-  const { groups, looseRoles } = groupRolesByWork(works, performanceRoles);
-  const rheingold = groups.find(g => g.work.name === 'Das Rheingold');
-  assert.ok(rheingold, 'Das Rheingold fehlt unter den Werken');
-  assert.deepEqual(rheingold.roles.map(r => r.name), ['Fricka']);
-  assert.deepEqual(looseRoles.map(r => r.name), ['Magdalena']);
+  assert.equal(works.length, 3);
+  assert.equal(performanceRoles.length, 3);
+  assert.ok(performanceRoles.every(role => role.xlsxSource?.row));
 });
 
 test('Datenstand: NIM_139 104 erhält jede aufgezeichnete Rollenangabe', async () => {
@@ -193,14 +139,11 @@ test('Datenstand: NIM_139 104 erhält jede aufgezeichnete Rollenangabe', async (
   const record = store.bySignatur.get('UAKUG/NIM_139 104');
   assert.ok(record, 'Anker-Record UAKUG/NIM_139 104 nicht im Store');
   const { works, performanceRoles } = partitionRecord(record, store);
-  const { groups, looseRoles } = groupRolesByWork(works, performanceRoles);
-  assert.equal(groups.length, 1);
-  assert.equal(groups[0].work.name, 'Tristan und Isolde');
-  assert.equal(groups[0].roles.length, 18);
-  assert.equal(looseRoles.length, 0);
-  // Jede Rolle traegt ihre Quellzeile und ihre Besetzung aus der Performance.
-  assert.ok(groups[0].roles.every(r => r.xlsxSource && r.xlsxSource.row),
+  assert.equal(works.length, 1);
+  assert.equal(works[0].name, 'Tristan und Isolde');
+  assert.equal(performanceRoles.length, 18);
+  assert.ok(performanceRoles.every(r => r.xlsxSource && r.xlsxSource.row),
     'Rolle ohne Quellzeile — die Provenance-Pille fiele aus');
-  const isolde = groups[0].roles.find(r => r.name === 'Isolde');
+  const isolde = performanceRoles.find(r => r.name === 'Isolde');
   assert.ok(isolde.xlsxSource, 'die Rollenangabe behält ihren eigenen Quellenzeugen');
 });

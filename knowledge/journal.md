@@ -32,11 +32,24 @@ This section carries what the next session needs. Accepted future work lives in 
 - The earlier `ui-variant` remains unaccepted. Its November reading is historical evidence. The current review concerns the second round.
 - The release label still identifies `0.9-rc.1` on a later code base. The user controls tags and publication.
 - Settle the scope of the recording sheets before any replacement. Confirm the role discrepancy at NIM_139 folio 104. The BibTeX count for a location and its dating on one row remains undecided. The Wikidata cache and dataset still need the precision correction described in AF-11.
+- Preserve grouping identifiers before the next transformation. In the current graph, use sheet and row for provenance. See the acceptance checks below.
 - Unchecked by a person: the scholarly validation of tasks T1 to T10 and acceptance scenario A12 remains open as recorded in [plan.md](plan.md) § Remaining acceptance.
 
 ## Entries
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
+
+### 2026-12-12 Acceptance checks
+
+Rechecked the six workbooks against the unchanged inputs on `ff391d3`. The displayed rows reproduce the [worksheet comparison](#2026-12-12-recording-sheets-and-chronology). No reimport. The following differences affect interpretation.
+
+- Object workflow flags affect coverage assessments. The work changes affect repertoire and part searches, the person and organisation rows affect identity matching. All 39 place entries agree. The indices alone establish no journeys.
+- Box 1 row 903 (Warsaw, NIM_005 15) reads `vertragsort` locally and `erwähnt` online. Neither establishes travel. The Copenhagen witness at row 2485 has no matching live row. The three T2 guest-role examples agree. Box 2 retains the Wuppertal role at row 134 online but lacks the pair of author and addressee rows used for T5. Rows 22–24 retain the works without the local grouping values. Treat T3, T5 and T6 as specific to this cut.
+- Box 5 has 60 unmatched local rows for NIM_134 folios 3_1, 3_4, 4_3 and 4_29. These cover 24 dates, 19 persons, ten works, four institutions, two events and one place. A replacement could change chronology, repertoire and networks. Box 6 row 2 (NIM_139 104) reads `Komponist:in` locally and `sänger:in` online, affecting role counts. Boxes 4 and 9 agree.
+- Among tabs absent online, local Box 7 contains 29 populated type/name links including seven places and five dates. Boxes 3 and 8 are scaffolds. Typ-Rolle supplies the local validation list. Missing tabs leave both coverage and validation scope open.
+- In `scripts/transform.py`, `int(float(dp_raw))` collapses 12 Box 1 and 63 Box 2 rows with dotted identifiers such as `01.02` and `1.3` to `dataPointId` 1. Verified against JSON-LD. The original source rows survive. Shared values cannot establish a shared performance.
+- E-301 follow-up on main. The detail and basket grouped roles by matching part name or sole work. Removed that inference and its obsolete tests. At 360 and 1280 pixels the two T6 examples now show all three and eighteen roles independently. The graph and source files stayed unchanged.
+- Isolated R2 archive `c4e2480` passed 723 JavaScript tests but its timeline still separates Bayreuth by authority and name keys. The fifth reading remains open. This check excludes the separate checkout's uncommitted changes.
 
 ### 2026-12-12 Place evidence in the dashboard
 

@@ -150,9 +150,21 @@ These examples were first checked against the versioned data of 2026-09-06. E-30
 | T5 | `NIM_016_13` names Malaniuk as addressee at Box 2 row 330 and Rüger as author at row 331. The detail retains their recorded roles and notes; the network identifies their source document | Read the original wording. E-301 creates no formal correspondence relation from those roles or the fonds creator. Account for creator exclusion in the network. |
 | T6 | `NIM_022_1_1` names Meistersinger, Tristan and Rheingold in Box 2 rows 22–24; its three stage parts remain unbound. `NIM_139_104` has one Tristan work statement, Box 6 row 17, nine bare part rows 18–26 and nine part/person rows 27–35 | Inspect all eighteen source rows. The separately recorded work does not assign these parts to Tristan. E-301 removes the earlier single-work derivation. |
 | T7 | `NIM_007_5_1` advances from page one to page two; the signature and URL change and one detail stays open | Verify that the displayed page and its evidence remain citable. All 51 Folio pages were opened by the verifier. |
-| T8 | `NIM_007_11` has own date 1968-11-18 at object row 135 and content anchor 1959-09-05 from performance/rehearsal at Box 1 rows 3081/3087 | Read the separate 1959 statement groups and 1968 document group, including the explicitly attested Zürich context. |
+| T8 | `NIM_007_11` has own date 1968-11-18 at object row 135 and separate statement date 1959-09-05 from performance/rehearsal at Box 1 rows 3081/3087 | Read the separate 1959 statement groups and 1968 document group, including the explicitly attested Zürich context. |
 | T9 | `NIM_023_5` carries Malaniuk as contracting party (Box 2 row 128), Fues as conductor (129), Mahler as composer (138), Herminghaus as signatory (140), institutions (135/136), Wuppertal (134) and Das Lied von der Erde (137) | Compare the appropriate view subsets, including the creator exception and places with/without coordinates. |
 | T10 | Object-table row 725 has Folio `11_62` but no archival signature; its intended record is absent from the graph | Reach the source finding through the cataloguing artefacts and identify the cell requiring editorial correction. |
+
+## Technical evidence for the human run
+
+Checks of the versioned cut on 2026-12-12 complement the samples above. [Sheet differences and provenance limits](journal.md#2026-12-12-acceptance-checks) apply throughout.
+
+- T1–T2. The 1950–55 selection retains 128 records including 46 without a document date. Of 515 place statements, 56 lack a role and 36 specify a performance place. Across the full linked cut, 26 guest-role statements concern eleven documents and eight places. Zürich has seven explicit mentions and no performance-place role among 63 statements. Wuppertal has a performance-place role without its own date. Neither a mention nor the document date proves a dated journey. Check the original for the person, event and actual travel.
+- T3–T4. Switzerland has the fewest documents in the admitted country facet (two). Coverage depends on sourced enrichment. The nine-record intersection above is reproducible. Check each person and role against the selected document.
+- T5. The graph contains no formal `hasAgentRelation`. The role pair is inspectable. A positive relationship claim requires independent evidence from the original.
+- T6–T7. Verified independent role chips in both samples and navigation to `NIM_007_5_2` with a changed signature and URL in one detail. Check source meaning and citability.
+- T8. The 1959 statements appear in Chronik, but the document year is 1968. This sample demonstrates separate dates. It cannot satisfy a requirement for a derived document year.
+- T9–T10. The place drill-down preserves the filter. Wuppertal lacks admitted coordinates. Check exclusions and return to the witness. B725 is blank in both object tables and C725 reads `11_62`. The [handover](../data/reports/source-errors-handover-2026-09-01.md) identifies the defect. The intended signature needs editorial confirmation.
+- A12 remains unobserved. Record success, wrong turns and stalls for each unaided task and the five paired comparisons above. Ask for the unit, overlap where applicable, the source row and the limits of the claim. Record T5 and T8 limitations explicitly before judging task success.
 
 ## Source and model limits requiring acceptance
 

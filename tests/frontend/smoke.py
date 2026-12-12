@@ -8,6 +8,7 @@ them disabled. Any warning or failure exits 1. See knowledge/testing.md.
 """
 
 import os
+import re
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -508,8 +509,7 @@ def main() -> int:
 
         # --- Performance detail of NIM_022 1_1: full signature and title in
         #     the detail head, no close button or source rows, section titles
-        #     without counts, performances below their run, stage role below
-        #     its work (Projektleitung, 2026-09-04/05). ---
+        #     without counts, performance dates below the season and independent roles.
         try:
             page.goto(f"{BASE_URL}#bestand/m3gim-data:NIM_022_1_1",
                       wait_until="networkidle", timeout=10000)
@@ -566,16 +566,11 @@ def main() -> int:
                 results.append(("FAIL", "anchor:NIM_022_1_1:spielzeit     ",
                                 f"daten={n_dates}, erstes={first_date!r}, leer={empty_dates}"))
 
-            rheingold = detail.locator(".chip-group", has_text="Das Rheingold").first
-            sub = rheingold.locator(".chip-group__sub").inner_text() if rheingold.count() else ""
-            role_chip = rheingold.locator(
-                ".chip-group__sub .chip--role-pair", has_text="Fricka").count()
-            if "Fricka" in sub and role_chip > 0:
-                results.append(("OK", "anchor:NIM_022_1_1:rolle-am-werk ",
-                                "Fricka als Rollenwert unter Das Rheingold"))
-            else:
-                results.append(("FAIL", "anchor:NIM_022_1_1:rolle-am-werk ",
-                                f"sub={sub[:60]!r}, rollenchips={role_chip}"))
+            roles = detail.locator(".chip--role-pair").filter(has_text=re.compile(r"^Rolle", re.I))
+            nested = detail.locator(".chip-group .chip--role-pair").filter(has_text=re.compile(r"^Rolle", re.I))
+            ok = roles.count() == 3 and roles.filter(has_text="Fricka").count() == 1 and not nested.count()
+            results.append(("OK" if ok else "FAIL", "anchor:NIM_022_1_1:rollen        ",
+                            f"Rollen={roles.count()}, untergeordnet={nested.count()}"))
         except Exception as e:
             results.append(("WARN", "anchor:NIM_022_1_1               ",
                             f"check uebersprungen: {e}"))
