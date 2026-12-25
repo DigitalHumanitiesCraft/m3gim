@@ -7,7 +7,7 @@ status: active
 language: en
 version: 0.9
 created: 2026-09-06
-updated: 2026-12-12
+updated: 2026-12-25
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -115,7 +115,7 @@ Historical stays, realized appearances and travel connections still need binding
 
 ## Story coverage and acceptance
 
-The story identifiers address bullets within each epic of [specification.md](specification.md). Every story still requires scholarly acceptance. Automated checks establish the stated technical behaviour; the source samples below prepare human interpretation.
+The story identifiers are fixed at the stories in [specification.md](specification.md#epics-and-user-stories). Every story still requires scholarly acceptance. Automated checks establish the stated technical behaviour; the source samples below prepare human interpretation.
 
 | Story | Research operation | Technical evidence and material limit |
 |---|---|---|

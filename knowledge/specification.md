@@ -7,7 +7,7 @@ status: reviewed
 language: en
 version: 0.9
 created: 2026-06-17
-updated: 2026-12-12
+updated: 2026-12-25
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -83,59 +83,137 @@ The requirements per research question are set out as epics and stories below an
 
 The stories operationalize the stable research contract below. They require visible evidence, filtering and a path to the source across changing data states. Historical interpretation remains part of the human evaluation.
 
-The seven epics are the questions the project partners and the talk abstract put to the fonds. Their relation to the research questions is set out in [research-framework.md](research-framework.md). A story is fulfilled when the data points it names are visible, filterable and lead back to the record. Acceptance combines the [research tasks](research-framework.md#evaluation) and the [A12 comparisons](plan.md#required-verification-scenarios). Where the dataset carries a dimension only in part, the story says so, and [plan.md](plan.md) records implementation gaps and acceptance evidence for each story.
+The seven epics are questions put to the fonds. The [talk abstract](research-framework.md#the-talk-perspective) documents the perspective behind them. The repository holds no dated source in which the project partners put the questions themselves. Their relation to the research questions is set out in [research-framework.md](research-framework.md#research-epics), and the [personas](research-framework.md#personas) are described there. A story is fulfilled when the data points it names are visible, filterable and lead back to the record. Acceptance combines the [research tasks](research-framework.md#evaluation) and the [A12 comparisons](plan.md#required-verification-scenarios). Where the dataset carries a dimension only in part, the story says so, and [plan.md](plan.md) records implementation gaps and acceptance evidence for each story.
+
+Each story has a fixed identifier, which stays with it when the order changes. All of them are proposals, and no researcher has confirmed a wording. The occasion for adopting, rewording or dropping them is the run of the task set by the project partners for version 1.0 ([evaluation](research-framework.md#evaluation)). Status names the tasks that put a story to the test in that run. Today says whether the interface meets the story, read from the code on 2026-12-25 without running a test.
 
 ### Epic 1. Which places does the estate attest?
 
-- As a musicologist I want to see every place data point of the result set with the place role in which the place stands at the record, the date explicitly attached to that place statement, and the attesting record, so that I can compare place references and cite their evidence. Document dates and the document time anchor remain separately labelled.
-- As a musicologist I want to group places by country and by time and restrict the result set by place role, time and country, without any role being excluded silently, so that I can compare the geographical distribution of indexed documents and inspect its dating and coverage limits.
+- **US1.1** As a musicologist I want to see every place data point of the result set with the place role in which the place stands at the record, the date explicitly attached to that place statement, and the attesting record, so that I can compare place references and cite their evidence. Document dates and the document time anchor remain separately labelled.
+  - Accepted when I choose a place and can name for each of its statements the role, its own date or the absence of one, and the signature of the record.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, T1.
+  - Today: met. The sources of a place list role, place wording, both dates and record (`docs/js/views/karte-detail.js`).
+  - Derivation: FF1 and FF4.
+- **US1.2** As a musicologist I want to group places by country and by time and restrict the result set by place role, time and country, without any role being excluded silently, so that I can compare the geographical distribution of indexed documents and inspect its dating and coverage limits.
+  - Accepted when I can name the countries the fonds attests, say which is attested most thinly, and see how many places have no country or date.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, T2 and T3.
+  - Today: partly met. The facets for country and role exist (`docs/js/ui/sidebar-facets.js`), but only places with sourced enrichment have a country.
+  - Derivation: FF1 and FF4.
 
 The dataset carries the place with its role and the record. A date stands at the place where the annotation carries both, and country coverage depends on location enrichment. Place-role and country facets restrict the shared document cut. The Orte view provides the primary place list and complete source evidence, with an optional geographic companion. Selection opens evidence without changing the shared filter; filtering and transfer to the Chronik are explicit actions. Shared place and role facets count distinct attesting documents. Dashboard role bands count place statements. The role picker narrows the evidence list only. Downloads retain the full selection and identify filter evidence separately. Multiple graph paths from one source row count as one place statement, while independent rows remain separate. A journey or realized appearance requires additional evidence binding and scholarly source assessment (E-294).
 
 ### Epic 2. Which stage parts did she sing?
 
-- As a musicologist I want to see every stage part with its work and composer where the fonds names them, and the records that carry it, so that I can reconstruct her repertoire from the fonds.
-- As a musicologist I want to see every work with its composer and the stage parts the fonds assigns to it, and reach the records from there.
-- As a musicologist I want to recognise when the same work or stage part appears under several spellings, because the tool merges nothing the recording keeps apart.
+- **US2.1** As a musicologist I want to see every stage part with its work and composer where the fonds names them, and the records that carry it, so that I can reconstruct her repertoire from the fonds.
+  - Accepted when I choose a stage part and can say which work the fonds assigns to it, or that it assigns none, and open the records.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, T6.
+  - Today: partly met. The dashboard lists stage parts with their records and the pairs of work and part (`docs/js/views/statistik-data.js`). Many parts are recorded without a work, and a document can name the parts of a whole cast without saying which one she sang.
+  - Derivation: FF2 and FF3.
+- **US2.2** As a musicologist I want to see every work with its composer and the stage parts the fonds assigns to it, and reach the records from there, so that I can judge how well a work of her repertoire is documented.
+  - Accepted when I choose a work and can name its composer, the assigned parts and the records without leaving for a second search.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, T6. A [guided walkthrough](plan.md#guided-user-walkthrough) reached work and records and left the presentation open.
+  - Today: partly met. The register entry of a work gives composer and records (`docs/js/views/indizes.js`) and no stage parts, which stand in the dashboard and in the record.
+  - Derivation: FF2 and FF3.
+- **US2.3** As a musicologist I want to recognise when the same work or stage part appears under several spellings, so that I do not mistake one work for two or miss records under another spelling. The tool merges nothing the recording keeps apart.
+  - Accepted when I look for a work with known variants and find all its spellings next to each other, each with its own records.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, no task of its own yet.
+  - Today: partly met. The variants remain separate entries and the search finds them (`docs/js/ui/search-data.js`), but nothing indicates that two spellings may mean the same work.
+  - Derivation: FF2 and the source fidelity of E-301.
 
 The dataset carries stage part and work as separately recorded components. A work–part binding is displayed only where an explicit source statement or the work index records it, with that source identified. A document naming exactly one work supplies no additional binding. Source names remain unchanged; search folding cannot merge identities (E-301).
 
 ### Epic 3. Where did she sing what, when, and for which house?
 
-- As a musicologist I want to read at one record every data point together, place, work, stage part, date, institution and participants, each with its role and attesting record, so that I decide myself what forms one appearance.
-- As a musicologist I want to choose an institution or a person and see the places, works, times and records connected with it.
-- As a musicologist I want to see fee, currency, contract place and contracting party at contracts, so that I can read the conditions of her work.
+- **US3.1** As a musicologist I want to read at one record every data point together, place, work, stage part, date, institution and participants, each with its role and attesting record, so that I decide myself what forms one appearance.
+  - Accepted when I open one record, can name all its data points with their roles and can say which of them the source itself connects.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, T9.
+  - Today: met at the level of the record (`docs/js/views/record-detail.js`). The recording does not yet bind data points into one occurrence.
+  - Derivation: FF1, FF2 and FF3.
+- **US3.2** As a musicologist I want to choose an institution or a person and see the places, works, times and records connected with it, so that I can find out what her work with a house or a colleague consisted of.
+  - Accepted when I choose a house and can name works, places and dated records that stand with it, and can tell from the display that they are only mentioned in the same document.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, T4 and T9.
+  - Today: met as mention in the same document (`docs/js/views/indizes-data.js`, `docs/js/views/indizes-detail.js`).
+  - Derivation: FF1 and FF3.
+- **US3.3** As a musicologist I want to see fee, currency, contract place and contracting party at contracts, so that I can read the conditions of her work.
+  - Accepted when I open a contract and can name fee, currency, place and contracting party, or see which of them is not recorded.
+  - Status: proposal from the data (agent), 2026-12-25, occasion partner run, no task of its own yet.
+  - Today: partly met. Fee and currency stand in the record (`docs/js/views/record-chips.js`), the contracting party is barely recorded, and a missing value is not named.
+  - Derivation: FF1 and the contracts in the fonds ([data.md](data.md)).
 
 The dataset carries every data point at record level with its source cell. A role stands at most of them, not at all. The institution per performance and the binding of the data points into one occurrence come with the next recording stage (§ Occurrence). The third story is a proposal from the data, not a partner question. Fee, currency and contract place are attested, the contracting party barely.
 
 ### Epic 4. In which ways was she mobile?
 
-- As a musicologist I want to see the roles in which places and events are recorded, guest performance, performance, season, contract, residence, journey, dispatch and the others, each with its count in the result set, and restrict the result set by them.
-- As a musicologist I want to see contracts and residence data points in time, so that I can read her fixed ties to houses and places in sequence.
+- **US4.1** As a musicologist I want to see the roles in which places and events are recorded, guest performance, performance, season, contract, residence, journey, dispatch and the others, each with its count in the result set, and restrict the result set by them, so that I can keep her forms of mobility apart and compare how well each is documented.
+  - Accepted when I restrict the result set to guest performances and can name the attesting places and the roles in which the other places stand.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, T2.
+  - Today: met. The facet Verknüpfung lists types and roles with their counts and filters by them (`docs/js/ui/sidebar-facets.js`).
+  - Derivation: FF1 and FF4.
+- **US4.2** As a musicologist I want to see contracts and residence data points in time, so that I can read her fixed ties to houses and places in sequence.
+  - Accepted when I restrict the Chronik to contracts and residence and can name their order and the statements without a date.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, T1 and T8 in part.
+  - Today: partly met. The Chronik orders dated statements (`docs/js/views/chronik-timeline-data.js`), but residence is recorded too sparsely for a sequence.
+  - Derivation: FF4.
 
 Every role used in the dataset is exported as a concept with a label (E-254). The shared link-type and role facet counts and filters its attesting documents. Residence evidence remains too sparse to establish a sequence. The researcher interprets what a recorded role means for mobility.
 
 ### Epic 5. With whom did she work?
 
-- As a musicologist I want to see every person and institution that stands with her at a record, with the agent role in which it stands there, and the record.
-- As a musicologist I want to see recorded relations with their kind, correspondence, colleagueship, patronage and the others, and distinguish them from mere co-mention at the same record.
-- As a musicologist I want to move from a person or institution to its surroundings, persons, places, works, houses, and restrict the result set by time.
+- **US5.1** As a musicologist I want to see every person and institution that stands with her at a record, with the agent role in which it stands there, and the record, so that I can determine who took part in her work and in which function.
+  - Accepted when I choose a record and can name every person and institution with its role, and find each of them again in the network or learn why it is left out there.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, T9.
+  - Today: met. The network joins persons and institutions through their documents and leaves the creator of the fonds out (`docs/js/views/netzwerk.js`). The roles stand at the record.
+  - Derivation: FF1 and FF3.
+- **US5.2** As a musicologist I want to see recorded relations with their kind, correspondence, colleagueship, patronage and the others, and distinguish them from mere co-mention at the same record, so that I do not take a shared document for a working relationship.
+  - Accepted when I can name one recorded relation with its kind and document and one pair that is only mentioned together.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, T5.
+  - Today: not met. The dataset holds no formal relation, so only the recorded wording at the record can be read (`docs/js/views/record-chips.js`).
+  - Derivation: FF1 and FF3.
+- **US5.3** As a musicologist I want to move from a person or institution to its surroundings, persons, places, works, houses, and restrict the result set by time, so that I can follow how her circle of colleagues and houses changed.
+  - Accepted when I choose a person, narrow the years and can name who and what still stands with that person, and which records without a date remain in the result.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, T4 in part.
+  - Today: met as mention in the same document, with undated records kept as such (`docs/js/views/indizes-data.js`).
+  - Derivation: FF1 and FF3.
 
 The current dataset carries person roles and original notes alongside document co-mentions. E-301 removes relationships previously generated from those roles or notes. A formal relationship requires an explicit source statement identifying its participants and kind; the current export supplies no such relationship nodes. The relationship story therefore remains limited to inspection of the recorded wording.
 
 ### Epic 6. How did her knowledge travel?
 
-- As a musicologist I want to see records by their document type, programme, press, broadcast, recording, letter, contract, photograph and the others, and restrict the result set by type.
-- As a musicologist I want to combine document type with work, place, person or time, for instance every press report on a stage part at a place.
+- **US6.1** As a musicologist I want to see records by their document type, programme, press, broadcast, recording, letter, contract, photograph and the others, and restrict the result set by type, so that I can tell through which media her work was received and passed on.
+  - Accepted when I choose a document type and can say how many records of the result set belong to it, those of its subtypes included.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, no task of its own yet.
+  - Today: met. The type tree in the sidebar and the treemap of the dashboard show and filter the types (`docs/js/ui/sidebar-status.js`, `docs/js/views/statistik-data.js`).
+  - Derivation: FF3.
+- **US6.2** As a musicologist I want to combine document type with work, place, person or time, for instance every press report on a stage part at a place, so that I can follow how one part or appearance was reported.
+  - Accepted when I combine type, work, place and year, open a record of the result and can say whether it supports a performance or only names both.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, T4.
+  - Today: partly met. Work, place, person and time combine freely with the type (`docs/js/data/records-for.js`). A stage part has no facet, so the example works only through the dashboard, which crosses document types with stage parts (`docs/js/views/statistik-data.js`).
+  - Derivation: FF3.
 
 The dataset carries the document types with their vocabulary hierarchy, a few groups over a flat remainder. The combination is the shared faceted filtering of the sidebar.
 
 ### Epic 7. What is a statement based on?
 
-- As a researcher I want to reach the record from every data point in every view, with signature, title and convolute, so that I can cite it. Exports retain the technical source cells.
-- As a researcher I want to see at every normalized person, institution, place and work whether it is matched to Wikidata, and go there.
-- As a researcher I want to see at every view on how many records of the current data state it rests, and the date of that data state.
-- As a researcher I want to collect records across views in the basket and export them with their evidence and links.
+- **US7.1** As a researcher I want to reach the record from every data point in every view, with signature, title and convolute, so that I can cite it. Exports retain the technical source cells.
+  - Accepted when I start from any mark or entry, reach the record and can write down signature, title and convolute.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, T7.
+  - Today: met. Views link into the Bestand, where the record opens (`docs/js/views/karte-detail.js`, `docs/js/views/record-detail.js`).
+  - Derivation: all four research questions.
+- **US7.2** As a researcher I want to see at every normalized person, institution, place and work whether it is matched to Wikidata, and go there, so that I can check which person or place is meant.
+  - Accepted when I choose an entry and see either a link that opens the matching Wikidata item or that there is none.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, no task of its own yet.
+  - Today: met where a match is recorded (`docs/js/views/indizes.js`). Whether the match is right remains a question of curation.
+  - Derivation: connectability to linked open data (§ Standards).
+- **US7.3** As a researcher I want to see at every view on how many records of the current data state it rests, and the date of that data state, so that I can judge how far a finding reaches and cite the state it was made on.
+  - Accepted when I can name number and date of the data state in every view.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, no task of its own yet.
+  - Today: met. The number stands in the sidebar, the date in its tooltip and accessible label (`docs/js/ui/sidebar-status.js`).
+  - Derivation: all four research questions, and the modeller's need for honest coverage.
+- **US7.4** As a researcher I want to collect records across views in the basket and export them with their evidence and links, so that I can continue the work in my own tools and still cite each record.
+  - Accepted when I collect records from two views, export them and find for each record its signature and source.
+  - Status: proposal (agent), 2026-12-25, occasion partner run, no task of its own yet.
+  - Today: met for CSV, BibTeX, JSON-LD and GEXF (`docs/js/views/korb.js`).
+  - Derivation: all four research questions.
 
 The dataset carries source-cell provenance and separates local mentions from their recorded or manually approved authority references. Algorithmic match candidates remain outside archival assertions. Index and Wikidata additions retain property-level provenance. The common coverage line exposes the data-state date through its tooltip and accessible label.
 

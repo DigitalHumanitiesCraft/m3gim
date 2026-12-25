@@ -7,7 +7,7 @@ status: active
 language: en
 version: 0.9
 created: 2026-02-19
-updated: 2026-12-12
+updated: 2026-12-25
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -37,6 +37,10 @@ This section carries what the next session needs. Accepted future work lives in 
 ## Entries
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register.
+
+### 2026-12-25 Fixed identifiers and status for the user stories
+
+The stories in the [specification](specification.md#epics-and-user-stories) now show the identifiers US1.1 to US7.4 that the [plan](plan.md#story-coverage-and-acceptance) had assigned by position. Each has a benefit, an acceptance criterion, a status, its state today and a derivation. The seven epics are unchanged. The status names the partner run of the task set as the occasion for adoption, because no source records a researcher confirming a story. The specification no longer presents the epics as documented questions of the partners. The state today was read from the code, and no test was run.
 
 ### 2026-12-12 Documentation review
 
