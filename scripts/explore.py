@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """M3GIM Data Explorer, step 1 of the pipeline.
 
 Analyses Google Sheets exports (XLSX) and produces an exploration report.
@@ -39,11 +39,11 @@ REPORT_DIR = Path(os.environ.get("M3GIM_REPORTS_DIR", ROOT / "data" / "reports")
 EXPECTED_TABLES = {
     "objekte": {
         "patterns": ["objekte", "objects"],
-        "description": "Hauptbestand + Plakate + TontrÃ¤ger",
+        "description": "Hauptbestand + Plakate + Tonträger",
     },
     "verknuepfungen": {
-        "patterns": ["verknÃ¼pfungen", "verknuepfungen", "relations", "links"],
-        "description": "Kontextuelle VerknÃ¼pfungen",
+        "patterns": ["verknüpfungen", "verknuepfungen", "relations", "links"],
+        "description": "Kontextuelle Verknüpfungen",
     },
     "personenindex": {
         "patterns": ["personenindex", "personen", "persons"],
@@ -78,7 +78,7 @@ SIGNATUR_PATTERNS = {
 
 # date formats
 DATE_ISO = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
-DATE_RANGE = re.compile(r"^\d{4}.*[/â€“-].*\d{4}")
+DATE_RANGE = re.compile(r"^\d{4}.*[/–-].*\d{4}")
 DATE_QUALIFIER = re.compile(r"^(circa|vor|nach|um):")
 DATE_EXCEL_ARTIFACT = re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$")
 
@@ -400,7 +400,7 @@ def _analyze_index(df: pd.DataFrame, name: str) -> dict:
 
 def cross_table_analysis(tables: dict[str, dict],
                          verk_frame: pd.DataFrame | None = None) -> list[dict]:
-    """PrÃ¼ft referentielle IntegritÃ¤t zwischen Tabellen.
+    """Prüft referentielle Integrität zwischen Tabellen.
 
     ``verk_frame`` ist die ueber den Pipeline-Loader geladene
     Verknuepfungstabelle. Ohne sie las die Pruefung nur das erste Blatt der
@@ -428,22 +428,22 @@ def cross_table_analysis(tables: dict[str, dict],
         if "archivsignatur" in df_obj.columns:
             df_obj = df_obj[df_obj["archivsignatur"].astype(str).str.lower() != "beispiel"]
 
-        # Check 1: VerknÃ¼pfungen â†’ Objekte
+        # Check 1: Verknüpfungen → Objekte
         if "archivsignatur" in df_obj.columns and "archivsignatur" in df_verk.columns:
             obj_sigs = set(df_obj["archivsignatur"].dropna().astype(str).str.strip())
             verk_sigs = set(df_verk["archivsignatur"].dropna().astype(str).str.strip())
             orphan_sigs = verk_sigs - obj_sigs
 
             checks.append({
-                "name": "VerknÃ¼pfungen â†’ Objekte",
-                "description": "VerknÃ¼pfungen referenzieren existierende Objekte",
+                "name": "Verknüpfungen → Objekte",
+                "description": "Verknüpfungen referenzieren existierende Objekte",
                 "obj_count": len(obj_sigs),
                 "verk_count": len(verk_sigs),
                 "orphans": sorted(orphan_sigs),
                 "status": "OK" if not orphan_sigs else "WARNUNG",
             })
 
-        # Check 2: VerknÃ¼pfungen-Werte â†’ Index-Tabellen
+        # Check 2: Verknüpfungen-Werte → Index-Tabellen
         if "wert" in df_verk.columns and "typ" in df_verk.columns:
             for index_name in ("personenindex", "organisationsindex", "ortsindex", "werkindex"):
                 index_table = tables.get(index_name)
@@ -469,14 +469,14 @@ def cross_table_analysis(tables: dict[str, dict],
                             idx_values.update(
                                 df_idx[col].dropna().astype(str).str.strip().str.lower()
                             )
-                    # Auch erste Spalte prÃ¼fen falls Header verschoben
+                    # Auch erste Spalte prüfen falls Header verschoben
                     if not idx_values and len(df_idx.columns) > 0:
                         first_col = df_idx.columns[0]
                         idx_values.update(
                             df_idx[first_col].dropna().astype(str).str.strip().str.lower()
                         )
 
-                    # VerknÃ¼pfungswerte fÃ¼r diesen Typ
+                    # Verknüpfungswerte für diesen Typ
                     mask = df_verk["typ"].astype(str).str.lower().str.strip().isin(relevant_types)
                     verk_values = set(
                         df_verk.loc[mask, "wert"].dropna().astype(str).str.strip().str.lower()
@@ -484,8 +484,8 @@ def cross_table_analysis(tables: dict[str, dict],
                     not_in_index = verk_values - idx_values
 
                     checks.append({
-                        "name": f"VerknÃ¼pfungen ({', '.join(relevant_types)}) â†’ {index_name}",
-                        "description": f"Werte in VerknÃ¼pfungen existieren im {index_name}",
+                        "name": f"Verknüpfungen ({', '.join(relevant_types)}) → {index_name}",
+                        "description": f"Werte in Verknüpfungen existieren im {index_name}",
                         "verk_values": len(verk_values),
                         "index_values": len(idx_values),
                         "not_in_index": sorted(list(not_in_index)[:20]),
@@ -766,7 +766,7 @@ def main():
 
     print(f"\nZugeordnet: {sum(1 for v in matched.values() if v)}/{len(EXPECTED_TABLES)}")
     for name, path in matched.items():
-        status = f"â†’ {path.name}" if path else "FEHLT"
+        status = f"→ {path.name}" if path else "FEHLT"
         print(f"  {name}: {status}")
 
     # Analyse
@@ -793,7 +793,7 @@ def main():
     # Zusammenfassung
     warning_count = sum(len(t.get("warnings", [])) for t in tables.values())
     if warning_count > 0:
-        print(f"\n{warning_count} Warnung(en) gefunden â€” siehe Report fÃ¼r Details.")
+        print(f"\n{warning_count} Warnung(en) gefunden — siehe Report für Details.")
 
 
 if __name__ == "__main__":

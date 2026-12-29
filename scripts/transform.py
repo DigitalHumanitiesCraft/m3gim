@@ -580,6 +580,26 @@ def _index_row_values(row: pd.Series, columns) -> dict:
     return values
 
 
+def index_id_conflicts(df: pd.DataFrame | None) -> dict[str, list[tuple[int, str]]]:
+    """Identifiers an index gives to different names: id → [(source row, name)].
+
+    Such an identifier denotes no single entity and therefore cannot establish
+    identity (E-301). A row without a name is no evidence of a second entity.
+    """
+    if df is None or 'm3gim_id' not in df.columns:
+        return {}
+    name_col = 'name' if 'name' in df.columns else 'titel'
+    if name_col not in df.columns:
+        return {}
+    rows_by_id: dict[str, list[tuple[int, str]]] = {}
+    for row_idx, row in df.iterrows():
+        raw_id, name = normalize_str(row['m3gim_id']), normalize_str(row[name_col])
+        if raw_id and name:
+            rows_by_id.setdefault(raw_id, []).append((int(row_idx) + 2, name))
+    return {raw_id: rows for raw_id, rows in rows_by_id.items()
+            if len({name.lower() for _, name in rows}) > 1}
+
+
 def build_index_lookup(df: pd.DataFrame) -> dict:
     """Builds the lookup dictionary: name → {wikidata_id, ...} (data.md § Identity and precedence in the index tables).
 
@@ -591,9 +611,10 @@ def build_index_lookup(df: pd.DataFrame) -> dict:
 
     Three rules resolve this deterministically (E-152).
 
-    Identity. An ``m3gim_id`` is the identity. Every row without an id remains
-    an independent named mention; equal spelling alone does not attach it to
-    an identified entity.
+    Identity. An ``m3gim_id`` is the identity, unless the index gives it to
+    different names (``index_id_conflicts``). Every row without a usable id
+    remains an independent named mention; equal spelling alone does not attach
+    it to an identified entity.
 
     Consolidation. Equal values of rows carrying the same explicit id are
     combined. ``assoziierte_person`` remains multi-valued and every value keeps
@@ -613,6 +634,7 @@ def build_index_lookup(df: pd.DataFrame) -> dict:
     has_id = 'm3gim_id' in columns
     is_work_index = 'komponist' in columns
 
+    contested_ids = index_id_conflicts(df)
     groups: dict = {}
     order: list = []
     for row_idx, row in df.iterrows():
@@ -623,7 +645,7 @@ def build_index_lookup(df: pd.DataFrame) -> dict:
         ident = None
         if has_id and pd.notna(row.get('m3gim_id')):
             raw_id = str(row['m3gim_id']).strip()
-            if raw_id:
+            if raw_id and raw_id not in contested_ids:
                 ident = ("id", raw_id)
         if ident is None:
             ident = ("row", int(row_idx), low)
@@ -1765,8 +1787,9 @@ class _RelationContext:
     """
 
     def __init__(self, enrichment_data: dict, stage_roles: dict,
-                 annotation_seen: dict):
+                 annotation_seen: dict, authority_labels: dict):
         self.enrichment_data = enrichment_data
+        self.authority_labels = authority_labels
         self.stage_roles = stage_roles
         self.annotation_seen = annotation_seen
         self.annotations = []
@@ -1943,7 +1966,7 @@ def _rel_spatiotemporal(ctx: _RelationContext, rel: dict, entry: dict, name: str
         place_entry["m3gim-ontology:authorityReference"] = {"@id": f"wd:{wid}"}
         enrich = ctx.enrichment_data.get(wid, {}).get("properties", {})
         if enrich:
-            _inject_enrichment(place_entry, enrich, wid)
+            _inject_enrichment(place_entry, enrich, wid, ctx.authority_labels)
         _attach_authority_source(place_entry, rel.get("_index"))
     # Der Rueckverweis auf den Record ist Provenienz (der Record
     # dokumentiert die Annotation); rico:isAssociatedWithRecord
@@ -1973,7 +1996,7 @@ def _rel_performance(ctx: _RelationContext, rel: dict, entry: dict, name: str) -
             performer["m3gim-ontology:authorityReference"] = {"@id": f"wd:{pwid}"}
             pen = ctx.enrichment_data.get(pwid, {}).get("properties", {})
             if pen:
-                _inject_enrichment(performer, pen, pwid)
+                _inject_enrichment(performer, pen, pwid, ctx.authority_labels)
             _attach_authority_source(performer, rel.get("_performer_index"))
         perf["m3gim-ontology:hasPerformer"] = performer
     if rel.get("performanceOf"):
@@ -2042,10 +2065,35 @@ RELATION_HANDLERS = {
 }
 
 
+# Handler keys the pipeline assigns itself; the source cannot record them.
+_INTERNAL_RELATION_TYPES = frozenset({"spatiotemporal", "performance"})
+# Composite headings with a decomposition rule (data.md § Composite link types).
+COMPOSITE_LINK_TYPES = frozenset({
+    frozenset({"ort", "datum"}),
+    frozenset({"datum", "werk"}),
+    frozenset({"rolle", "person"}),
+    frozenset({"ereignis", "ort", "datum"}),
+})
+
+
+def is_supported_link_type(typ: str) -> bool:
+    """Does the pipeline process this recorded link type by a rule of its own?
+
+    validate.py reads the answer from here, so both steps accept the same
+    values. Any other type is still preserved as a neutral statement, but it is
+    a finding for the cataloguing team.
+    """
+    parts = decompose_komposit_typ(typ)
+    if len(parts) > 1:
+        return frozenset(parts) in COMPOSITE_LINK_TYPES
+    return bool(parts) and parts[0] in RELATION_HANDLERS.keys() - _INTERNAL_RELATION_TYPES
+
+
 def add_relations_to_records(records: list, relations: dict,
                              enrichment_data: dict | None = None,
                              stage_roles: dict | None = None,
-                             annotation_seen: dict | None = None) -> tuple[list, list]:
+                             annotation_seen: dict | None = None,
+                             authority_labels: dict | None = None) -> tuple[list, list]:
     """Fuegt Verknuepfungen als RiC-O/m3gim Properties zu Records hinzu.
 
     Returns:
@@ -2058,6 +2106,7 @@ def add_relations_to_records(records: list, relations: dict,
         enrichment_data if enrichment_data is not None else {},
         stage_roles if stage_roles is not None else {},
         annotation_seen if annotation_seen is not None else {},
+        authority_labels if authority_labels is not None else {},
     )
     for record in records:
         identifier = record.get("rico:identifier")
@@ -2081,7 +2130,7 @@ def add_relations_to_records(records: list, relations: dict,
                 # Enrichment-Properties injizieren
                 enrich = ctx.enrichment_data.get(wid, {}).get("properties", {})
                 if enrich:
-                    _inject_enrichment(entry, enrich, wid)
+                    _inject_enrichment(entry, enrich, wid, ctx.authority_labels)
             attach_role(entry, rel.get("rolle"))
             attach_xlsx_source(entry, rel)
             _attach_recorded_fields(entry, rel)
@@ -2147,37 +2196,60 @@ def normalize_containers(records: list) -> None:
 # Enrichment-Injection
 # ---------------------------------------------------------------------------
 
-def _inject_enrichment(entry: dict, props: dict, qid: str | None = None):
+_BARE_QID = re.compile(r"Q\d+")
+
+
+def _authority_label(item: dict, labels: dict) -> str | None:
+    """Readable label of a cached Wikidata value, never its bare identifier.
+
+    A failed label request leaves the Q-id in the label field of the cache.
+    ``labels`` holds the Wikidata labels of approved matches and fills that gap;
+    without one the value has no readable form and is left out.
+    """
+    label = item.get("label") or item.get("qid") or ""
+    if _BARE_QID.fullmatch(label):
+        return labels.get(label)
+    return label or None
+
+
+def _inject_enrichment(entry: dict, props: dict, qid: str | None = None,
+                       labels: dict | None = None):
     """Injiziert Wikidata-Enrichment-Properties in eine Entitaet.
+
+    ``sourceValue`` behaelt den Cache-Wert, auch wo das Etikett aus ``labels``
+    kommt.
 
     Die Datumswerte laufen durch ``strip_zero_date_padding``, weil der
     Enrichment-Cache aus einem Lauf vor der Praezisions-Normalisierung stammen
     kann und die Wikidata-Nullform sonst in den Datensatz durchschlaegt (E-132).
     """
+    labels = labels or {}
+
+    def set_label(target: str, source_key: str) -> None:
+        item = props.get(source_key)
+        if isinstance(item, dict) and (label := _authority_label(item, labels)):
+            entry[target] = label
+
     # Personen
     if "occupation" in props:
-        labels = [o.get("label", o.get("qid", "")) for o in props["occupation"]
-                  if isinstance(o, dict)]
-        if labels:
-            entry["gndo:professionOrOccupationAsLiteral"] = labels
+        occupations = [label for o in props["occupation"]
+                       if isinstance(o, dict) and (label := _authority_label(o, labels))]
+        if occupations:
+            entry["gndo:professionOrOccupationAsLiteral"] = occupations
     if "voiceType" in props:
         items = props["voiceType"]
-        if isinstance(items, list) and items:
-            entry["m3gim-ontology:voiceType"] = items[0].get("label", "") if isinstance(items[0], dict) else str(items[0])
-        elif isinstance(items, dict):
-            entry["m3gim-ontology:voiceType"] = items.get("label", "")
+        voice = items[0] if isinstance(items, list) and items else items
+        if isinstance(voice, dict):
+            if label := _authority_label(voice, labels):
+                entry["m3gim-ontology:voiceType"] = label
+        elif voice:
+            entry["m3gim-ontology:voiceType"] = str(voice)
     if "birthDate" in props:
         entry["schema:birthDate"] = strip_zero_date_padding(props["birthDate"])
     if "deathDate" in props:
         entry["schema:deathDate"] = strip_zero_date_padding(props["deathDate"])
-    if "birthPlace" in props:
-        bp = props["birthPlace"]
-        if isinstance(bp, dict):
-            entry["schema:birthPlace"] = bp.get("label", bp.get("qid", ""))
-    if "deathPlace" in props:
-        dp = props["deathPlace"]
-        if isinstance(dp, dict):
-            entry["schema:deathPlace"] = dp.get("label", dp.get("qid", ""))
+    set_label("schema:birthPlace", "birthPlace")
+    set_label("schema:deathPlace", "deathPlace")
 
     # Orte
     if "coordinates" in props:
@@ -2185,32 +2257,24 @@ def _inject_enrichment(entry: dict, props: dict, qid: str | None = None):
         if isinstance(coords, dict) and "lat" in coords:
             entry["geo:lat"] = coords["lat"]
             entry["geo:long"] = coords["lon"]
-    if "country" in props:
-        c = props["country"]
-        if isinstance(c, dict):
-            entry["m3gim-ontology:country"] = c.get("label", c.get("qid", ""))
+    set_label("m3gim-ontology:country", "country")
 
     # Werke
-    if "composer" in props:
-        c = props["composer"]
-        if isinstance(c, dict):
-            entry["m3gim-ontology:wdComposer"] = c.get("label", c.get("qid", ""))
-    if "genre" in props:
-        items = props["genre"]
-        if isinstance(items, list) and items:
-            entry["m3gim-ontology:wdGenre"] = [g.get("label", "") for g in items if isinstance(g, dict)]
-        elif isinstance(items, dict):
-            entry["m3gim-ontology:wdGenre"] = items.get("label", "")
+    set_label("m3gim-ontology:wdComposer", "composer")
+    if isinstance(props.get("genre"), list):
+        genres = [label for g in props["genre"]
+                  if isinstance(g, dict) and (label := _authority_label(g, labels))]
+        if genres:
+            entry["m3gim-ontology:wdGenre"] = genres
+    else:
+        set_label("m3gim-ontology:wdGenre", "genre")
     if "premiereDate" in props:
         entry["m3gim-ontology:wdPremiereDate"] = strip_zero_date_padding(props["premiereDate"])
     if "publicationDate" in props:
         entry["m3gim-ontology:wdPublicationDate"] = strip_zero_date_padding(props["publicationDate"])
 
     # Organisationen
-    if "location" in props:
-        loc = props["location"]
-        if isinstance(loc, dict):
-            entry["m3gim-ontology:wdLocation"] = loc.get("label", loc.get("qid", ""))
+    set_label("m3gim-ontology:wdLocation", "location")
     if "inception" in props:
         entry["m3gim-ontology:wdInception"] = strip_zero_date_padding(props["inception"])
 
@@ -2265,6 +2329,79 @@ def _inject_enrichment(entry: dict, props: dict, qid: str | None = None):
 # Hauptfunktion
 # ---------------------------------------------------------------------------
 
+_MATCH_TYPE_TO_INDEX = {"person": "person", "org": "organisation",
+                        "location": "ort", "work": "werk"}
+
+
+def apply_approved_matches(matches: list, indices: dict) -> dict:
+    """Attach approved Wikidata identifiers to the index lookups.
+
+    Returns the counts ``approved``, ``applied``, ``unapproved`` and
+    ``beyond_index`` and the list ``unapplied`` of (reason, match), so an
+    approval that reaches no entity stays visible in the run output.
+    """
+    result = {"approved": 0, "applied": 0, "unapproved": 0, "beyond_index": 0,
+              "unapplied": []}
+    for match in matches:
+        etype = _MATCH_TYPE_TO_INDEX.get(match.get("type"))
+        if not etype or etype not in indices:
+            if is_approved_match(match):
+                result["approved"] += 1
+                result["unapplied"].append(("Typ ohne Index", match))
+            continue
+        if not is_approved_match(match):
+            result["unapproved"] += 1
+            continue
+        result["approved"] += 1
+        name_key = match["name"].strip().lower()
+        entry = indices[etype].get(name_key)
+        if entry is None:
+            # Since E-255 the place branch of the reconciliation reads the
+            # place names of the Verknuepfungstabelle beside the place index,
+            # so a place match may have no index row to attach to. The lookup
+            # gains the entry instead of dropping the identifier, which cost
+            # exactly those places their coordinates and kept them off the
+            # Karte (AF-07). The other branches read the index alone; a match
+            # of theirs without an index row comes from an earlier index state
+            # and needs curation, not an automatic revival.
+            if etype != "ort":
+                result["unapplied"].append(("Name steht nicht im Index", match))
+                continue
+            entry = indices[etype][name_key] = {}
+            result["beyond_index"] += 1
+        if entry.get("ambiguous"):
+            # The name denotes several index entries and the approval does not
+            # say which one (E-152, E-301).
+            result["unapplied"].append(("Name im Index mehrdeutig", match))
+            continue
+        if "wikidata_id" in entry:
+            result["unapplied"].append(
+                (f"Eintrag führt bereits {entry['wikidata_id']}", match))
+            continue
+        entry["wikidata_id"] = match["qid"]
+        entry["_manual_authority"] = match["qid"]
+        result["applied"] += 1
+    return result
+
+
+def print_unapplied_matches(unapplied: list) -> None:
+    """List the approved matches that reached no entity, grouped by reason."""
+    if not unapplied:
+        return
+    print(f"  WARNUNG: {len(unapplied)} Freigabe(n) nicht angewandt:")
+    for reason, match in sorted(
+            unapplied, key=lambda u: (u[0], str(u[1].get("type")), u[1]["name"])):
+        print(f"    {reason}: {match.get('type')} '{match['name']}' ({match['qid']})")
+
+
+def print_index_id_conflicts(index_name: str, df: pd.DataFrame) -> None:
+    """Warn about identifiers an index gives to different names."""
+    for raw_id, rows in sorted(index_id_conflicts(df).items()):
+        listing = ", ".join(f"'{name}' (Zeile {line})" for line, name in rows)
+        print(f"  WARNUNG: {index_name}: Kennung {raw_id} steht für verschiedene "
+              f"Namen, die Zeilen bleiben getrennt: {listing}")
+
+
 def main():
     """Hauptfunktion"""
     print("=" * 60)
@@ -2301,6 +2438,7 @@ def main():
         df = loaded_indices[key]
         indices[key] = build_index_lookup(df)
         print(f"  {name}: {len(indices[key])} Eintraege")
+        print_index_id_conflicts(name, df)
 
     # Reconciliation-Ergebnisse als Fallback laden.
     # Konservative Policy: fuzzy_low nur uebernehmen, wenn manuell approved.
@@ -2321,42 +2459,21 @@ def main():
 
     recon_count = 0
     recon_low_skipped = 0
-    recon_beyond_index = 0
+    authority_labels = {}
     if recon_path.exists():
         with open(recon_path, "r", encoding="utf-8") as f:
             recon_data = json.load(f)
-        type_map = {"person": "person", "org": "organisation",
-                     "location": "ort", "work": "werk"}
-        for match in recon_data.get("matched", []):
-            etype = type_map.get(match.get("type"))
-            if not etype or etype not in indices:
-                continue
-            if not is_approved_match(match):
-                recon_low_skipped += 1
-                continue
-            name_key = match["name"].strip().lower()
-            entry = indices[etype].get(name_key)
-            if entry is None:
-                # Since E-255 the place branch of the reconciliation reads the
-                # place names of the Verknuepfungstabelle beside the place
-                # index, so a place match may have no index row to attach to.
-                # The lookup gains the entry instead of dropping the
-                # identifier, which cost exactly those places their coordinates
-                # and kept them off the Karte (AF-07). The other branches read
-                # the index alone; a match of theirs without an index row comes
-                # from an earlier index state and needs curation, not an
-                # automatic revival.
-                if etype != "ort":
-                    continue
-                entry = indices[etype][name_key] = {}
-                recon_beyond_index += 1
-            if "wikidata_id" not in entry:
-                entry["wikidata_id"] = match["qid"]
-                entry["_manual_authority"] = match["qid"]
-                recon_count += 1
-        print(f"\n  Reconciliation: {recon_count} Q-IDs ergaenzt aus {recon_path.name}"
+        matches = recon_data.get("matched", [])
+        outcome = apply_approved_matches(matches, indices)
+        recon_count = outcome["applied"]
+        recon_low_skipped = outcome["unapproved"]
+        authority_labels = {m["qid"]: m["label"] for m in matches
+                            if is_approved_match(m) and m.get("label")}
+        print(f"\n  Reconciliation: {recon_count} von {outcome['approved']} freigegebenen "
+              f"Q-IDs angewandt aus {recon_path.name}"
               f" ({recon_low_skipped} automatische Kandidaten ohne Freigabe, "
-              f"{recon_beyond_index} ohne Indexzeile)")
+              f"{outcome['beyond_index']} ohne Indexzeile)")
+        print_unapplied_matches(outcome["unapplied"])
     else:
         print(f"\n  Reconciliation: {recon_path.name} nicht vorhanden (uebersprungen)")
 
@@ -2418,7 +2535,8 @@ def main():
     # add_relations_to_records simply skips them, so they are counted here.
     for objekt_id, rels in sorted(relations.items()):
         if objekt_id not in known_ids:
-            for _ in rels:
+            # A composite row yields several relations but is one source row.
+            for _ in {_rel_location(rel) for rel in rels}:
                 record_drop("Verknuepfung ohne Objekt", objekt_id)
 
     # A generated RecordSet receives a link only when no catalogued Record
@@ -2426,7 +2544,8 @@ def main():
     targets = records + [k for k in konvolute if k["rico:identifier"] not in record_keys]
     stage_roles = {}
     record_annotations, performances = add_relations_to_records(
-        targets, relations, enrichment_data, stage_roles, annotation_seen)
+        targets, relations, enrichment_data, stage_roles, annotation_seen,
+        authority_labels)
     annotations.extend(record_annotations)
     stage_role_nodes = list(stage_roles.values())
     normalize_containers(records + konvolute)

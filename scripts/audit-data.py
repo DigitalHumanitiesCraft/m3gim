@@ -20,7 +20,6 @@ longer drift with the Box export.
 """
 
 import sys
-import re
 import json
 import pandas as pd
 from pathlib import Path
@@ -391,29 +390,15 @@ def audit_handreichung_compliance(df_verk):
 
     warnings = 0
 
-    # date format check
-    bad_dates = 0
-    date_patterns = [
-        r'^\d{4}-\d{2}-\d{2}$',           # YYYY-MM-DD
-        r'^\d{4}-\d{2}$',                   # YYYY-MM
-        r'^\d{4}$',                          # YYYY
-        r'^\d{4}-\d{2}-\d{2}/\d{4}-\d{2}-\d{2}$',  # YYYY-MM-DD/YYYY-MM-DD
-        r'^\d{4}/\d{4}$',                   # YYYY/YYYY
-        r'^circa:\d{4}',                     # circa:YYYY
-        r'^vor:\d{4}',                       # vor:YYYY
-        r'^nach:\d{4}',                      # nach:YYYY
-    ]
-
-    for _, row in df_verk.iterrows():
-        datum = normalize(row.get('datum'))
-        if not datum:
-            continue
-        # strip Excel artefacts before the check
-        datum_clean = re.sub(r'\s+00:00:00$', '', datum)
-        if not any(re.match(p, datum_clean) for p in date_patterns):
-            bad_dates += 1
-            if bad_dates <= 5:
-                print(f"  WARNUNG: Nicht-konformes Datum: '{datum_clean}'")
+    # Date format check. The link table carries a date in the name cell of the
+    # date-bearing types, there is no date column. validate.py owns the rule.
+    from validate import validate_verknuepfungen_source
+    date_issues = [issue for issue in validate_verknuepfungen_source(df_verk)
+                   if issue.code in {"E010", "W010"}]
+    bad_dates = len(date_issues)
+    for issue in date_issues[:5]:
+        print(f"  WARNUNG: Nicht-konformes Datum: '{issue.value}' "
+              f"({issue.sheet} Zeile {issue.row})")
 
     if bad_dates > 5:
         print(f"  ... und {bad_dates - 5} weitere")

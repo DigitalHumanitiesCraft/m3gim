@@ -82,6 +82,12 @@ def load_graph(path):
     return data.get("@graph", []), data
 
 
+def authority_id(node):
+    """Wikidata reference of a local mention (E-301), or None."""
+    qid = (node.get("m3gim-ontology:authorityReference") or {}).get("@id")
+    return qid if str(qid or "").startswith("wd:") else None
+
+
 def build_mobility_events(graph):
     """Mirrors loader.js indexMobilityEvent (top-level annotations)."""
     events = {}
@@ -89,10 +95,9 @@ def build_mobility_events(graph):
         if node_type(node) != "m3gim-ontology:Annotation":
             continue
         place = node.get("m3gim-ontology:atPlace") or {}
-        qid = (place.get("m3gim-ontology:authorityReference") or {}).get("@id")
         events[node["@id"]] = {
             "place": place.get("name") or place.get("skos:prefLabel"),
-            "wikidata": qid if str(qid or "").startswith("wd:") else None,
+            "wikidata": authority_id(place),
             "lat": place.get("geo:lat"),
             "lon": place.get("geo:long"),
             "date": node.get("m3gim-ontology:atDate"),
@@ -113,8 +118,9 @@ def build_locations(graph):
             if not name or is_date_like(name):
                 continue
             entry = locations.setdefault(
-                name, {"records": set(), "roles": set(), "wikidata": loc.get("@id")}
+                name, {"records": set(), "roles": set(), "wikidata": None}
             )
+            entry["wikidata"] = entry["wikidata"] or authority_id(loc)
             entry["records"].add(node["@id"])
             if role_label(loc):
                 entry["roles"].add(role_label(loc))

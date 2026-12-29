@@ -4024,6 +4024,18 @@
               }
             },
             {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Bühnenbildner",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 112
+              }
+            },
+            {
               "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
               "m3gim-ontology:sourceKind": "wikidata",
               "m3gim-ontology:sourceValue": "Q2172861",
@@ -4043,6 +4055,7 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Hartmann, Rudolf",
           "m3gim-ontology:recordedRole": "erwähnt",
+          "m3gim-ontology:indexNote": "Bühnenbildner",
           "@type": "rico:Person"
         },
         {
@@ -5596,6 +5609,18 @@
               }
             },
             {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Bühnenbildner",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 112
+              }
+            },
+            {
               "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
               "m3gim-ontology:sourceKind": "wikidata",
               "m3gim-ontology:sourceValue": "Q2172861",
@@ -5615,6 +5640,7 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Hartmann, Rudolf",
           "m3gim-ontology:recordedRole": "regisseur:in",
+          "m3gim-ontology:indexNote": "Bühnenbildner",
           "@type": "rico:Person"
         },
         {
@@ -11754,7 +11780,7 @@
           "m3gim-ontology:authorityReference": {
             "@id": "wd:Q192039"
           },
-          "m3gim-ontology:wdComposer": "Q254",
+          "m3gim-ontology:wdComposer": "Wolfgang Amadeus Mozart",
           "m3gim-ontology:wdGenre": [
             "Dramma giocoso",
             "Oper"
@@ -12420,21 +12446,6 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Zimmermann, Erika",
           "m3gim-ontology:recordedRole": "sänger:in",
-          "m3gim-ontology:indexNote": "sängerin",
-          "m3gim-ontology:propertySource": [
-            {
-              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
-              "m3gim-ontology:sourceKind": "index",
-              "m3gim-ontology:sourceValue": "sängerin",
-              "dcterms:source": {
-                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
-              },
-              "m3gim-ontology:xlsxSource": {
-                "m3gim-ontology:xlsxSheet": "Personenindex",
-                "m3gim-ontology:xlsxRow": 437
-              }
-            }
-          ],
           "@type": "rico:Person"
         },
         {
@@ -14579,7 +14590,7 @@
           "m3gim-ontology:authorityReference": {
             "@id": "wd:Q578526"
           },
-          "m3gim-ontology:wdComposer": "Q254",
+          "m3gim-ontology:wdComposer": "Wolfgang Amadeus Mozart",
           "m3gim-ontology:wdGenre": [
             "Opera seria",
             "Oper"
@@ -14690,7 +14701,7 @@
           "m3gim-ontology:authorityReference": {
             "@id": "wd:Q192039"
           },
-          "m3gim-ontology:wdComposer": "Q254",
+          "m3gim-ontology:wdComposer": "Wolfgang Amadeus Mozart",
           "m3gim-ontology:wdGenre": [
             "Dramma giocoso",
             "Oper"
@@ -15344,103 +15355,6 @@
         },
         {
           "name": "Holm, Richard",
-          "m3gim-ontology:authorityReference": {
-            "@id": "wd:Q96387"
-          },
-          "gndo:professionOrOccupationAsLiteral": [
-            "Opernsänger",
-            "Sänger"
-          ],
-          "m3gim-ontology:voiceType": "Tenor",
-          "schema:birthDate": "1912-08-03",
-          "schema:deathDate": "1988-07-20",
-          "schema:birthPlace": "Stuttgart",
-          "schema:deathPlace": "München",
-          "m3gim-ontology:propertySource": [
-            {
-              "m3gim-ontology:sourceProperty": "gndo:professionOrOccupationAsLiteral",
-              "m3gim-ontology:sourceKind": "wikidata",
-              "m3gim-ontology:sourceValue": [
-                "Opernsänger",
-                "Sänger"
-              ],
-              "dcterms:source": {
-                "@id": "http://www.wikidata.org/entity/Q96387"
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "m3gim-ontology:voiceType",
-              "m3gim-ontology:sourceKind": "wikidata",
-              "m3gim-ontology:sourceValue": "Tenor",
-              "dcterms:source": {
-                "@id": "http://www.wikidata.org/entity/Q96387"
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "schema:birthDate",
-              "m3gim-ontology:sourceKind": "wikidata",
-              "m3gim-ontology:sourceValue": "1912-08-03",
-              "dcterms:source": {
-                "@id": "http://www.wikidata.org/entity/Q96387"
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "schema:deathDate",
-              "m3gim-ontology:sourceKind": "wikidata",
-              "m3gim-ontology:sourceValue": "1988-07-20",
-              "dcterms:source": {
-                "@id": "http://www.wikidata.org/entity/Q96387"
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "schema:birthPlace",
-              "m3gim-ontology:sourceKind": "wikidata",
-              "m3gim-ontology:sourceValue": "Stuttgart",
-              "dcterms:source": {
-                "@id": "http://www.wikidata.org/entity/Q96387"
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "schema:deathPlace",
-              "m3gim-ontology:sourceKind": "wikidata",
-              "m3gim-ontology:sourceValue": "München",
-              "dcterms:source": {
-                "@id": "http://www.wikidata.org/entity/Q96387"
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
-              "m3gim-ontology:sourceKind": "index",
-              "m3gim-ontology:sourceValue": "Sänger (Tenor)",
-              "dcterms:source": {
-                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
-              },
-              "m3gim-ontology:xlsxSource": {
-                "m3gim-ontology:xlsxSheet": "Personenindex",
-                "m3gim-ontology:xlsxRow": 125
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "m3gim-ontology:lifespan",
-              "m3gim-ontology:sourceKind": "index",
-              "m3gim-ontology:sourceValue": "1912-1988",
-              "dcterms:source": {
-                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
-              },
-              "m3gim-ontology:xlsxSource": {
-                "m3gim-ontology:xlsxSheet": "Personenindex",
-                "m3gim-ontology:xlsxRow": 125
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
-              "m3gim-ontology:sourceKind": "wikidata",
-              "m3gim-ontology:sourceValue": "Q96387",
-              "dcterms:source": {
-                "@id": "http://www.wikidata.org/entity/Q96387"
-              }
-            }
-          ],
           "role": {
             "@id": "m3gim-vocab:singer",
             "skos:prefLabel": "sänger"
@@ -15452,8 +15366,6 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Holm, Richard",
           "m3gim-ontology:recordedRole": "sänger:in",
-          "m3gim-ontology:indexNote": "Sänger (Tenor)",
-          "m3gim-ontology:lifespan": "1912-1988",
           "@type": "rico:Person"
         },
         {
@@ -16436,18 +16348,6 @@
             }
           },
           {
-            "m3gim-ontology:sourceProperty": "composer",
-            "m3gim-ontology:sourceKind": "index",
-            "m3gim-ontology:sourceValue": "Mahler, Gustav",
-            "dcterms:source": {
-              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
-            },
-            "m3gim-ontology:xlsxSource": {
-              "m3gim-ontology:xlsxSheet": "Werkindex",
-              "m3gim-ontology:xlsxRow": 69
-            }
-          },
-          {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
             "m3gim-ontology:sourceKind": "index",
             "m3gim-ontology:sourceValue": "Alt-Solo",
@@ -16457,18 +16357,6 @@
             "m3gim-ontology:xlsxSource": {
               "m3gim-ontology:xlsxSheet": "Werkindex",
               "m3gim-ontology:xlsxRow": 64
-            }
-          },
-          {
-            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
-            "m3gim-ontology:sourceKind": "index",
-            "m3gim-ontology:sourceValue": "Alt-Solo",
-            "dcterms:source": {
-              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
-            },
-            "m3gim-ontology:xlsxSource": {
-              "m3gim-ontology:xlsxSheet": "Werkindex",
-              "m3gim-ontology:xlsxRow": 69
             }
           },
           {
@@ -22780,7 +22668,7 @@
           "m3gim-ontology:authorityReference": {
             "@id": "wd:Q578526"
           },
-          "m3gim-ontology:wdComposer": "Q254",
+          "m3gim-ontology:wdComposer": "Wolfgang Amadeus Mozart",
           "m3gim-ontology:wdGenre": [
             "Opera seria",
             "Oper"
@@ -23708,6 +23596,84 @@
         },
         {
           "name": "Schubert, Franz",
+          "m3gim-ontology:authorityReference": {
+            "@id": "wd:Q7312"
+          },
+          "gndo:professionOrOccupationAsLiteral": [
+            "Komponist",
+            "Pianist",
+            "Lehrer"
+          ],
+          "schema:birthDate": "1797-01-31",
+          "schema:deathDate": "1828-11-19",
+          "schema:birthPlace": "Himmelpfortgrund",
+          "schema:deathPlace": "Wien",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "gndo:professionOrOccupationAsLiteral",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": [
+                "Komponist",
+                "Pianist",
+                "Lehrer"
+              ],
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:birthDate",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "1797-01-31",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:deathDate",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "1828-11-19",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:birthPlace",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Himmelpfortgrund",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:deathPlace",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Wien",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Komponist",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 325
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Q7312",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            }
+          ],
           "role": {
             "@id": "m3gim-vocab:composer",
             "skos:prefLabel": "komponist"
@@ -23719,6 +23685,7 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Schubert, Franz",
           "m3gim-ontology:recordedRole": "Komponist:in",
+          "m3gim-ontology:indexNote": "Komponist",
           "@type": "rico:Person"
         },
         {
@@ -23734,6 +23701,21 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Kupferberg, Herbert",
           "m3gim-ontology:recordedRole": "verfasser:in",
+          "m3gim-ontology:indexNote": "Jounalist",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Jounalist",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 187
+              }
+            }
+          ],
           "@type": "rico:Person"
         },
         {
@@ -23749,6 +23731,21 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Böhm,Karl ",
           "m3gim-ontology:recordedRole": "dirigent:in",
+          "m3gim-ontology:indexNote": "Dirigent",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Dirigent",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 30
+              }
+            }
+          ],
           "@type": "rico:Person"
         },
         {
@@ -23835,6 +23832,89 @@
         },
         {
           "name": "Kmett, Waldemar",
+          "m3gim-ontology:authorityReference": {
+            "@id": "wd:Q88847"
+          },
+          "gndo:professionOrOccupationAsLiteral": [
+            "Opernsänger"
+          ],
+          "m3gim-ontology:voiceType": "Tenor",
+          "schema:birthDate": "1929-02-02",
+          "schema:deathDate": "2015-01-21",
+          "schema:birthPlace": "Wien",
+          "schema:deathPlace": "Wien",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "gndo:professionOrOccupationAsLiteral",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": [
+                "Opernsänger"
+              ],
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q88847"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:voiceType",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Tenor",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q88847"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:birthDate",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "1929-02-02",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q88847"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:deathDate",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "2015-01-21",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q88847"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:birthPlace",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Wien",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q88847"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:deathPlace",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Wien",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q88847"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Sänger",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 167
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Q88847",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q88847"
+              }
+            }
+          ],
           "role": {
             "@id": "m3gim-vocab:singer",
             "skos:prefLabel": "sänger"
@@ -23846,6 +23926,7 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Kmett, Waldemar",
           "m3gim-ontology:recordedRole": "sänger:in",
+          "m3gim-ontology:indexNote": "Sänger",
           "@type": "rico:Person"
         },
         {
@@ -23876,6 +23957,21 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Stich-Randall, Teresa",
           "m3gim-ontology:recordedRole": "sänger:in",
+          "m3gim-ontology:indexNote": "Sängerin",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Sängerin",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 351
+              }
+            }
+          ],
           "@type": "rico:Person"
         },
         {
@@ -23891,21 +23987,6 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Moralt, Rudolf",
           "m3gim-ontology:recordedRole": "dirigent:in",
-          "m3gim-ontology:indexNote": "Dirigent",
-          "m3gim-ontology:propertySource": [
-            {
-              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
-              "m3gim-ontology:sourceKind": "index",
-              "m3gim-ontology:sourceValue": "Dirigent",
-              "dcterms:source": {
-                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
-              },
-              "m3gim-ontology:xlsxSource": {
-                "m3gim-ontology:xlsxSheet": "Personenindex",
-                "m3gim-ontology:xlsxRow": 240
-              }
-            }
-          ],
           "@type": "rico:Person"
         },
         {
@@ -26220,7 +26301,7 @@
           "m3gim-ontology:authorityReference": {
             "@id": "wd:Q578526"
           },
-          "m3gim-ontology:wdComposer": "Q254",
+          "m3gim-ontology:wdComposer": "Wolfgang Amadeus Mozart",
           "m3gim-ontology:wdGenre": [
             "Opera seria",
             "Oper"
@@ -29429,21 +29510,6 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Moralt, Rudolf",
           "m3gim-ontology:recordedRole": "dirigent:in",
-          "m3gim-ontology:indexNote": "Dirigent",
-          "m3gim-ontology:propertySource": [
-            {
-              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
-              "m3gim-ontology:sourceKind": "index",
-              "m3gim-ontology:sourceValue": "Dirigent",
-              "dcterms:source": {
-                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
-              },
-              "m3gim-ontology:xlsxSource": {
-                "m3gim-ontology:xlsxSheet": "Personenindex",
-                "m3gim-ontology:xlsxRow": 240
-              }
-            }
-          ],
           "@type": "rico:Person"
         },
         {
@@ -29519,6 +29585,21 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Zadek, Hilde",
           "m3gim-ontology:recordedRole": "sänger:in",
+          "m3gim-ontology:indexNote": "Sängerin",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Sängerin",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 435
+              }
+            }
+          ],
           "@type": "rico:Person"
         },
         {
@@ -30227,107 +30308,25 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Chenier, André",
           "m3gim-ontology:recordedRole": "sänger:in",
+          "m3gim-ontology:indexNote": "Dichter",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Dichter",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 47
+              }
+            }
+          ],
           "@type": "rico:Person"
         },
         {
           "name": "Holm, Richard",
-          "m3gim-ontology:authorityReference": {
-            "@id": "wd:Q96387"
-          },
-          "gndo:professionOrOccupationAsLiteral": [
-            "Opernsänger",
-            "Sänger"
-          ],
-          "m3gim-ontology:voiceType": "Tenor",
-          "schema:birthDate": "1912-08-03",
-          "schema:deathDate": "1988-07-20",
-          "schema:birthPlace": "Stuttgart",
-          "schema:deathPlace": "München",
-          "m3gim-ontology:propertySource": [
-            {
-              "m3gim-ontology:sourceProperty": "gndo:professionOrOccupationAsLiteral",
-              "m3gim-ontology:sourceKind": "wikidata",
-              "m3gim-ontology:sourceValue": [
-                "Opernsänger",
-                "Sänger"
-              ],
-              "dcterms:source": {
-                "@id": "http://www.wikidata.org/entity/Q96387"
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "m3gim-ontology:voiceType",
-              "m3gim-ontology:sourceKind": "wikidata",
-              "m3gim-ontology:sourceValue": "Tenor",
-              "dcterms:source": {
-                "@id": "http://www.wikidata.org/entity/Q96387"
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "schema:birthDate",
-              "m3gim-ontology:sourceKind": "wikidata",
-              "m3gim-ontology:sourceValue": "1912-08-03",
-              "dcterms:source": {
-                "@id": "http://www.wikidata.org/entity/Q96387"
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "schema:deathDate",
-              "m3gim-ontology:sourceKind": "wikidata",
-              "m3gim-ontology:sourceValue": "1988-07-20",
-              "dcterms:source": {
-                "@id": "http://www.wikidata.org/entity/Q96387"
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "schema:birthPlace",
-              "m3gim-ontology:sourceKind": "wikidata",
-              "m3gim-ontology:sourceValue": "Stuttgart",
-              "dcterms:source": {
-                "@id": "http://www.wikidata.org/entity/Q96387"
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "schema:deathPlace",
-              "m3gim-ontology:sourceKind": "wikidata",
-              "m3gim-ontology:sourceValue": "München",
-              "dcterms:source": {
-                "@id": "http://www.wikidata.org/entity/Q96387"
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
-              "m3gim-ontology:sourceKind": "index",
-              "m3gim-ontology:sourceValue": "Sänger (Tenor)",
-              "dcterms:source": {
-                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
-              },
-              "m3gim-ontology:xlsxSource": {
-                "m3gim-ontology:xlsxSheet": "Personenindex",
-                "m3gim-ontology:xlsxRow": 125
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "m3gim-ontology:lifespan",
-              "m3gim-ontology:sourceKind": "index",
-              "m3gim-ontology:sourceValue": "1912-1988",
-              "dcterms:source": {
-                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
-              },
-              "m3gim-ontology:xlsxSource": {
-                "m3gim-ontology:xlsxSheet": "Personenindex",
-                "m3gim-ontology:xlsxRow": 125
-              }
-            },
-            {
-              "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
-              "m3gim-ontology:sourceKind": "wikidata",
-              "m3gim-ontology:sourceValue": "Q96387",
-              "dcterms:source": {
-                "@id": "http://www.wikidata.org/entity/Q96387"
-              }
-            }
-          ],
           "role": {
             "@id": "m3gim-vocab:singer",
             "skos:prefLabel": "sänger"
@@ -30339,8 +30338,6 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Holm, Richard",
           "m3gim-ontology:recordedRole": "sänger:in",
-          "m3gim-ontology:indexNote": "Sänger (Tenor)",
-          "m3gim-ontology:lifespan": "1912-1988",
           "@type": "rico:Person"
         },
         {
@@ -30356,6 +30353,21 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Günter, Horst",
           "m3gim-ontology:recordedRole": "sänger:in",
+          "m3gim-ontology:indexNote": "Sänger",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Sänger",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 103
+              }
+            }
+          ],
           "@type": "rico:Person"
         },
         {
@@ -30401,6 +30413,21 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Kuen, Paul",
           "m3gim-ontology:recordedRole": "sänger:in",
+          "m3gim-ontology:indexNote": "Sänger",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Sänger",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 181
+              }
+            }
+          ],
           "@type": "rico:Person"
         },
         {
@@ -30416,6 +30443,21 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Köth, Erika",
           "m3gim-ontology:recordedRole": "sänger:in",
+          "m3gim-ontology:indexNote": "Sängerin",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Sängerin",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 171
+              }
+            }
+          ],
           "@type": "rico:Person"
         },
         {
@@ -30483,6 +30525,18 @@
               }
             },
             {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Sänger",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 46
+              }
+            },
+            {
               "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
               "m3gim-ontology:sourceKind": "wikidata",
               "m3gim-ontology:sourceValue": "Q1056774",
@@ -30502,6 +30556,7 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Cesare, curzi",
           "m3gim-ontology:recordedRole": "sänger:in",
+          "m3gim-ontology:indexNote": "Sänger",
           "@type": "rico:Person"
         },
         {
@@ -30873,6 +30928,21 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Krauss, Clemens",
           "m3gim-ontology:recordedRole": "erwähnt",
+          "m3gim-ontology:indexNote": "Dirigent",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Dirigent",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 173
+              }
+            }
+          ],
           "@type": "rico:Person"
         },
         {
@@ -30933,6 +31003,18 @@
               }
             },
             {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Bühnenbildner",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 112
+              }
+            },
+            {
               "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
               "m3gim-ontology:sourceKind": "wikidata",
               "m3gim-ontology:sourceValue": "Q2172861",
@@ -30952,6 +31034,7 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Hartmann, Rudolf",
           "m3gim-ontology:recordedRole": "erwähnt",
+          "m3gim-ontology:indexNote": "Bühnenbildner",
           "@type": "rico:Person"
         }
       ]
@@ -31898,7 +31981,7 @@
           "m3gim-ontology:authorityReference": {
             "@id": "wd:Q192039"
           },
-          "m3gim-ontology:wdComposer": "Q254",
+          "m3gim-ontology:wdComposer": "Wolfgang Amadeus Mozart",
           "m3gim-ontology:wdGenre": [
             "Dramma giocoso",
             "Oper"
@@ -39084,7 +39167,35 @@
           "m3gim-ontology:recordedType": "werk",
           "m3gim-ontology:recordedValue": "Lied von der Erde",
           "m3gim-ontology:recordedRole": "Aufführung",
-          "@type": "m3gim-ontology:MusicalWork"
+          "@type": "m3gim-ontology:MusicalWork",
+          "composer": "Mahler, Gustav",
+          "m3gim-ontology:sungPart": "Alt-Solo",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "composer",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Mahler, Gustav",
+              "dcterms:source": {
+                "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Werkindex",
+                "m3gim-ontology:xlsxRow": 69
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Alt-Solo",
+              "dcterms:source": {
+                "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Werkindex",
+                "m3gim-ontology:xlsxRow": 69
+              }
+            }
+          ]
         },
         {
           "name": "Les Noces",
@@ -41453,7 +41564,35 @@
           "m3gim-ontology:recordedType": "werk",
           "m3gim-ontology:recordedValue": "Lied von der Erde",
           "m3gim-ontology:recordedRole": "Aufführung",
-          "@type": "m3gim-ontology:MusicalWork"
+          "@type": "m3gim-ontology:MusicalWork",
+          "composer": "Mahler, Gustav",
+          "m3gim-ontology:sungPart": "Alt-Solo",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "composer",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Mahler, Gustav",
+              "dcterms:source": {
+                "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Werkindex",
+                "m3gim-ontology:xlsxRow": 69
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Alt-Solo",
+              "dcterms:source": {
+                "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Werkindex",
+                "m3gim-ontology:xlsxRow": 69
+              }
+            }
+          ]
         },
         {
           "name": "Tristan",
@@ -41558,7 +41697,35 @@
           "m3gim-ontology:recordedType": "werk",
           "m3gim-ontology:recordedValue": "Lied von der Erde",
           "m3gim-ontology:recordedRole": "Aufführung",
-          "@type": "m3gim-ontology:MusicalWork"
+          "@type": "m3gim-ontology:MusicalWork",
+          "composer": "Mahler, Gustav",
+          "m3gim-ontology:sungPart": "Alt-Solo",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "composer",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Mahler, Gustav",
+              "dcterms:source": {
+                "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Werkindex",
+                "m3gim-ontology:xlsxRow": 69
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Alt-Solo",
+              "dcterms:source": {
+                "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Werkindex",
+                "m3gim-ontology:xlsxRow": 69
+              }
+            }
+          ]
         },
         {
           "name": "Rheingold",
@@ -49225,7 +49392,35 @@
           "m3gim-ontology:recordedType": "werk",
           "m3gim-ontology:recordedValue": "Lied von der Erde",
           "m3gim-ontology:recordedRole": "Aufführung",
-          "@type": "m3gim-ontology:MusicalWork"
+          "@type": "m3gim-ontology:MusicalWork",
+          "composer": "Mahler, Gustav",
+          "m3gim-ontology:sungPart": "Alt-Solo",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "composer",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Mahler, Gustav",
+              "dcterms:source": {
+                "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Werkindex",
+                "m3gim-ontology:xlsxRow": 69
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Alt-Solo",
+              "dcterms:source": {
+                "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Werkindex",
+                "m3gim-ontology:xlsxRow": 69
+              }
+            }
+          ]
         },
         {
           "name": "Götterdämmerung",
@@ -51496,7 +51691,35 @@
           "m3gim-ontology:recordedType": "werk",
           "m3gim-ontology:recordedValue": "Lied von der Erde",
           "m3gim-ontology:recordedRole": "Aufführung",
-          "@type": "m3gim-ontology:MusicalWork"
+          "@type": "m3gim-ontology:MusicalWork",
+          "composer": "Mahler, Gustav",
+          "m3gim-ontology:sungPart": "Alt-Solo",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "composer",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Mahler, Gustav",
+              "dcterms:source": {
+                "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Werkindex",
+                "m3gim-ontology:xlsxRow": 69
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Alt-Solo",
+              "dcterms:source": {
+                "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Werkindex",
+                "m3gim-ontology:xlsxRow": 69
+              }
+            }
+          ]
         },
         {
           "name": "Götterdämmerung",
@@ -63784,7 +64007,7 @@
           "m3gim-ontology:authorityReference": {
             "@id": "wd:Q5064"
           },
-          "m3gim-ontology:wdComposer": "Q254",
+          "m3gim-ontology:wdComposer": "Wolfgang Amadeus Mozart",
           "m3gim-ontology:wdGenre": [
             "Singspiel",
             "Oper"
@@ -67041,6 +67264,21 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Haydn, Joseph",
           "m3gim-ontology:recordedRole": "Komponist:in",
+          "m3gim-ontology:indexNote": "Komponist",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Komponist",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 114
+              }
+            }
+          ],
           "@type": "rico:Person"
         },
         {
@@ -67151,6 +67389,84 @@
         },
         {
           "name": "Schubert, Franz",
+          "m3gim-ontology:authorityReference": {
+            "@id": "wd:Q7312"
+          },
+          "gndo:professionOrOccupationAsLiteral": [
+            "Komponist",
+            "Pianist",
+            "Lehrer"
+          ],
+          "schema:birthDate": "1797-01-31",
+          "schema:deathDate": "1828-11-19",
+          "schema:birthPlace": "Himmelpfortgrund",
+          "schema:deathPlace": "Wien",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "gndo:professionOrOccupationAsLiteral",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": [
+                "Komponist",
+                "Pianist",
+                "Lehrer"
+              ],
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:birthDate",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "1797-01-31",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:deathDate",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "1828-11-19",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:birthPlace",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Himmelpfortgrund",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:deathPlace",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Wien",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Komponist",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 325
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Q7312",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            }
+          ],
           "role": {
             "@id": "m3gim-vocab:composer",
             "skos:prefLabel": "komponist"
@@ -67162,6 +67478,7 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Schubert, Franz",
           "m3gim-ontology:recordedRole": "Komponist:in",
+          "m3gim-ontology:indexNote": "Komponist",
           "@type": "rico:Person"
         },
         {
@@ -75973,7 +76290,7 @@
           "m3gim-ontology:authorityReference": {
             "@id": "wd:Q207410"
           },
-          "m3gim-ontology:wdComposer": "Q254",
+          "m3gim-ontology:wdComposer": "Wolfgang Amadeus Mozart",
           "m3gim-ontology:wdGenre": [
             "Dramma giocoso",
             "Opera buffa"
@@ -76069,7 +76386,7 @@
           "m3gim-ontology:authorityReference": {
             "@id": "wd:Q207410"
           },
-          "m3gim-ontology:wdComposer": "Q254",
+          "m3gim-ontology:wdComposer": "Wolfgang Amadeus Mozart",
           "m3gim-ontology:wdGenre": [
             "Dramma giocoso",
             "Opera buffa"
@@ -79923,6 +80240,94 @@
         },
         {
           "name": "Bruckner, Anton",
+          "m3gim-ontology:authorityReference": {
+            "@id": "wd:Q81752"
+          },
+          "gndo:professionOrOccupationAsLiteral": [
+            "Komponist",
+            "Musikwissenschaftler",
+            "Musiktheoretiker",
+            "Musikpädagoge",
+            "Organist",
+            "Hochschullehrer",
+            "Lehrer",
+            "Dirigent"
+          ],
+          "schema:birthDate": "1824-09-04",
+          "schema:deathDate": "1896-10-11",
+          "schema:birthPlace": "Ansfelden",
+          "schema:deathPlace": "Wien",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "gndo:professionOrOccupationAsLiteral",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": [
+                "Komponist",
+                "Musikwissenschaftler",
+                "Musiktheoretiker",
+                "Musikpädagoge",
+                "Organist",
+                "Hochschullehrer",
+                "Lehrer",
+                "Dirigent"
+              ],
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q81752"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:birthDate",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "1824-09-04",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q81752"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:deathDate",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "1896-10-11",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q81752"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:birthPlace",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Ansfelden",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q81752"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:deathPlace",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Wien",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q81752"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Komponist",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 39
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Q81752",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q81752"
+              }
+            }
+          ],
           "role": {
             "@id": "m3gim-vocab:composer",
             "skos:prefLabel": "komponist"
@@ -79934,6 +80339,7 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Bruckner, Anton",
           "m3gim-ontology:recordedRole": "Komponist:in",
+          "m3gim-ontology:indexNote": "Komponist",
           "@type": "rico:Person"
         },
         {
@@ -80053,6 +80459,21 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Haydn, Joseph ",
           "m3gim-ontology:recordedRole": "Komponist:in",
+          "m3gim-ontology:indexNote": "Komponist",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Komponist",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 114
+              }
+            }
+          ],
           "@type": "rico:Person"
         },
         {
@@ -80290,6 +80711,21 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Mendelssohn Bartholdy, Felix",
           "m3gim-ontology:recordedRole": "Komponist:in",
+          "m3gim-ontology:indexNote": "Komponist",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Komponist",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 229
+              }
+            }
+          ],
           "@type": "rico:Person"
         },
         {
@@ -80405,6 +80841,21 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Pergolesi, Giovanni Battista",
           "m3gim-ontology:recordedRole": "Komponist:in",
+          "m3gim-ontology:indexNote": "Komponist",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Komponist",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 261
+              }
+            }
+          ],
           "@type": "rico:Person"
         },
         {
@@ -81170,6 +81621,84 @@
         },
         {
           "name": "Schubert, Franz",
+          "m3gim-ontology:authorityReference": {
+            "@id": "wd:Q7312"
+          },
+          "gndo:professionOrOccupationAsLiteral": [
+            "Komponist",
+            "Pianist",
+            "Lehrer"
+          ],
+          "schema:birthDate": "1797-01-31",
+          "schema:deathDate": "1828-11-19",
+          "schema:birthPlace": "Himmelpfortgrund",
+          "schema:deathPlace": "Wien",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "gndo:professionOrOccupationAsLiteral",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": [
+                "Komponist",
+                "Pianist",
+                "Lehrer"
+              ],
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:birthDate",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "1797-01-31",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:deathDate",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "1828-11-19",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:birthPlace",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Himmelpfortgrund",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "schema:deathPlace",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Wien",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Komponist",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 325
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
+              "m3gim-ontology:sourceKind": "wikidata",
+              "m3gim-ontology:sourceValue": "Q7312",
+              "dcterms:source": {
+                "@id": "http://www.wikidata.org/entity/Q7312"
+              }
+            }
+          ],
           "role": {
             "@id": "m3gim-vocab:composer",
             "skos:prefLabel": "komponist"
@@ -81181,6 +81710,7 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Schubert, Franz",
           "m3gim-ontology:recordedRole": "Komponist:in",
+          "m3gim-ontology:indexNote": "Komponist",
           "@type": "rico:Person"
         },
         {
@@ -82471,7 +83001,35 @@
           "m3gim-ontology:recordedType": "werk",
           "m3gim-ontology:recordedValue": "Lied von der Erde",
           "m3gim-ontology:recordedRole": "repertoire",
-          "@type": "m3gim-ontology:MusicalWork"
+          "@type": "m3gim-ontology:MusicalWork",
+          "composer": "Mahler, Gustav",
+          "m3gim-ontology:sungPart": "Alt-Solo",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "composer",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Mahler, Gustav",
+              "dcterms:source": {
+                "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Werkindex",
+                "m3gim-ontology:xlsxRow": 69
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Alt-Solo",
+              "dcterms:source": {
+                "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Werkindex",
+                "m3gim-ontology:xlsxRow": 69
+              }
+            }
+          ]
         },
         {
           "name": "Elias, op. 70, MWV A 25",
@@ -82550,7 +83108,7 @@
           "m3gim-ontology:authorityReference": {
             "@id": "wd:Q1543168"
           },
-          "m3gim-ontology:wdComposer": "Q254",
+          "m3gim-ontology:wdComposer": "Wolfgang Amadeus Mozart",
           "m3gim-ontology:wdPublicationDate": "1779",
           "m3gim-ontology:propertySource": [
             {
@@ -88194,6 +88752,21 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Mendelssohn Bartholdy, Felix",
           "m3gim-ontology:recordedRole": "Komponist:in",
+          "m3gim-ontology:indexNote": "Komponist",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Komponist",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 229
+              }
+            }
+          ],
           "@type": "rico:Person"
         },
         {
@@ -90428,7 +91001,35 @@
           "m3gim-ontology:recordedValue": "Lied von der Erde",
           "m3gim-ontology:recordedRole": "Aufführung",
           "rico:generalDescription": "Mahler, Gustav",
-          "@type": "m3gim-ontology:MusicalWork"
+          "@type": "m3gim-ontology:MusicalWork",
+          "composer": "Mahler, Gustav",
+          "m3gim-ontology:sungPart": "Alt-Solo",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "composer",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Mahler, Gustav",
+              "dcterms:source": {
+                "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Werkindex",
+                "m3gim-ontology:xlsxRow": 69
+              }
+            },
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Alt-Solo",
+              "dcterms:source": {
+                "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Werkindex",
+                "m3gim-ontology:xlsxRow": 69
+              }
+            }
+          ]
         },
         {
           "name": "Taubman, Martin Hugo",
@@ -95392,7 +95993,35 @@
         "m3gim-ontology:recordedType": "werk",
         "m3gim-ontology:recordedValue": "Lied von der Erde",
         "m3gim-ontology:recordedRole": "Aufführung",
-        "@type": "m3gim-ontology:MusicalWork"
+        "@type": "m3gim-ontology:MusicalWork",
+        "composer": "Mahler, Gustav",
+        "m3gim-ontology:sungPart": "Alt-Solo",
+        "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Mahler, Gustav",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 69
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Alt-Solo",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 69
+            }
+          }
+        ]
       }
     },
     {
@@ -98067,7 +98696,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "5 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_073_6",
@@ -98885,6 +99515,21 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Kuen, Paul",
           "m3gim-ontology:recordedRole": "interpret:in",
+          "m3gim-ontology:indexNote": "Sänger",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Sänger",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 181
+              }
+            }
+          ],
           "@type": "rico:Person"
         },
         {
@@ -99434,7 +100079,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 4 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_073_14",
@@ -103315,7 +103961,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_073_33_1_2",
@@ -104494,21 +105141,6 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Zimmermann, Erika",
           "m3gim-ontology:recordedRole": "sänger:in",
-          "m3gim-ontology:indexNote": "sängerin",
-          "m3gim-ontology:propertySource": [
-            {
-              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
-              "m3gim-ontology:sourceKind": "index",
-              "m3gim-ontology:sourceValue": "sängerin",
-              "dcterms:source": {
-                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
-              },
-              "m3gim-ontology:xlsxSource": {
-                "m3gim-ontology:xlsxSheet": "Personenindex",
-                "m3gim-ontology:xlsxRow": 437
-              }
-            }
-          ],
           "@type": "rico:Person"
         },
         {
@@ -105791,7 +106423,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_073_33_2",
@@ -105826,6 +106459,7 @@
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 4 Seiten",
       "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks",
       "rico:hasOrHadPart": [
         {
           "@id": "m3gim-data:NIM_073_33_3_1"
@@ -105857,7 +106491,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_073_33_3_2",
@@ -105875,7 +106510,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_073_33_3_3",
@@ -105893,7 +106529,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_073_33_3_4",
@@ -105911,7 +106548,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_073_33_4",
@@ -105941,7 +106579,8 @@
         "@id": "m3gim-vocab:press"
       },
       "rico:hasOrHadLanguage": "de",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_074",
@@ -106863,6 +107502,7 @@
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
       "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks",
       "rico:hasOrHadPart": [
         {
           "@id": "m3gim-data:NIM_134_1_1"
@@ -106918,7 +107558,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_1_2",
@@ -106936,7 +107577,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_1_3",
@@ -106954,7 +107596,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_1_4",
@@ -106972,7 +107615,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_1_5",
@@ -106990,7 +107634,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_1_6",
@@ -107008,7 +107653,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_1_7",
@@ -107026,7 +107672,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_1_8",
@@ -107044,7 +107691,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_1_9",
@@ -107062,7 +107710,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_1_10",
@@ -107080,7 +107729,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_1_11",
@@ -107098,7 +107748,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_1_12",
@@ -107116,7 +107767,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_2",
@@ -107134,7 +107786,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 4 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_3",
@@ -107260,7 +107913,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_3_3",
@@ -107278,7 +107932,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_3_4",
@@ -108081,7 +108736,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_3_6",
@@ -108099,7 +108755,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_3_7",
@@ -108117,7 +108774,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_3_8",
@@ -108135,7 +108793,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_3_9",
@@ -108153,7 +108812,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_3_10",
@@ -108171,7 +108831,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_3_11",
@@ -108189,7 +108850,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_3_12",
@@ -108207,7 +108869,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "6 Blatt, 12 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4",
@@ -108226,6 +108889,7 @@
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
       "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks",
       "rico:hasOrHadPart": [
         {
           "@id": "m3gim-data:NIM_134_4_1"
@@ -108377,7 +109041,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_2",
@@ -108395,7 +109060,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_3",
@@ -108908,7 +109574,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_5",
@@ -108926,7 +109593,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_6",
@@ -108944,7 +109612,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_7",
@@ -108962,7 +109631,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_8",
@@ -108980,7 +109650,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_9",
@@ -108998,7 +109669,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_10",
@@ -109016,7 +109688,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_11",
@@ -109034,7 +109707,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_12",
@@ -109052,7 +109726,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_13",
@@ -109070,7 +109745,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_14",
@@ -109088,7 +109764,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_15",
@@ -109106,7 +109783,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_16",
@@ -109124,7 +109802,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_17",
@@ -109142,7 +109821,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_18",
@@ -109160,7 +109840,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_19",
@@ -109178,7 +109859,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_20",
@@ -109196,7 +109878,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_21",
@@ -109214,7 +109897,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_22",
@@ -109232,7 +109916,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_23",
@@ -109250,7 +109935,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_24",
@@ -109268,7 +109954,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_25",
@@ -109286,7 +109973,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_26",
@@ -109304,7 +109992,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_27",
@@ -109322,7 +110011,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_28",
@@ -109340,7 +110030,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_29",
@@ -109418,6 +110109,18 @@
               }
             },
             {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Bühnenbildner",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 112
+              }
+            },
+            {
               "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
               "m3gim-ontology:sourceKind": "wikidata",
               "m3gim-ontology:sourceValue": "Q2172861",
@@ -109437,6 +110140,7 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Hartmann, Rudolf",
           "m3gim-ontology:recordedRole": "abgebildet",
+          "m3gim-ontology:indexNote": "Bühnenbildner",
           "@type": "rico:Person"
         },
         {
@@ -109472,7 +110176,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_31",
@@ -109508,7 +110213,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_33",
@@ -109544,7 +110250,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_35",
@@ -109580,7 +110287,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_37",
@@ -109598,7 +110306,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_38",
@@ -109616,7 +110325,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_39",
@@ -109634,7 +110344,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_40",
@@ -109652,7 +110363,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_41",
@@ -109670,7 +110382,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_42",
@@ -109688,7 +110401,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_43",
@@ -109706,7 +110420,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_4_44",
@@ -109724,7 +110439,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "22 Blatt, 44 Seiten",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_134_5",
@@ -110034,7 +110750,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_2",
@@ -110052,7 +110769,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_3",
@@ -110070,7 +110788,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_4",
@@ -110088,7 +110807,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_5",
@@ -110106,7 +110826,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_6",
@@ -110124,7 +110845,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_7",
@@ -110142,7 +110864,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_8",
@@ -110160,7 +110883,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_9",
@@ -110178,7 +110902,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_10",
@@ -110196,7 +110921,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_11",
@@ -110214,7 +110940,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_12",
@@ -110232,7 +110959,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_13",
@@ -110250,7 +110978,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_14",
@@ -110268,7 +110997,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_15",
@@ -110286,7 +111016,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_16",
@@ -110304,7 +111035,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_17",
@@ -110322,7 +111054,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_18",
@@ -110340,7 +111073,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_19",
@@ -110358,7 +111092,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_20",
@@ -110376,7 +111111,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_21",
@@ -110394,7 +111130,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_22",
@@ -110412,7 +111149,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_23",
@@ -110430,7 +111168,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_24",
@@ -111755,7 +112494,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_27",
@@ -111773,7 +112513,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_28",
@@ -111791,7 +112532,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_29",
@@ -111809,7 +112551,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_30",
@@ -111827,7 +112570,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_31",
@@ -111845,7 +112589,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_32",
@@ -111863,7 +112608,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_33",
@@ -111881,7 +112627,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_34",
@@ -111899,7 +112646,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_35",
@@ -111917,7 +112665,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_36",
@@ -111935,7 +112684,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_37",
@@ -111953,7 +112703,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_38",
@@ -111971,7 +112722,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_39",
@@ -111989,7 +112741,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_40",
@@ -112007,7 +112760,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_41",
@@ -112025,7 +112779,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_42",
@@ -112043,7 +112798,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_43",
@@ -112061,7 +112817,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_44",
@@ -112079,7 +112836,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_45",
@@ -112097,7 +112855,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_46",
@@ -112115,7 +112874,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_2_47",
@@ -112133,7 +112893,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13",
@@ -112152,6 +112913,7 @@
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "24 Blatt, 48 Seite",
       "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks",
       "rico:hasOrHadPart": [
         {
           "@id": "m3gim-data:NIM_135_13_1"
@@ -112315,7 +113077,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_2",
@@ -112333,7 +113096,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_3",
@@ -112351,7 +113115,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_4",
@@ -112369,7 +113134,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_5",
@@ -112387,7 +113153,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_6",
@@ -112405,7 +113172,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_7",
@@ -112423,7 +113191,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_8",
@@ -112441,7 +113210,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_9",
@@ -112459,7 +113229,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_10",
@@ -112477,7 +113248,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_11",
@@ -112495,7 +113267,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_12",
@@ -112513,7 +113286,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_13",
@@ -112531,7 +113305,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_14",
@@ -112549,7 +113324,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_15",
@@ -112567,7 +113343,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_16",
@@ -112585,7 +113362,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_17",
@@ -112603,7 +113381,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_18",
@@ -112621,7 +113400,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_19",
@@ -112639,7 +113419,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_20",
@@ -112657,7 +113438,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_21",
@@ -112675,7 +113457,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_22",
@@ -112693,7 +113476,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_23",
@@ -112711,7 +113495,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_24",
@@ -112729,7 +113514,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_25",
@@ -112747,7 +113533,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_26",
@@ -112765,7 +113552,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_27",
@@ -114215,7 +115003,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_30",
@@ -114233,7 +115022,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_31",
@@ -114251,7 +115041,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_32",
@@ -114269,7 +115060,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_33",
@@ -114287,7 +115079,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_34",
@@ -114305,7 +115098,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_35",
@@ -114323,7 +115117,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_36",
@@ -114341,7 +115136,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_37",
@@ -114359,7 +115155,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_38",
@@ -114377,7 +115174,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_39",
@@ -114395,7 +115193,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_40",
@@ -114413,7 +115212,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_41",
@@ -114431,7 +115231,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_42",
@@ -114449,7 +115250,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_43",
@@ -114467,7 +115269,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_44",
@@ -114485,7 +115288,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_45",
@@ -114503,7 +115307,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_46",
@@ -114521,7 +115326,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_47",
@@ -114539,7 +115345,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_13_48",
@@ -114557,7 +115364,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14",
@@ -114576,6 +115384,7 @@
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "28 Blatt, 48 Seiten",
       "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks",
       "rico:hasOrHadPart": [
         {
           "@id": "m3gim-data:NIM_135_14_1"
@@ -114739,7 +115548,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_2",
@@ -114757,7 +115567,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_3",
@@ -114775,7 +115586,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_4",
@@ -114793,7 +115605,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_5",
@@ -114811,7 +115624,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_6",
@@ -114829,7 +115643,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_7",
@@ -114847,7 +115662,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_8",
@@ -114865,7 +115681,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_9",
@@ -114883,7 +115700,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_10",
@@ -114901,7 +115719,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_11",
@@ -114919,7 +115738,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_12",
@@ -114937,7 +115757,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_13",
@@ -114955,7 +115776,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_14",
@@ -114973,7 +115795,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_15",
@@ -114991,7 +115814,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_16",
@@ -115009,7 +115833,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_17",
@@ -115027,7 +115852,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_18",
@@ -115045,7 +115871,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_19",
@@ -115063,7 +115890,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_20",
@@ -115081,7 +115909,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_21",
@@ -115099,7 +115928,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_22",
@@ -115117,7 +115947,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_23",
@@ -115135,7 +115966,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_24",
@@ -115153,7 +115985,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_25",
@@ -115171,7 +116004,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_26",
@@ -115189,7 +116023,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_27",
@@ -116436,7 +117271,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_30",
@@ -116454,7 +117290,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_31",
@@ -116472,7 +117309,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_32",
@@ -116490,7 +117328,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_33",
@@ -116508,7 +117347,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_34",
@@ -116526,7 +117366,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_35",
@@ -116544,7 +117385,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_36",
@@ -116562,7 +117404,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_37",
@@ -116580,7 +117423,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_38",
@@ -116598,7 +117442,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_39",
@@ -116616,7 +117461,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_40",
@@ -116634,7 +117480,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_41",
@@ -116652,7 +117499,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_42",
@@ -116670,7 +117518,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_43",
@@ -116688,7 +117537,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_44",
@@ -116706,7 +117556,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_45",
@@ -116724,7 +117575,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_46",
@@ -116742,7 +117594,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_47",
@@ -116760,7 +117613,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_14_48",
@@ -116778,7 +117632,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_135_20",
@@ -116795,7 +117650,8 @@
         "@id": "m3gim-vocab:chronicle"
       },
       "rico:hasOrHadLanguage": "de",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "aus Zeitmangel"
     },
     {
       "@id": "m3gim-data:NIM_136_collection",
@@ -118409,7 +119265,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_2",
@@ -118427,7 +119284,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_3",
@@ -118445,7 +119303,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_4",
@@ -118463,7 +119322,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_5",
@@ -118481,7 +119341,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_6",
@@ -118499,7 +119360,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_7",
@@ -118517,7 +119379,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_8",
@@ -118535,7 +119398,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_9",
@@ -118553,7 +119417,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_10",
@@ -118571,7 +119436,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_11",
@@ -118589,7 +119455,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_12",
@@ -118607,7 +119474,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_13",
@@ -118625,7 +119493,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_14",
@@ -118643,7 +119512,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_15",
@@ -118661,7 +119531,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_16",
@@ -118679,7 +119550,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_17",
@@ -118697,7 +119569,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_18",
@@ -118715,7 +119588,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_19",
@@ -118733,7 +119607,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_20",
@@ -118751,7 +119626,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_21",
@@ -118769,7 +119645,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_22",
@@ -118787,7 +119664,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_23",
@@ -118805,7 +119683,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_24",
@@ -119603,7 +120482,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_27",
@@ -119621,7 +120501,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_28",
@@ -119639,7 +120520,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_29",
@@ -119657,7 +120539,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_30",
@@ -119675,7 +120558,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_31",
@@ -119693,7 +120577,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_32",
@@ -119711,7 +120596,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_33",
@@ -119729,7 +120615,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_34",
@@ -119747,7 +120634,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_35",
@@ -119765,7 +120653,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_136_100_36",
@@ -119783,7 +120672,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung Malaniuks"
     },
     {
       "@id": "m3gim-data:NIM_137_collection",
@@ -122318,6 +123208,21 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Krauss, Clemens",
           "m3gim-ontology:recordedRole": "dirigent:in",
+          "m3gim-ontology:indexNote": "Dirigent",
+          "m3gim-ontology:propertySource": [
+            {
+              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+              "m3gim-ontology:sourceKind": "index",
+              "m3gim-ontology:sourceValue": "Dirigent",
+              "dcterms:source": {
+                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+              },
+              "m3gim-ontology:xlsxSource": {
+                "m3gim-ontology:xlsxSheet": "Personenindex",
+                "m3gim-ontology:xlsxRow": 173
+              }
+            }
+          ],
           "@type": "rico:Person"
         }
       ],
@@ -124641,21 +125546,6 @@
           "m3gim-ontology:recordedType": "person",
           "m3gim-ontology:recordedValue": "Zimmermann, Erika",
           "m3gim-ontology:recordedRole": "sänger:in",
-          "m3gim-ontology:indexNote": "sängerin",
-          "m3gim-ontology:propertySource": [
-            {
-              "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
-              "m3gim-ontology:sourceKind": "index",
-              "m3gim-ontology:sourceValue": "sängerin",
-              "dcterms:source": {
-                "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
-              },
-              "m3gim-ontology:xlsxSource": {
-                "m3gim-ontology:xlsxSheet": "Personenindex",
-                "m3gim-ontology:xlsxRow": 437
-              }
-            }
-          ],
           "@type": "rico:Person"
         },
         {
@@ -126042,7 +126932,8 @@
         "@id": "m3gim-vocab:press"
       },
       "rico:hasOrHadLanguage": "de",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "da irrelevant"
     },
     {
       "@id": "m3gim-data:NIM_137_20",
@@ -126061,7 +126952,7 @@
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 1 Seite",
       "m3gim-ontology:processingStatus": "zurueckgestellt",
-      "m3gim-ontology:processingNote": "IM erwähnt"
+      "m3gim-ontology:processingNote": "aus Zeitmangel (IM erwähnt)"
     },
     {
       "@id": "m3gim-data:NIM_139_collection",
@@ -127670,7 +128561,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_2",
@@ -128102,7 +128994,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_4",
@@ -128119,7 +129012,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_5",
@@ -128136,7 +129030,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_6",
@@ -128217,7 +129112,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_8",
@@ -128234,7 +129130,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_9",
@@ -128251,7 +129148,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_10",
@@ -128268,7 +129166,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_11",
@@ -128285,7 +129184,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_12",
@@ -128545,7 +129445,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_14",
@@ -129072,7 +129973,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_16",
@@ -129089,7 +129991,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_17",
@@ -129106,7 +130009,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_18",
@@ -129123,7 +130027,8 @@
       },
       "rico:hasOrHadLanguage": "en",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_19",
@@ -129140,7 +130045,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_20",
@@ -129157,7 +130063,8 @@
       },
       "rico:hasOrHadLanguage": "en",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_109_21",
@@ -129174,7 +130081,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "weil keine Erwähnung I.M."
     },
     {
       "@id": "m3gim-data:NIM_139_110",
@@ -129403,7 +130311,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "Duplikat"
     },
     {
       "@id": "m3gim-data:NIM_139_121",
@@ -129439,7 +130348,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "Duplikat"
     },
     {
       "@id": "m3gim-data:NIM_139_124",
@@ -129456,7 +130366,8 @@
       },
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "1 Blatt, 1 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "Duplikat"
     },
     {
       "@id": "m3gim-data:NIM_139_125",
@@ -132365,7 +133276,8 @@
         "m3gim-ontology:xlsxSheet": "Objekte",
         "m3gim-ontology:xlsxRow": 930
       },
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "unlesbar"
     },
     {
       "@id": "m3gim-data:NIM_139_131",
@@ -133508,7 +134420,8 @@
       },
       "rico:hasOrHadLanguage": "de",
       "rico:hasExtent": "1 Blatt, 2 Seite",
-      "m3gim-ontology:processingStatus": "zurueckgestellt"
+      "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung IMs"
     },
     {
       "@id": "m3gim-data:NIM_142_22",
@@ -133527,6 +134440,7 @@
       "rico:hasOrHadLanguage": "fr",
       "rico:hasExtent": "5 Blatt, 18 Seite",
       "m3gim-ontology:processingStatus": "zurueckgestellt",
+      "m3gim-ontology:processingNote": "keine Erwähnung IMs",
       "rico:hasOrHadPart": [
         {
           "@id": "m3gim-data:NIM_142_22_1"
@@ -197304,9 +198218,9 @@
       }
     }
   ],
-  "m3gim-ontology:exportDate": "2026-12-12T18:18:42.732278",
+  "m3gim-ontology:exportDate": "2026-12-29T21:45:42.750042",
   "m3gim-ontology:recordCount": 1007,
   "m3gim-ontology:recordSetCount": 19,
-  "m3gim-ontology:approvedManualMatches": 186,
+  "m3gim-ontology:approvedManualMatches": 181,
   "m3gim-ontology:lowConfidenceSkipped": 234
 }

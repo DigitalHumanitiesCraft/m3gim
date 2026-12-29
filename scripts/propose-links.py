@@ -49,8 +49,14 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() != "utf-8":
                                   errors="replace")
 
 BASE = Path(__file__).parent.parent
-SHEETS = BASE / "data" / "google-spreadsheet"
-REPORTS = BASE / "data" / "reports"
+sys.path.insert(0, str(BASE / "scripts"))
+from _common import (  # noqa: E402
+    REPORTS_DIR as REPORTS,
+    SHEETS_DIR as SHEETS,
+    link_record_key,
+    load_objekte,
+    publishable_signature,
+)
 
 # Spalten der Verknuepfungstabelle. Eine bestaetigte Zeile geht ohne Umbau
 # hinueber, deshalb ist die Reihenfolge festgehalten und getestet.
@@ -358,11 +364,11 @@ def load_indexes(kinds) -> dict:
 
 
 def load_records() -> pd.DataFrame:
-    df = pd.read_excel(SHEETS / "M3GIM-Objekte.xlsx")
-    df.columns = [str(c).lower().strip() for c in df.columns]
-    if "folio nr" in df.columns:
-        df = df.rename(columns={"folio nr": "folio"})
-    return df
+    """Object rows with a signature, from the authoritative CSV (E-152)."""
+    df = load_objekte(SHEETS).rename(columns={"folio nr": "folio"})
+    df = df[df["archivsignatur"].map(publishable_signature).notna()]
+    # Empty cells become "", otherwise a missing folio is proposed as "nan".
+    return df.fillna("")
 
 
 def object_id(signatur, folio) -> str:
@@ -387,22 +393,10 @@ def linked_objects() -> set:
     sys.path.insert(0, str(BASE / "scripts"))
     from transform import load_verknuepfungen  # noqa: WPS433
 
-    for name in ["M3GIM-Verknüpfungen.xlsx", "M3GIM-Verknuepfungen.xlsx"]:
-        path = SHEETS / name
-        if not path.exists():
-            continue
-        df = load_verknuepfungen(path)
-        out = set()
-        for _, row in df.iterrows():
-            sig = row.get("archivsignatur")
-            if pd.isna(sig) or not str(sig).strip():
-                continue
-            folio = row.get("folio") if "folio" in df.columns else None
-            if pd.notna(folio) and str(folio).strip().lower() == "folio":
-                folio = None
-            out.add(object_id(sig, folio if pd.notna(folio) else None))
-        return out
-    raise FileNotFoundError("Keine Verknuepfungstabelle gefunden")
+    df = load_verknuepfungen(SHEETS)
+    return {link_record_key(row["archivsignatur"], row.get("folio"))
+            for _, row in df.iterrows()
+            if publishable_signature(row["archivsignatur"]) is not None}
 
 
 def main() -> int:

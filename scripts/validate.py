@@ -1,6 +1,6 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
-MÂ³GIM Validierung â€” Step 2 der Pipeline.
+M³GIM Validierung — Step 2 der Pipeline.
 
 Prueft die Google Sheets Excel-Exporte und erzeugt einen Markdown-Report.
 Normalisiert Werte vor der Validierung (.lower().strip(), Datetime-Artefakte).
@@ -31,8 +31,12 @@ from _common import (
     resolve_record_key,
 )
 from transform import (
+    DOKUMENTTYP_TO_DFT,
     build_index_lookup,
+    index_id_conflicts,
+    is_supported_link_type,
     load_verknuepfungen,
+    normalize_dating,
     normalize_role,
     resolve_verknuepfungen_source,
 )
@@ -60,18 +64,13 @@ SIGNATUR_PATTERNS = {
 }
 
 # ---------------------------------------------------------------------------
-# Kontrollierte Vokabulare (Iteration 2 â€” erweitert)
+# Kontrollierte Vokabulare (Iteration 2 — erweitert)
 # ---------------------------------------------------------------------------
 
+# Document types and link types come from transform.py, so validation reports
+# exactly the values the pipeline cannot process.
 VOCAB = {
-    "dokumenttyp": [
-        "korrespondenz", "vertrag", "presse", "programm", "plakat",
-        "tontraeger", "autobiografie", "identitaetsdokument", "studienunterlagen",
-        "repertoire", "sammlung", "konzertprogramm", "tagebuch", "notizbuch",
-        "urkunde", "zeugnis", "lebenslauf", "widmung", "biographie", "notiz",
-        "photokopie", "quittung", "rezension", "typoskript", "visitenkarte",
-        "konvolut", "dokument", "noten", "sonstiges", "repertoireliste"
-    ],
+    "dokumenttyp": DOKUMENTTYP_TO_DFT.keys(),
     "bearbeitungsstand": [
         "vollständig", "vollstaendig", "in bearbeitung", "offen",
         "abgeschlossen", "begonnen", "zurueckgestellt", "zurückgestellt",
@@ -89,26 +88,12 @@ VOCAB = {
     "sprache": [
         "de", "uk", "en", "fr", "it", "ru", "pl", "es"
     ],
-    "verknuepfung_typ": [
-        "person", "ort", "institution", "ereignis", "werk", "rolle",
-        "datum", "detail", "ensemble", "ausgaben", "einnahmen", "summe"
-    ]
 }
 
 VALID_PROCESSING_STATUSES = frozenset(
     normalize_bearbeitungsstand(value)
     for value in VOCAB["bearbeitungsstand"]
 )
-
-# Komposit-Typen die als gueltig akzeptiert werden
-KOMPOSIT_TYPEN = [
-    "ort,datum", "ort, datum",
-    "ausgaben,waehrung", "ausgaben, waehrung", "ausgaben, währung",
-    "einnahmen,waehrung", "einnahmen, waehrung", "einnahmen, währung",
-    "summe,waehrung", "summe, waehrung", "summe, währung",
-    "ereignis,ort,datum", "ereignis, ort, datum",
-    "ausgaben,währung", "einnahmen,währung", "summe,währung"
-]
 
 # ---------------------------------------------------------------------------
 # Header-Shift-Korrekturen kommen aus _common.py (INDEX_HEADER_SHIFTS).
@@ -148,7 +133,7 @@ def clean_date(value) -> str | None:
     if pd.isna(value):
         return None
     s = str(value).strip()
-    # Excel-Datetime-Artefakt: "1958-04-18 00:00:00" â†’ "1958-04-18"
+    # Excel-Datetime-Artefakt: "1958-04-18 00:00:00" → "1958-04-18"
     s = re.sub(r'\s+00:00:00$', '', s)
     if s == "":
         return None
@@ -200,14 +185,6 @@ def validate_vocab(value: str, vocab_name: str) -> bool:
     if value is None:
         return True
     return value in VOCAB.get(vocab_name, [])
-
-
-def is_komposit_typ(value: str) -> bool:
-    """Prueft ob ein Typ ein gueltiger Komposit-Typ ist"""
-    if value is None:
-        return False
-    normalized = value.replace(" ", "")
-    return normalized in [k.replace(" ", "") for k in KOMPOSIT_TYPEN] or value in KOMPOSIT_TYPEN
 
 
 def is_empty_row(row: pd.Series, key_fields: list) -> bool:
@@ -349,7 +326,7 @@ def validate_verknuepfungen_source(df: pd.DataFrame,
                     ))
                 elif (
                     not _SOURCE_DATE_OK.match(candidate)
-                    or not validate_date(candidate)
+                    or not validate_date(normalize_dating(candidate))
                 ):
                     issues.append(ValidationIssue(
                         level="ERROR", code="E010", table="Verknuepfungen",
@@ -418,6 +395,20 @@ def validate_verknuepfungen_source(df: pd.DataFrame,
     return issues
 
 
+def validate_index_ids(name: str, df: pd.DataFrame) -> list[ValidationIssue]:
+    """Meldet Kennungen, die ein Index an verschiedene Namen vergibt."""
+    return [
+        ValidationIssue(
+            level="WARNING", code="W016", table=name, row=rows[0][0], sheet=name,
+            field="m3gim_id", value=raw_id,
+            message=("Kennung steht fuer verschiedene Namen und begruendet keine "
+                     "Identitaet: "
+                     + ", ".join(f"{entry} (Zeile {line})" for line, entry in rows)),
+        )
+        for raw_id, rows in sorted(index_id_conflicts(df).items())
+    ]
+
+
 def validate_index_identities(name: str, lookup: dict) -> list[ValidationIssue]:
     """Meldet die Befunde der Index-Verdichtung (data.md § Identity and precedence in the index tables).
 
@@ -434,7 +425,7 @@ def validate_index_identities(name: str, lookup: dict) -> list[ValidationIssue]:
                 level="WARNING", code="W013", table=name, row=0, sheet=name,
                 field=", ".join(sorted(fields)), value=entry.get("name", key),
                 message=("Mehrfach erfasste Identitaet mit verschiedenen Werten; "
-                         f"der erste gewinnt: {fields}"),
+                         f"keiner wird uebernommen: {fields}"),
             ))
         if entry.get("name_collision"):
             issues.append(ValidationIssue(
@@ -462,7 +453,7 @@ def validate_objekte(df: pd.DataFrame) -> list[ValidationIssue]:
     """Validiert die Objekttabelle"""
     issues = []
 
-    # Eindeutigkeit Signaturen â€” Konvolute duerfen gleiche archivsignatur haben
+    # Eindeutigkeit Signaturen — Konvolute duerfen gleiche archivsignatur haben
     # (unterschieden durch Folio-Spalte). Nur echte Duplikate (gleiche Signatur
     # UND gleiche Folio) sind Fehler.
     # Nachzug aus transform.py (E-95/E-152): nicht-textuelle Kopfzellen
@@ -646,7 +637,7 @@ def validate_verknuepfungen(df: pd.DataFrame, valid_record_keys: set,
         # Typ-Vokabular (nach Normalisierung)
         typ = normalize_str(row.get('typ'))
         if typ is not None:
-            if not validate_vocab(typ, 'verknuepfung_typ') and not is_komposit_typ(typ):
+            if not is_supported_link_type(typ):
                 issues.append(ValidationIssue(
                     level="ERROR", code="E004", table="Verknuepfungen", row=excel_row, sheet=sheet,
                     field="typ", value=str(row.get('typ')),
@@ -750,18 +741,6 @@ def generate_report(issues: list[ValidationIssue], stats: dict) -> str:
         f"{len([i for i in warnings if i.table not in {'Objekte', 'Verknuepfungen'}])} |"
     )
 
-    if errors:
-        lines.append("")
-        lines.append("## Blocker (Fehler)")
-        lines.append("")
-        for issue in errors:
-            lines.append(
-                f"- **{issue.code} {issue.table}"
-                + (f" [{issue.sheet}]" if issue.sheet else "")
-                + f" Zeile {issue.row}:** "
-                f"{issue.field} = `{issue.value}` -> {issue.message}"
-            )
-
     lines.append("")
     lines.append("## Warnungen nach Kategorie")
     lines.append("")
@@ -809,7 +788,7 @@ def generate_report(issues: list[ValidationIssue], stats: dict) -> str:
 def main():
     """Hauptfunktion"""
     print("=" * 60)
-    print("MÂ³GIM Validierung (Iteration 2)")
+    print("M³GIM Validierung (Iteration 2)")
     print("=" * 60)
 
     all_issues = []
@@ -881,6 +860,7 @@ def main():
         all_issues.extend(
             validate_index_identities(canonical, build_index_lookup(index_df))
         )
+        all_issues.extend(validate_index_ids(canonical, index_df))
 
     # Report generieren
     report = generate_report(all_issues, stats)

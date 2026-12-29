@@ -38,11 +38,11 @@ def main():
     print('=' * 50)
     print(f'Input: {INPUT_FILE}')
 
-    # Only the default output is published; a staging run writes to a temp
-    # directory and must not overwrite the frontend data source.
-    default_output = PROJECT_ROOT / 'data' / 'output'
-    if _OUTPUT_BASE.resolve() != default_output.resolve():
-        print(f'\nSkip copy to docs/data/ (non-default output: {_OUTPUT_BASE})')
+    # Only the default output is published; a staging run redirects the output
+    # directory or the file itself and must not overwrite the frontend data.
+    default_input = PROJECT_ROOT / 'data' / 'output' / 'm3gim.jsonld'
+    if INPUT_FILE.resolve() != default_input.resolve():
+        print(f'\nSkip copy to docs/data/ (non-default input: {INPUT_FILE})')
         return 0
 
     docs_data = PROJECT_ROOT / 'docs' / 'data'

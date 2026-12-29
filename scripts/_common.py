@@ -325,23 +325,36 @@ def normalize_bearbeitungsstand(value) -> str | None:
     return bs
 
 
+_STATUS_WITH_ADDITION = re.compile(
+    r"^(?:vollst(?:ä|ae)ndig|abgeschlossen|erledigt|begonnen|in bearbeitung|offen"
+    r"|zur(?:ü|ue)ckgestellt)\b[\s,;:]*(?P<note>.*)$",
+    re.IGNORECASE | re.DOTALL,
+)
+_BRACKETED = re.compile(r"\(([^)]+)\)")
+
+
 def extract_bearbeitungsnotiz(value) -> str | None:
     """Extract the free-text addition of the Bearbeitungsstand as a note (E-102).
 
-    The canonical status (``normalize_bearbeitungsstand``) discards the
-    parenthetical addition; here it is lifted out as ``m3gim-ontology:processingNote``,
-    e.g. "Erledigt (Ira Malaniuk betreffend. Rest zurueckgestellt)" →
-    "Ira Malaniuk betreffend. Rest zurueckgestellt". Returns None when there is
-    no parenthetical addition.
+    The canonical status (``normalize_bearbeitungsstand``) discards everything
+    behind the status word; here it is lifted out verbatim as
+    ``m3gim-ontology:processingNote``. The source writes the reason in brackets,
+    after a comma or directly behind the status, e.g. "Zurückgestellt, keine
+    Erwähnung Malaniuks" → "keine Erwähnung Malaniuks". Brackets around the
+    whole addition are dropped. Behind an unknown status only a bracketed
+    addition is recognisable. Returns None when there is no addition.
     """
     if value is None or value != value:  # None or NaN
         return None
-    s = str(value).strip()
-    m = re.search(r"\(([^)]+)\)", s)
-    if not m:
-        return None
-    notiz = m.group(1).strip()
-    return notiz or None
+    text = str(value).strip()
+    if status := _STATUS_WITH_ADDITION.match(text):
+        text = status.group("note").strip()
+        bracketed = _BRACKETED.fullmatch(text)
+        note = bracketed.group(1) if bracketed else text
+    else:
+        bracketed = _BRACKETED.search(text)
+        note = bracketed.group(1) if bracketed else ""
+    return note.strip() or None
 
 
 def is_approved_match(match_entry: dict) -> bool:
@@ -398,12 +411,13 @@ def strip_zero_date_padding(value):
     Wikidata serialises every time value at full width and carries the real
     granularity in a separate `precision` field, so a year-only date arrives as
     1841-00-00, which is no date under ISO 8601. Cutting the trailing zero
-    groups restores the attested precision (E-132). Values without padding and
-    non-string values pass through unchanged.
+    groups restores the attested precision (E-132). A leading minus marks a year
+    before Christ and stays. Values without padding and non-string values pass
+    through unchanged.
     """
     if not isinstance(value, str):
         return value
-    if not re.fullmatch(r"\d{4}(-\d{2}){1,2}", value):
+    if not re.fullmatch(r"-?\d{4}(-\d{2}){1,2}", value):
         return value
     return re.sub(r"(-00)+$", "", value)
 
