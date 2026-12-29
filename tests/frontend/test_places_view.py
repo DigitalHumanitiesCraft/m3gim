@@ -1,7 +1,9 @@
 """Source interpretation and navigation in the place evidence view."""
 from urllib.parse import parse_qs
 
+import _graph_counts as counts
 import pytest
+from _graph_counts import documents_text
 from playwright.sync_api import expect
 
 pytestmark = pytest.mark.frontend
@@ -33,19 +35,9 @@ def test_selection_preserves_cut_and_exposes_complete_evidence(frontend_server, 
     assert names.count() == count
     expect(detail.locator(".places-evidence")).to_have_count(0)
     detail.get_by_role("button", name="Quellen ansehen", exact=True).click()
-    expected = page.evaluate("""async () => {
-        const {buildOccurrences} = await import('./js/views/karte-data.js');
-        const {cityOf} = await import('./js/utils/format.js');
-        return buildOccurrences(window.m3gim.store).filter(o => cityOf(o.place).toLowerCase() === 'bayreuth').length;
-    }""")
-    expected_documents = page.evaluate("""async () => {
-        const {buildOccurrences} = await import('./js/views/karte-data.js');
-        const {cityOf} = await import('./js/utils/format.js');
-        return new Set(buildOccurrences(window.m3gim.store)
-          .filter(o => cityOf(o.place).toLowerCase() === 'bayreuth').map(o => o.recordId)).size;
-    }""")
-    expect(detail.locator(".places-source-document")).to_have_count(expected_documents)
-    expect(detail.locator(".places-evidence")).to_have_count(expected)
+    expect(detail.locator(".places-source-document")).to_have_count(
+        len(counts.documents_in('Bayreuth')))
+    expect(detail.locator(".places-evidence")).to_have_count(len(counts.places_in('Bayreuth')))
     box = detail.bounding_box()
     assert 0 <= box['x'] and box['x'] + box['width'] <= width + 1
     assert box['y'] >= 0 and box['y'] + box['height'] <= 1000
@@ -63,6 +55,24 @@ def test_selection_preserves_cut_and_exposes_complete_evidence(frontend_server, 
     page.get_by_role("button", name="Karte ausblenden").click()
     expect(page.locator(".mob-map")).to_be_hidden()
     assert names.count() == count
+
+
+def test_map_draws_cities_in_their_geographic_direction(frontend_server, browser_context):
+    page = browser_context.new_page()
+    page.set_viewport_size({"width": 1280, "height": 800})
+    page.goto(frontend_server + "#karte", wait_until="networkidle")
+    page.locator(".mob-node").first.wait_for()
+    drawn = page.evaluate("""() => Object.fromEntries(
+      [...document.querySelectorAll('.mob-node')].map(node => {
+        const box = node.querySelector('.mob-node__dot').getBoundingClientRect();
+        return [node.__data__.city, [box.x + box.width / 2, box.y + box.height / 2]];
+      }))""")
+    (koeln_x, koeln_y), (muenchen_x, muenchen_y) = drawn['Köln'], drawn['München']
+    # Screen x grows eastwards and y southwards; the margin excludes a tie.
+    assert koeln_x + 5 < muenchen_x, 'Köln liegt westlich von München'
+    assert muenchen_x + 5 < drawn['Wien'][0], 'München liegt westlich von Wien'
+    assert koeln_y + 5 < muenchen_y, 'Köln liegt nördlich von München'
+    page.close()
 
 
 def test_wuppertal_keeps_document_and_place_dates_separate(frontend_server, browser_context):
@@ -136,7 +146,7 @@ def test_narrow_view_starts_with_collapsed_reachable_navigator(frontend_server, 
     expect(page.locator('.places-navigator')).to_be_hidden()
     navigator = open_navigator(page)
     assert navigator.bounding_box()['width'] <= 280
-    expect(page.locator('.places-name')).to_have_count(91)
+    expect(page.locator('.places-name')).to_have_count(len(counts.CITIES))
 
 
 @pytest.mark.parametrize('width', [390, 800, 1440, 2048])
@@ -216,14 +226,18 @@ def test_vienna_selection_centres_after_detail_and_keeps_zoom(frontend_server, b
 
 
 def test_place_detail_names_coverage_roles_and_document_co_mentions(frontend_server, browser_context):
+    zurich = counts.places_in('Zürich')
+    dated = sum(place.own_date for place in zurich)
+    documents = documents_text(len(counts.documents_in('Zürich')))
     page = browser_context.new_page()
     page.goto(frontend_server + '#karte', wait_until='networkidle')
     open_navigator(page)
     page.get_by_role('button', name='Belege zu Zürich', exact=True).click()
     detail = page.locator('.places-detail')
-    expect(page.locator('.selection-detail__subtitle')).to_have_text('42 Dokumente · 63 Ortsbelege')
-    expect(detail.locator('.places-overview__coverage')).to_have_text('6 Ortsbelege mit eigenem Datum')
-    expect(detail.locator('.places-role-button')).to_have_count(10)
+    expect(page.locator('.selection-detail__subtitle')).to_have_text(f'{documents} · {len(zurich)} Ortsbelege')
+    expect(detail.locator('.places-overview__coverage')).to_have_text(f'{dated} Ortsbelege mit eigenem Datum')
+    expect(detail.locator('.places-role-button')).to_have_count(
+        len({place.role for place in zurich}))
     expect(detail.locator('.places-role-button').nth(0)).to_be_visible()
     expect(detail.locator('.places-role-button').nth(3)).to_be_hidden()
     expect(detail.locator('.places-evidence')).to_have_count(0)
@@ -251,7 +265,7 @@ def test_common_search_opens_typed_place_without_changing_cut(frontend_server, b
     before = page.url
     search = page.get_by_role('combobox', name='Suche', exact=True)
     search.fill('Zürich')
-    expect(page.get_by_role('option', name='Nach Ort Zürich filtern, 42 Dokumente', exact=True)).to_be_visible()
+    expect(page.get_by_role('option', name=f"Nach Ort Zürich filtern, {documents_text(len(counts.documents_in('Zürich')))}", exact=True)).to_be_visible()
     search.press('ArrowDown')
     page.get_by_role('button', name='Ort auf der Karte öffnen', exact=True).click()
     expect(page.locator('.selection-detail__title')).to_have_text('Zürich')
@@ -271,13 +285,8 @@ def test_bound_place_query_marks_witnesses_and_keeps_document_context(frontend_s
     }))""")
     open_navigator(page)
     page.get_by_role('button', name='Belege zu Zürich', exact=True).click()
-    expected = page.evaluate("""async () => {
-      const {recordsFor} = await import('./js/data/records-for.js');
-      const {getFilter} = await import('./js/ui/filter-state.js');
-      return recordsFor(window.m3gim.store, getFilter()).witnesses
-        .filter(item => item.dimension === 'ort').length;
-    }""")
-    assert expected == 13
+    expected = sum(place.role == 'm3gim-vocab:receiving' for place in counts.places_in('Zürich'))
+    assert expected > 0
     page.get_by_role('button', name='Quellen ansehen', exact=True).click()
     detail = page.locator('.places-detail')
     expect(detail.locator('.places-match')).to_have_count(expected)
@@ -324,4 +333,5 @@ def test_typed_entity_navigation_binds_an_existing_role(frontend_server, browser
         'entities': ['Malaniuk, Ira'],
         'roles': ['m3gim-vocab:contractingParty'],
     }
-    assert result['count'] == 9
+    assert result['count'] == len(counts.documents_with_agent_role(
+        'Malaniuk, Ira', 'm3gim-vocab:contractingParty'))

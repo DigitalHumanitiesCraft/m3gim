@@ -4,6 +4,9 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { storeFromShipped } from './_shipped.mjs';
+import {
+  documentsContaining, documentsIn, documentsNaming, documentsWithPlaceRole, places,
+} from './_graph-counts.mjs';
 import { recordsFor, facetCounts, linkGroups } from '../../docs/js/data/records-for.js';
 import {
   PREDICATE_TYPES, normalizePredicates, predicateKey,
@@ -60,8 +63,10 @@ describe('kanonische Prädikate und URL', () => {
 describe('reale Quellmengen', () => {
   test('Zürich trennt Freitext, Entität und gebundene Ortsrolle', async () => {
     const store = await storeFromShipped();
-    assert.equal(recordsFor(store, { search: 'Zürich' }).ids.size, 45);
-    assert.equal(recordsFor(store, { ort: ['Zürich'] }).ids.size, 42);
+    const receiving = documentsIn('Zürich', 'm3gim-vocab:receiving');
+    assert.ok(receiving.size > 0);
+    assert.deepEqual(recordsFor(store, { search: 'Zürich' }).ids, documentsContaining('Zürich'));
+    assert.deepEqual(recordsFor(store, { ort: ['Zürich'] }).ids, documentsIn('Zürich'));
 
     const coMention = recordsFor(store, {
       ort: ['Zürich'],
@@ -73,10 +78,12 @@ describe('reale Quellmengen', () => {
     const boundReceiving = recordsFor(store, { predicates: [entityRole(
       'ort', ['Zürich'], ['m3gim-vocab:receiving'],
     )] });
-    assert.equal(coMention.ids.size, 2, 'Dokument-Co-Mention bleibt ihre alte Bedeutung');
-    assert.equal(boundPerformance.ids.size, 0, 'kein Quellstatement bindet beide Werte');
-    assert.equal(boundReceiving.ids.size, 13);
-    assert.equal(new Set(boundReceiving.witnesses.map(item => item.recordId)).size, 13);
+    assert.deepEqual(coMention.ids, documentsIn('Zürich')
+      .intersection(documentsWithPlaceRole('m3gim-vocab:performancePlace')), 'Dokument-Co-Mention bleibt ihre alte Bedeutung');
+    assert.deepEqual(boundPerformance.ids, documentsIn('Zürich', 'm3gim-vocab:performancePlace'));
+    assert.ok(boundPerformance.ids.size < coMention.ids.size, 'die Bindung verlangt beide Werte an einer Zeile');
+    assert.deepEqual(boundReceiving.ids, receiving);
+    assert.deepEqual(new Set(boundReceiving.witnesses.map(item => item.recordId)), receiving);
   });
 
   test('eine exakte Dokumentauswahl schneidet auf stabile Record-IDs', async () => {
@@ -93,13 +100,16 @@ describe('reale Quellmengen', () => {
   test('Mengenprädikat bildet AND und Exklusion über denselben Facettenindizes', async () => {
     const store = await storeFromShipped();
     const values = ['person', 'institution', 'werk'];
-    assert.equal(recordsFor(store, { verknuepfung: values }).ids.size, 184);
+    const [person, institution, work] = ['rico:Person', 'rico:CorporateBody',
+      'm3gim-ontology:MusicalWork'].map(documentsNaming);
+    assert.deepEqual(recordsFor(store, { verknuepfung: values }).ids,
+      person.union(institution).union(work));
     const intersection = recordsFor(store, { predicates: [{
       type: PREDICATE_TYPES.SET_MEMBERSHIP,
       include: values.map(value => ({ facet: 'verknuepfung', value })),
       exclude: [],
     }] });
-    assert.equal(intersection.ids.size, 106);
+    assert.deepEqual(intersection.ids, person.intersection(institution).intersection(work));
 
     const withoutWork = recordsFor(store, { predicates: [{
       type: PREDICATE_TYPES.SET_MEMBERSHIP,
@@ -116,11 +126,12 @@ describe('reale Quellmengen', () => {
     const bound = { predicates: [entityRole(
       'ort', ['Zürich'], ['m3gim-vocab:receiving'],
     )] };
-    assert.equal(facetCounts(store, bound, 'ort', ['Zürich']).get('Zürich'), 13);
+    const receiving = documentsIn('Zürich', 'm3gim-vocab:receiving').size;
+    assert.equal(facetCounts(store, bound, 'ort', ['Zürich']).get('Zürich'), receiving);
     const roleCounts = facetCounts(store, bound, 'verknuepfung', [
       'ort:m3gim-vocab:receiving', 'ort:m3gim-vocab:performancePlace',
     ]);
-    assert.equal(roleCounts.get('ort:m3gim-vocab:receiving'), 13);
+    assert.equal(roleCounts.get('ort:m3gim-vocab:receiving'), receiving);
     assert.equal(roleCounts.get('ort:m3gim-vocab:performancePlace'), 0);
 
     const combined = { predicates: [{
@@ -143,9 +154,9 @@ describe('reale Quellmengen', () => {
   test('Ortsquelle bewahrt alle aktuell serialisierten Statements', async () => {
     const store = await storeFromShipped();
     const statements = buildOccurrences(store);
-    assert.equal(statements.length, 628);
-    assert.equal(store.locations.size, 102);
-    assert.equal(groupPlaces(statements).length, 91);
+    assert.equal(statements.length, places.length);
+    assert.equal(store.locations.size, new Set(places.map(place => place.name)).size);
+    assert.equal(groupPlaces(statements).length, new Set(places.map(place => place.city)).size);
   });
 
   test('das Rollenregister umfasst jede Quellenfamilie und fehlende Rollen explizit', async () => {

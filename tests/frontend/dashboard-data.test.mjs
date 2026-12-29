@@ -7,6 +7,7 @@ import {
 } from '../../docs/js/views/statistik-data.js';
 
 import { storeFromShipped } from './_shipped.mjs';
+import { documentsIn, places as sourcePlaces, placesIn } from './_graph-counts.mjs';
 import { baseRecords } from '../../docs/js/data/records-for.js';
 import { buildOccurrences, groupPlaces } from '../../docs/js/data/place-evidence.js';
 
@@ -24,9 +25,10 @@ test('Zürich place evidence distinguishes mentions from performance places', as
   const ids = new Set(baseRecords(store).map(record => record['@id']));
   const model = aggregatePlaceSankey(store, ids, buildOccurrences(store));
   const paths = model.paths.filter(path => path.place.label === 'Zürich');
-  assert.equal(paths.length, 63);
-  assert.equal(new Set(paths.map(path => path.recordId)).size, 42);
-  assert.equal(paths.filter(path => path.witness.roleLabel === 'erwähnt').length, 7);
+  assert.equal(paths.length, placesIn('Zürich').length);
+  assert.deepEqual(new Set(paths.map(path => path.recordId)), documentsIn('Zürich'));
+  assert.equal(paths.filter(path => path.witness.roleLabel === 'erwähnt').length,
+    placesIn('Zürich').filter(place => place.role === 'm3gim-vocab:mentioned').length);
   assert.ok(paths.every(path => path.witness.roleLabel === path.role.label));
   assert.ok(paths.every(path => path.role.key !== 'm3gim-vocab:performancePlace'));
   assert.ok(model.paths.some(path => path.role.key === 'm3gim-vocab:performancePlace'));
@@ -40,7 +42,7 @@ test('place comparisons retain every source row and share map groups', async () 
   const model = aggregatePlaceSankey(store, ids, places);
   const comparison = aggregateComparison(store, ids, { recordIds: [...ids] }, 'place', 'count',
     { placeStatements: places });
-  assert.equal(model.statementCount, 628);
+  assert.equal(model.statementCount, sourcePlaces.length);
   assert.equal(model.stages[2].nodes.length, groups.length);
   for (const group of groups) {
     const node = model.stages[2].nodes.find(item => item.label === group.city);
@@ -49,7 +51,7 @@ test('place comparisons retain every source row and share map groups', async () 
     assert.equal(comparison.rows.find(row => row.label === group.city).idsB.length, group.records.size);
   }
   const b = model.stages[2].nodes.find(item => item.label === 'Bayreuth');
-  assert.equal(b.count, 64);
+  assert.equal(b.count, placesIn('Bayreuth').length);
   assert.ok(b.sourceRefs.some(ref => ref.sheet === 'Box 1' && ref.row === 3569));
   assert.equal(model.paths.filter(path => path.place.label === 'Bayeuth').length, 1);
 });

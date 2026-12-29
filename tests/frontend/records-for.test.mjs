@@ -30,6 +30,7 @@ import {
   recordsFor, facetInventory, yearBounds, yearOf, baseRecords, FACET_KEYS,
 } from '../../docs/js/data/records-for.js';
 import { storeFromShipped } from './_shipped.mjs';
+import { documents, documentsContaining } from './_graph-counts.mjs';
 
 // --- Miniatur-Store -------------------------------------------------------
 
@@ -338,7 +339,7 @@ describe('facetInventory', () => {
 describe('recordsFor am ausgelieferten Datensatz', () => {
   test('die gemeinsame Signatursuche liefert den bekannten Dokument-Cut', async () => {
     const store = await storeFromShipped();
-    assert.equal(recordsFor(store, { search: 'nim_004' }).ids.size, 32);
+    assert.deepEqual(recordsFor(store, { search: 'nim_004' }).ids, documentsContaining('nim_004'));
   });
 
   test('die Basis ist genau die Menge der verknuepften Objekte', async () => {
@@ -361,7 +362,7 @@ describe('recordsFor am ausgelieferten Datensatz', () => {
       'Der reine Finanzbeleg faellt als vermeintlich unerschlossen aus der Basis');
     assert.ok(recordsFor(store, {}).ids.has(id),
       'Der reine Finanzbeleg fehlt in der gemeinsamen Treffermenge');
-    assert.equal(baseRecords(store).length, 188,
+    assert.equal(baseRecords(store).length, documents.length,
       'Frontendbasis umfasst alle inhaltlich belegten Quellenangaben');
   });
 

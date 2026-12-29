@@ -10,6 +10,7 @@ import pytest
 
 pytest.importorskip("playwright")
 
+import _graph_counts as counts
 
 IDS = ["m3gim-data:NIM_069", "m3gim-data:NIM_004_24"]
 
@@ -211,6 +212,6 @@ def test_map_occurrences_never_escape_shared_document_cut(frontend_server, page)
           return { cut: [...cut], drawn, outside: drawn.filter(id => !cut.has(id)) };
         }"""
     )
-    assert len(verdict["cut"]) == 32
+    assert set(verdict["cut"]) == counts.documents_containing("nim_004")
     assert verdict["drawn"]
     assert verdict["outside"] == []

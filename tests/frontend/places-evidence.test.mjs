@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { storeFromShipped } from './_shipped.mjs';
+import { recordsFor } from '../../docs/js/data/records-for.js';
+import { hasGeo } from '../../docs/js/data/place-evidence.js';
 import { buildOccurrences, groupPlaces } from '../../docs/js/views/karte-data.js';
 import { extractXlsxSource } from '../../docs/js/utils/provenance.js';
 import { ensureArray, roleIdOf, roleToken } from '../../docs/js/utils/format.js';
@@ -30,6 +32,32 @@ test('every shipped source row survives and mirrored paths count once', async ()
   assert.equal(warsaw.length, 1);
   assert.deepEqual(warsaw[0].sources, ['loc', 'ste']);
   assert.equal(warsaw[0].xlsxSource.row, 903);
+});
+
+test('T2: the Lisbon guest performance is found by its own source row and date', async () => {
+  const store = await storeFromShipped();
+  const id = 'm3gim-data:NIM_007_4';
+  const { ids, witnesses } = recordsFor(store, { predicates: [{ type: 'entity-role', family: 'ort',
+    entities: ['Lissabon'], roles: ['m3gim-vocab:guestPerformance'] }] });
+  assert.ok(ids.has(id));
+  // The document names Lisbon in further roles; only the guest performance counts here.
+  assert.deepEqual(witnesses.filter(item => item.recordId === id)
+    .map(item => [item.sourceRef.sheet, item.sourceRef.row]), [['Box 1', 2982]]);
+  const row = buildOccurrences(store).find(o => o.recordId === id && o.xlsxSource?.row === 2982);
+  assert.deepEqual([row.place, row.roleLabel, row.date, row.documentDate, hasGeo(row)],
+    ['Lissabon', 'gastspiel', '1954', '1953-09-29', true]);
+});
+
+test('T3: Belgrade stands as a place without a recorded country or map point', async () => {
+  const store = await storeFromShipped();
+  const id = 'm3gim-data:NIM_073_33_1_3';
+  const { ids, witnesses } = recordsFor(store, { land: ['__missing__'] });
+  assert.ok(ids.has(id));
+  assert.ok(witnesses.some(item => item.recordId === id
+    && item.sourceRef.sheet === 'Box 4' && item.sourceRef.row === 341));
+  const [row, ...more] = buildOccurrences(store).filter(o => o.recordId === id && o.place === 'Belgrad');
+  assert.deepEqual([row.xlsxSource.sheet, row.xlsxSource.row, row.roleLabel, hasGeo(row), more.length],
+    ['Box 4', 341, 'erwähnt', false, 0]);
 });
 
 test('a Wuppertal performance-place reference retains its separate dating contexts', async () => {
