@@ -20,10 +20,6 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 JSONLD_PATH = REPO_ROOT / "docs" / "data" / "m3gim.jsonld"
 
-# Floor from the current dataset (77 distinct role IRIs on 2026-09-05); it keeps
-# the test from passing on an empty or truncated graph.
-MIN_ROLES_IN_USE = 70
-
 
 def _graph() -> list:
     with open(JSONLD_PATH, encoding="utf-8") as f:
@@ -52,10 +48,8 @@ def _roles_in_use(graph: list) -> Counter:
 def test_every_used_role_has_a_labelled_concept():
     graph = _graph()
     used = _roles_in_use(graph)
-    assert len(used) >= MIN_ROLES_IN_USE, (
-        f"Nur {len(used)} verschiedene Rollen-IRIs im Datensatz, erwartet "
-        f"mindestens {MIN_ROLES_IN_USE} — Graph unvollstaendig?"
-    )
+    # That no recorded role is lost is checked in test_75_displayed_values.
+    assert used, "Keine Rollen-IRI im Datensatz"
 
     labelled = {
         n["@id"] for n in graph

@@ -19,7 +19,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
 
-from _helpers import ensure_list, relation_parties
+from _helpers import ensure_list
 
 DFT_PREFIX = "m3gim-vocab:"
 
@@ -44,10 +44,12 @@ def _row(**cols) -> pd.Series:
 # Rule 1 — suppress meaningless self-relations
 # ---------------------------------------------------------------------------
 
-def test_no_self_referential_agent_relations_and_roles_kept(records):
-    """No m3gim-ontology:hasAgentRelation points from the fonds creator to herself, and the
-    anchor records still carry her as m3gim-ontology:hasAssociatedAgent — the
-    suppression must not drop the role assignment."""
+def test_fonds_creator_keeps_her_role(records):
+    """The anchor records still carry the fonds creator as an agent.
+
+    Suppressing the relation to herself must not drop the role assignment. That
+    no relation at all is derived is checked in test_06_frontend_contract.
+    """
     by_ident = {r.get("rico:identifier"): r for r in records}
 
     for ident in SELF_RELATION_ANCHORS:
@@ -61,27 +63,6 @@ def test_no_self_referential_agent_relations_and_roles_kept(records):
             f"{ident}: Malaniuk nicht mehr als m3gim-ontology:hasAssociatedAgent — "
             f"die Rollenzuordnung darf durch die Unterdrueckung nicht verloren gehen"
         )
-
-    offenders = []
-    for r in records:
-        for rel in ensure_list(r.get("m3gim-ontology:hasAgentRelation")):
-            if not isinstance(rel, dict):
-                continue
-            # Beide Formen pruefen: gerichtet ueber hasSubject/hasObject,
-            # symmetrisch ueber die beiden hasSubjectObject-Seiten (E-149).
-            parties = relation_parties(rel)
-            if len(parties) != 2:
-                continue
-            subj, obj = parties
-            same_id = subj.get("@id") and subj.get("@id") == obj.get("@id")
-            same_name = not obj.get("@id") and subj.get("name") == obj.get("name")
-            if same_id or same_name:
-                offenders.append((r.get("rico:identifier"), rel.get("@type")))
-    assert not offenders, (
-        f"{len(offenders)} selbstbezuegliche AgRelOn-Relationen im Export "
-        f"(Aussage der Form 'Malaniuk korrespondierte mit Malaniuk'): "
-        f"{offenders[:5]}"
-    )
 
 
 def test_no_agrelon_inference_helper_remains():

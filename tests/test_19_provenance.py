@@ -1,8 +1,9 @@
 """Dating meta-contract (data-model.md § Meta-statements and provenance, E-106 replaces the E-100/E-104 confidence).
 
-The dating evidence (datierungsevidenz column) is NOT serialized, neither as the
-old m3gim:dateEvidence nor as an invented agrelon:metadataConfidence decimal. The
-latter was an unmeasured projection of the categorial evidence
+The dating evidence (datierungsevidenz column) is serialized word for word as
+m3gim-ontology:datingEvidence, which test_70_source_fidelity compares with the
+source, and never as an invented agrelon:metadataConfidence decimal. The latter
+was an unmeasured projection of the categorial evidence
 (aus_dokument/erschlossen/extern) that no active feature read, removed under the
 guardrail "do not invent confidence". This also drops the record-side dating
 self-provenance.
@@ -11,18 +12,6 @@ Legitimate agrelon:metadataProvenance stays intact, on AgRelOn relations (nested
 in agrelon:hasRelation) and on SpatiotemporalEvents as a back-reference to the
 documenting record.
 """
-
-from _helpers import ensure_list
-
-
-def test_date_evidence_property_removed(records):
-    """No old m3gim:dateEvidence in the output (migration from phase 4.3)."""
-    offenders = [r["@id"] for r in records if "m3gim:dateEvidence" in r]
-    assert not offenders, (
-        f"m3gim:dateEvidence noch vorhanden bei {len(offenders)} Records "
-        f"(z.B. {offenders[:3]})"
-    )
-
 
 def _walk(node):
     if isinstance(node, dict):

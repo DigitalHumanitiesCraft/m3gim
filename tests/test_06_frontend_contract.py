@@ -2,13 +2,13 @@
 
 These tests ensure the output satisfies the implicit assumptions of the JS
 modules so no regressions arise on a data update. Includes v2 store
-invariants (Phase 6): dftHierarchy, mobilityEvents, agentRelations, finances,
+invariants (Phase 6): dftHierarchy, mobilityEvents, finances,
 typed date fields."""
 
 import re
 
 
-from _helpers import ensure_list, iter_entities_with_id, relation_parties
+from _helpers import ensure_list, is_source_notation
 
 
 WD_ID_PATTERN = re.compile(r"^wd:Q\d+$")
@@ -18,7 +18,6 @@ ISO_DATE_PATTERN = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
 # becomes atDate="nach:1956" (E-102). extractYear in date-parser.js picks up
 # the year regardless of the prefix.
 ISO_OR_QUALIFIED_PATTERN = re.compile(r"^(circa:|vor:|nach:)?\d{4}(-\d{2}(-\d{2})?)?$")
-AGRELON_TYPE_PATTERN = re.compile(r"^agrelon:(Has|Is)[A-Z]\w+$")
 
 
 def test_hasOrHadPart_never_string(graph):
@@ -46,29 +45,35 @@ def test_location_names_not_dates(records):
     assert not offenders, f"Date-like Location-Namen: {offenders[:3]}"
 
 
-def test_wikidata_ids_well_formed(records):
-    """All wd:Qxxx IDs match the pattern."""
-    offenders = []
-    for r in records:
-        for ent in iter_entities_with_id(r):
-            aid = ent.get("@id", "")
-            if aid.startswith("wd:") and not WD_ID_PATTERN.match(aid):
-                offenders.append((r["@id"], aid))
-    assert not offenders, f"Schlecht geformte WD-IDs: {offenders[:3]}"
+def test_authority_references_well_formed(graph):
+    """Every authority reference is one wd:Qxxx, and no node uses it as identity.
 
-
-def test_owl_sameAs_matches_wd_id(records):
-    """If @id is wd:Qxxx, then owl:sameAs is fully qualified."""
+    The loader reads the reference; an @id or owl:sameAs from Wikidata would
+    merge the statements of several documents (E-301).
+    """
+    references = 0
     offenders = []
-    for r in records:
-        for ent in iter_entities_with_id(r):
-            aid = ent.get("@id", "")
-            if aid.startswith("wd:Q"):
-                expected = "http://www.wikidata.org/entity/" + aid.replace("wd:", "")
-                actual = ent.get("owl:sameAs", "")
-                if actual != expected:
-                    offenders.append((r["@id"], aid, actual))
-    assert not offenders, f"owl:sameAs-Inkonsistenz: {offenders[:3]}"
+
+    def walk(node):
+        nonlocal references
+        if isinstance(node, list):
+            for item in node:
+                walk(item)
+        elif isinstance(node, dict):
+            for key, value in node.items():
+                if key == "m3gim-ontology:authorityReference":
+                    references += 1
+                    if not (isinstance(value, dict) and set(value) == {"@id"}
+                            and WD_ID_PATTERN.match(str(value["@id"]))):
+                        offenders.append((node.get("name"), value))
+                    continue
+                walk(value)
+            if str(node.get("@id", "")).startswith("wd:") or "owl:sameAs" in node:
+                offenders.append((node.get("@id"), node.get("owl:sameAs")))
+
+    walk(graph)
+    assert references, "Keine Normdatenreferenz im Datensatz"
+    assert not offenders, f"Schlecht geformte Normdatenreferenzen: {offenders[:3]}"
 
 
 def test_every_konvolut_has_at_most_one_folio_child(konvolute):
@@ -122,24 +127,31 @@ def test_agents_always_object_or_list_of_objects(records):
 
 
 def test_annotations_are_top_level(graph):
-    """store.mobilityEvents soll aus Top-Level-Knoten im @graph aufgebaut werden."""
-    nodes = [n for n in graph if n.get("@type") == "m3gim-ontology:Annotation"
-             and str(n.get("@id", "")).startswith("m3gim-data:ev_")]
-    assert len(nodes) >= 30, f"Zu wenige Annotationen im @graph: {len(nodes)}"
-    missing_id = [n for n in nodes if not n.get("@id", "").startswith("m3gim-data:ev_")]
-    assert not missing_id, f"Annotation ohne m3gim-data:ev_-Kennung: {missing_id[:3]}"
+    """store.mobilityEvents entsteht aus Top-Level-Knoten im @graph.
+
+    Der Loader unterscheidet Datierung und Verortung (ev_) von Auffuehrung und
+    Partie (perf_) an der Kennung; eine dritte Form ginge ihm verloren.
+    """
+    ids = [str(n.get("@id", "")) for n in graph
+           if n.get("@type") == "m3gim-ontology:Annotation"]
+    for prefix in ("m3gim-data:ev_", "m3gim-data:perf_"):
+        assert any(i.startswith(prefix) for i in ids), f"Keine Annotation {prefix}* im @graph"
+    unknown = [i for i in ids if not i.startswith(("m3gim-data:ev_", "m3gim-data:perf_"))]
+    assert not unknown, f"Annotation mit unbekannter Kennung: {unknown[:3]}"
 
 
-def test_annotations_carry_a_value(graph):
+def test_annotations_carry_a_value(graph, xlsx_objekte):
     """Jeder Annotationsknoten traegt eine Verortung, eine Datierung oder beides.
 
     Fehlt der Ort, ist es eine reine Datierung; fehlt das Datum, eine reine
     Verortung. Ein Knoten ohne beides waere leer und haette keinen Gegenstand.
     Die Datierung parst als ISO-Wert, als ISO/ISO-Spanne oder mit einem
-    Qualifier (data.md § Date notation of the source).
+    Qualifier (data.md § Date notation of the source); jeder andere Wert muss
+    woertlich in der Quellzelle stehen.
     """
     nodes = [n for n in graph if n.get("@type") == "m3gim-ontology:Annotation"
-             and ("m3gim-ontology:atPlace" in n or "m3gim-ontology:atDate" in n)]
+             and n["@id"].startswith("m3gim-data:ev_")]
+    assert nodes, "Keine Annotation im @graph"
     offenders = []
     for n in nodes:
         place = n.get("m3gim-ontology:atPlace")
@@ -157,10 +169,9 @@ def test_annotations_carry_a_value(graph):
         parts = date.split("/") if "/" in date else [date]
         if all(ISO_OR_QUALIFIED_PATTERN.match(p) for p in parts):
             continue
-        # Nicht normierbare Quellenwerte bleiben als belegte Annotation lesbar.
-        if isinstance(n.get("m3gim-ontology:xlsxSource"), dict):
+        if is_source_notation(n, xlsx_objekte):
             continue
-        offenders.append((n.get("@id"), f"atDate={date!r} ohne Flag"))
+        offenders.append((n.get("@id"), f"atDate={date!r} steht nicht in der Quelle"))
     assert not offenders, f"Annotationsknoten ohne Gegenstand: {offenders[:5]}"
 
 
@@ -184,28 +195,10 @@ def test_hasAnnotation_refs_resolve(records, graph):
     assert not unresolved, f"Unauflösbare Annotations-Referenzen: {unresolved[:5]}"
 
 
-def test_agent_relations_have_type_and_object(records):
-    """store.agentRelations braucht @type (agrelon:HasXxx) + agrelon:hasObject mit name."""
-    offenders = []
-    total = 0
-    for r in records:
-        for rel in ensure_list(r.get("m3gim-ontology:hasAgentRelation")):
-            if not isinstance(rel, dict):
-                offenders.append((r["@id"], f"rel ist {type(rel).__name__}"))
-                continue
-            total += 1
-            rel_type = rel.get("@type", "")
-            if not AGRELON_TYPE_PATTERN.match(rel_type):
-                offenders.append((r["@id"], f"@type={rel_type!r}"))
-                continue
-            # Gerichtete Relationen tragen hasSubject/hasObject, symmetrische
-            # beide Seiten als hasSubjectObject (E-149). Beide Formen muessen
-            # eine benannte Gegenseite liefern.
-            parties = relation_parties(rel)
-            if len(parties) != 2 or not all(p.get("name") for p in parties):
-                offenders.append((r["@id"], f"{rel_type}: Seiten ohne Namen"))
-    assert total == 0, "Quellrollen dürfen keine AgRelOn-Beziehungen erzeugen"
-    assert not offenders
+def test_source_roles_create_no_agent_relations(records):
+    """Quellrollen erzeugen keine AgRelOn-Beziehung zwischen Personen (E-301)."""
+    offenders = [r["@id"] for r in records if "m3gim-ontology:hasAgentRelation" in r]
+    assert not offenders, f"Abgeleitete Beziehungen an Dokumenten: {offenders[:5]}"
 
 
 def test_finance_details_have_amount_structure(records):
@@ -282,7 +275,7 @@ def test_dft_hierarchy_concepts_resolve(graph, records):
     )
 
 
-def test_annotation_dates_usable_for_indexByYear(graph, records):
+def test_annotation_dates_usable_for_indexByYear(graph, records, xlsx_objekte):
     """indexByYear soll die Annotationsdaten nutzen, wenn rico:date fehlt.
 
     Der Loader erreicht jede Datierung eines Dokuments jetzt ueber eine
@@ -320,7 +313,7 @@ def test_annotation_dates_usable_for_indexByYear(graph, records):
             total += 1
             if _valid_single(value):
                 continue
-            if isinstance(node.get("m3gim-ontology:xlsxSource"), dict):
+            if is_source_notation(node, xlsx_objekte):
                 continue
             offenders.append((r["@id"], node["@id"], value))
     creation = [r for r in records if r.get("rico:creationDate")]

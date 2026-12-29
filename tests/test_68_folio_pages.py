@@ -19,6 +19,21 @@ DERIVED = "m3gim-ontology:derivedFolioRecord"
 PAGE_FOLIO = re.compile(r"^\d+(?:_\d+)+$")
 
 
+def _source_pages(objects) -> dict[str, str]:
+    """{Kennung der Seite: Kennung ihres Folios} aus der Objekttabelle.
+
+    Eine Zeile ohne Signatur hat kein Ziel; sie meldet der Datenspiegel (test_61).
+    """
+    pages = {}
+    for _, row in objects.fillna("").iterrows():
+        folio = row["folio nr"].strip()
+        if row["archivsignatur"].strip() and PAGE_FOLIO.match(folio):
+            identifier = f"{row['archivsignatur'].strip()} {folio}"
+            pages[identifier] = _parent_identifier(identifier)
+    assert pages, "Keine Seitenzeile in der Objekttabelle"
+    return pages
+
+
 def _folio(identifier: str) -> str | None:
     parts = str(identifier or "").split(" ", 1)
     return parts[1] if len(parts) == 2 else None
@@ -48,12 +63,10 @@ def _parts_index(records):
     return index
 
 
-def test_every_page_record_has_exactly_one_folio_parent(records):
+def test_every_page_record_has_exactly_one_folio_parent(records, xlsx_objekte):
     pages = _page_records(records)
-    # Mindestvorkommen aus dem Datenstand: 381 Seitendatensaetze in 21 Folios.
-    assert len(pages) >= 370, (
-        f"Nur {len(pages)} Seitendatensaetze gefunden, der Test liefe leer"
-    )
+    missing = set(_source_pages(xlsx_objekte)) - {p["rico:identifier"] for p in pages}
+    assert not missing, f"Seitenzeilen ohne Datensatz: {sorted(missing)[:5]}"
 
     by_id = {r["@id"]: r for r in records}
     parents = _parts_index(records)
@@ -77,14 +90,11 @@ def test_every_page_record_has_exactly_one_folio_parent(records):
     )
 
 
-def test_folio_parents_carry_their_pages_in_page_order(records):
+def test_folio_parents_carry_their_pages_in_page_order(records, xlsx_objekte):
     pages = _page_records(records)
     by_ident = {r.get("rico:identifier"): r for r in records}
     parent_idents = {_parent_identifier(p["rico:identifier"]) for p in pages}
-    # Mindestvorkommen aus dem Datenstand: 21 Folios mit Seiten.
-    assert len(parent_idents) >= 20, (
-        f"Nur {len(parent_idents)} Folio-Datensaetze mit Seiten"
-    )
+    assert parent_idents >= set(_source_pages(xlsx_objekte).values())
 
     offenders = []
     for ident in sorted(parent_idents):
@@ -108,7 +118,8 @@ def test_folio_parents_carry_their_pages_in_page_order(records):
     )
 
 
-def test_derived_folio_records_are_marked_and_carry_no_own_cataloguing(records):
+def test_derived_folio_records_are_marked_and_carry_no_own_cataloguing(
+        records, xlsx_objekte):
     """Ein Folio ohne eigene Objektzeile entsteht in der Pipeline.
 
     Er traegt das Merkmal, damit die Anwendung ihn nicht als erschlossene
@@ -116,10 +127,12 @@ def test_derived_folio_records_are_marked_and_carry_no_own_cataloguing(records):
     Quelle beides fuer das Folio nicht erfasst.
     """
     derived = [r for r in records if r.get(DERIVED) is True]
-    # Mindestvorkommen aus dem Datenstand: 7 abgeleitete Folio-Datensaetze.
-    assert len(derived) >= 5, (
-        f"Nur {len(derived)} abgeleitete Folio-Datensaetze mit {DERIVED}"
-    )
+    objects = xlsx_objekte.fillna("")
+    own_row = {f"{signature.strip()} {folio.strip()}" for signature, folio
+               in zip(objects["archivsignatur"], objects["folio nr"])}
+    expected = set(_source_pages(xlsx_objekte).values()) - own_row
+    assert expected, "Jedes Folio hat eine eigene Objektzeile"
+    assert {r["rico:identifier"] for r in derived} == expected
     offenders = [
         r.get("rico:identifier") for r in derived
         if r.get("rico:title") or r.get("rico:date")

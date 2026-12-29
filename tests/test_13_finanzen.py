@@ -30,14 +30,26 @@ def iter_finance_details(records):
 
 
 def test_finance_detail_has_structure(records):
-    """Jede Finanz-DetailAnnotation hat @type und detailField."""
-    for rid, det in iter_finance_details(records):
-        assert det.get("@type") == "m3gim-ontology:Annotation", (
-            f"{rid}: Finanz-Detail ohne korrekten @type"
-        )
-        assert det.get("m3gim-ontology:detailField") in FINANCE_FIELDS, (
-            f"{rid}: Finanz-Detail mit ungueltigem Feld"
-        )
+    """Jede Angabe mit erfasstem Finanztyp steht als Finanz-Detail im Datensatz.
+
+    Ausgegangen wird vom erfassten Typ ("einnahmen_währung") und nicht vom
+    Feld, das der Test prueft.
+    """
+    checked = 0
+    for r in records:
+        for det in ensure_list(r.get("m3gim-ontology:hasDetail")):
+            recorded = det.get("m3gim-ontology:recordedType", "").lower()
+            field = recorded.replace("_", ",").split(",")[0].strip()
+            if field not in FINANCE_FIELDS or not det.get("m3gim-ontology:recordedValue"):
+                continue
+            checked += 1
+            assert det.get("@type") == "m3gim-ontology:Annotation", (
+                f"{r['@id']}: Finanz-Detail ohne korrekten @type"
+            )
+            assert det.get("m3gim-ontology:detailField") == field, (
+                f"{r['@id']}: {recorded!r} steht unter {det.get('m3gim-ontology:detailField')!r}"
+            )
+    assert checked, "Keine Angabe mit Finanztyp im Datensatz"
 
 
 def test_finance_amount_is_decimal_when_present(records):

@@ -12,9 +12,8 @@ dieselbe Provenienz wie der XLSX-Pfad. Zweitens die Pruefschicht: jede
 Formatabweichung der Quelle wird als Befund mit Blatt und Zeile gemeldet,
 statt still verworfen oder still repariert zu werden.
 
-Die Mindestvorkommen sind aus der Lieferung vom 2026-08-31 gezaehlt und
-bewusst unter dem Ist gesetzt, damit ein spaeterer Quell-Fix den Test nicht
-sofort bricht, ein Totalverlust aber auffaellt.
+Erwartete Anzahlen zaehlt der lokale Leser aus derselben Lieferung, damit eine
+Korrektur der Erfassung keinen Test bricht und jeder Verlust auffaellt.
 """
 
 import csv
@@ -22,8 +21,6 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
-
-import pytest
 
 REPO_ROOT = Path(__file__).parent.parent
 SCRIPTS = REPO_ROOT / "scripts"
@@ -78,7 +75,7 @@ def test_csv_preserves_the_recorded_text():
     Vier Belegstellen, an denen der XLSX-Export einen anderen Wert lieferte.
     """
     rows = _raw_rows()
-    assert len(rows) >= 5600, f"Nur {len(rows)} Quellzeilen geladen"
+    assert {r["_sheet"] for r in rows} == set(BOX_SHEETS), "Blatt ohne Quellzeilen"
 
     # Lieferfest ueber Wert-Existenz statt Zellkoordinate: die Zeilennummern
     # verschieben sich mit jeder Lieferung, der erfasste Text muss aber in
@@ -108,7 +105,8 @@ def test_loader_prefers_the_csv_directory():
     from transform import load_verknuepfungen
 
     df = load_verknuepfungen(REPO_ROOT / "data" / "google-spreadsheet")
-    assert len(df) >= 5600, f"Nur {len(df)} Zeilen geladen"
+    expected = len(_raw_rows())
+    assert len(df) == expected, f"{len(df)} von {expected} Zeilen geladen"
     sheets = sorted(df["_xlsx_sheet"].dropna().unique().tolist())
     assert sheets == BOX_SHEETS, f"Unerwartete Blattnamen: {sheets}"
 
@@ -119,8 +117,8 @@ def test_provenance_is_sheet_and_csv_line():
 
     df = load_verknuepfungen(REPO_ROOT / "data" / "google-spreadsheet")
     box1 = df[df["_xlsx_sheet"] == "Box 1"]
-    assert len(box1) >= 3000, f"Box 1 nur mit {len(box1)} Zeilen geladen"
-    assert box1["_xlsx_row"].min() == 2, "Erste Datenzeile muss Zeile 2 sein"
+    expected = [r["_row"] for r in _raw_rows() if r["_sheet"] == "Box 1"]
+    assert box1["_xlsx_row"].tolist() == expected, "Zeilennummern weichen von der CSV ab"
 
     hit = df[(df["_xlsx_sheet"] == "Box 1") & (df["_xlsx_row"] == 436)]
     assert len(hit) == 1
@@ -138,7 +136,8 @@ def test_data_id_and_datenpunkt_id_are_merged():
         "process_verknuepfungen nie gelesen."
     )
     filled = df["datenpunkt_id"].notna().sum()
-    assert filled >= 140, f"Nur {filled} Zeilen mit Buendelungskennung"
+    expected = sum(bool(r["_id"]) for r in _raw_rows())
+    assert expected and filled == expected, f"{filled} von {expected} Buendelungskennungen gelesen"
 
 
 # ---------------------------------------------------------------------------
@@ -203,8 +202,12 @@ def test_participation_id_ambiguity_is_reported():
     """`1.1` ist zwischen Beteiligung 01 und 10 nicht entscheidbar."""
     issues = _source_issues()
     ambiguous = [i for i in issues if i.code == "W011"]
-    assert len(ambiguous) >= 50, f"Nur {len(ambiguous)} mehrdeutige Kennungen gemeldet"
-    assert "1.1" in {i.value for i in ambiguous}
+    expected = {
+        (r["_sheet"], r["_row"], r["_id"]) for r in _raw_rows()
+        if re.fullmatch(r"\d+\.[1-9]", r["_id"])
+    }
+    assert expected, "Keine einstellige Beteiligung in der Quelle"
+    assert {(i.sheet, i.row, i.value) for i in ambiguous} == expected
 
     off_spec = [i for i in issues if i.code == "E011"]
     assert not off_spec, (
@@ -256,11 +259,22 @@ def test_signature_stub_is_an_error():
 # 5. Pruefschicht: Kreuzpruefung und typlose Zeilen
 # ---------------------------------------------------------------------------
 
+def _role_word(cell: str) -> str:
+    return re.sub(r":in(nen)?$", "", cell.strip().lower())
+
+
 def test_typ_rolle_cross_check_is_a_finding_list():
     """Jede (typ, rolle)-Kombination ausserhalb der Wertliste wird genannt."""
     combos = [i for i in _source_issues() if i.code == "W012"]
-    assert len(combos) >= 60, f"Nur {len(combos)} Kombinationen gemeldet"
     reported = {i.value for i in combos}
+    # Ein Wort, das die Wertliste bei keinem Typ fuehrt, faellt in jeder
+    # Kombination heraus; die Pruefung kommt so ohne die Regel des Validators aus.
+    with (CSV_DIR / "Typ-Rolle.csv").open(encoding="utf-8-sig", newline="") as handle:
+        listed = {_role_word(cell) for row in csv.reader(handle) for cell in row[1:]}
+    unlisted = {_role_word(r["rolle"]) for r in _raw_rows() if r["typ"].strip()} - listed - {""}
+    assert unlisted, "Jedes Rollenwort steht in der Wertliste"
+    missing = unlisted - {value.split(" / ")[1] for value in reported}
+    assert not missing, f"Nicht gemeldete Rollenwoerter: {sorted(missing)}"
     assert "rolle / auftritt" in reported, sorted(reported)[:10]
     for issue in combos:
         assert issue.sheet in BOX_SHEETS and issue.row >= 2, f"Befund ohne Fundstelle: {issue}"
@@ -269,7 +283,12 @@ def test_typ_rolle_cross_check_is_a_finding_list():
 def test_rows_with_name_but_without_typ_are_counted():
     """Named rows without a type are reported and remain neutral statements."""
     typeless = [i for i in _source_issues() if i.code == "E013"]
-    assert len(typeless) >= 200, f"Nur {len(typeless)} typlose Zeilen gemeldet"
+    expected = {
+        (r["_sheet"], r["_row"]) for r in _raw_rows()
+        if r["name"].strip() and not r["typ"].strip()
+    }
+    assert expected, "Keine typlose Zeile in der Quelle"
+    assert {(i.sheet, i.row) for i in typeless} == expected
     signatures = Counter(i.value.split(" | ")[0] for i in typeless)
     assert signatures.most_common(1)[0][0] == "UAKUG/NIM_005", signatures.most_common(3)
 

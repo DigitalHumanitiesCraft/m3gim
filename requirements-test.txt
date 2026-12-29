@@ -11,6 +11,8 @@ jsonschema==4.25.0
 # rdflib: vocab/check-coverage.py parst vocab/m3gim.ttl.
 rdflib==7.6.0
 
-# playwright ist NICHT enthalten. Der Browser-Smoke-Test unter
-# tests/frontend/test_smoke.py wird ohne ihn uebersprungen; fuer den Lauf
-# zusaetzlich `pip install playwright` und `playwright install chromium`.
+# playwright: Browserpruefungen unter tests/frontend/. Zu jeder Version gehoert
+# ein eigener Chromium-Stand, der nach der Installation einmal mit
+# `playwright install chromium` geladen wird; fehlt er, brechen diese
+# Pruefungen beim Start ab. `scripts/check-before-push.py` braucht ihn nicht.
+playwright==1.66.0

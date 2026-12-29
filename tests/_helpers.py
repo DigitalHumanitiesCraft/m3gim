@@ -29,29 +29,16 @@ def iter_entities_with_id(record):
                 yield ent
 
 
-def relation_parties(rel):
-    """The parties of an AgRelOn relation, independent of its form.
+def is_source_notation(annotation, objects):
+    """Does a dating stand word for word in the source cell of its node?
 
-    A directed n-ary term carries agrelon:hasSubject and agrelon:hasObject, a
-    symmetric one such as HasCorrespondent carries both sides as
-    agrelon:hasSubjectObject (E-149). Reading only one form leaves the
-    relations of the other looking empty.
+    Link rows keep their cell on the node, object rows are read from the
+    object table. A dating that is not ISO is admitted only as such a quote.
     """
-    if not isinstance(rel, dict):
-        return []
-    both = ensure_list(rel.get("agrelon:hasSubjectObject"))
-    if both:
-        return [p for p in both if isinstance(p, dict)]
-    out = []
-    for key in ("agrelon:hasSubject", "agrelon:hasObject"):
-        node = rel.get(key)
-        if isinstance(node, dict):
-            out.append(node)
-    return out
-
-
-def relation_counterparts(rel, fonds_id="wd:Q94208", fonds_name="Malaniuk, Ira"):
-    """The parties of a relation excluding the fonds creator."""
-    return [p for p in relation_parties(rel)
-            if p.get("@id") != fonds_id and p.get("name") != fonds_name]
-
+    recorded = annotation.get("m3gim-ontology:recordedValue")
+    if recorded is None:
+        source = annotation.get("m3gim-ontology:xlsxSource") or {}
+        if source.get("m3gim-ontology:xlsxSheet") != "Objekte":
+            return False
+        recorded = objects["entstehungsdatum"][source["m3gim-ontology:xlsxRow"] - 2]
+    return annotation["m3gim-ontology:atDate"] in str(recorded)

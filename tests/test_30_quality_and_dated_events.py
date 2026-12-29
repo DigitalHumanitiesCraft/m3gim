@@ -17,7 +17,7 @@ Spec: data.md § Date notation of the source, data-model.md § Property families
 journal.md E-100/E-102.
 """
 
-from _helpers import ensure_list
+from _helpers import ensure_list, is_source_notation
 
 QUALITY_FLAG_VOCAB = {
     "name-nicht-eindeutig",
@@ -53,11 +53,11 @@ def _all_nodes(graph):
 # --- 1. Date routing / eventDate drop -------------------------------------
 
 def test_generic_event_date_retired(graph):
-    """m3gim:eventDate no longer occurs anywhere (E-102, atomic replacement by
+    """m3gim-ontology:eventDate no longer occurs anywhere (E-102, atomic replacement by
     DatedEvent routing)."""
-    offenders = [n.get("@id") for n in _all_nodes(graph) if "m3gim:eventDate" in n]
+    offenders = [n.get("@id") for n in _all_nodes(graph) if "m3gim-ontology:eventDate" in n]
     assert not offenders, (
-        f"{len(offenders)} Knoten tragen noch das abgeschaffte m3gim:eventDate: "
+        f"{len(offenders)} Knoten tragen noch das abgeschaffte m3gim-ontology:eventDate: "
         f"{offenders[:5]}"
     )
 
@@ -144,7 +144,7 @@ def test_dated_event_does_not_duplicate_ste(records, graph):
     )
 
 
-def test_uncertain_datings_routed_to_dated_event(records, graph):
+def test_uncertain_datings_routed_to_dated_event(records, graph, xlsx_objekte):
     """Bracket-/question-mark-uncertain or free-text datings land on the
     annotation node, not on rico:date or rico:creationDate. The two record
     properties stay purely ISO/qualified."""
@@ -163,14 +163,14 @@ def test_uncertain_datings_routed_to_dated_event(records, graph):
         f"{record_offenders[:5]}"
     )
     # At least one annotation carries a non-ISO value (evidence that the
-    # uncertain cases arrive here) and is marked malformed for it.
+    # uncertain cases arrive here), and it stands so in the source.
     annotations = _annotations_by_id(graph)
     nonsiso = []
     for r in records:
         for node in _annotations_of(r, annotations):
             val = node.get("m3gim-ontology:atDate", "")
             if isinstance(val, str) and val and not iso_or_qual.match(val):
-                assert isinstance(node.get("m3gim-ontology:xlsxSource"), dict)
+                assert is_source_notation(node, xlsx_objekte), (r["@id"], val)
                 nonsiso.append(val)
     assert nonsiso, "Keine nicht-ISO-Datierung am Annotationsknoten — Klammerfall verloren?"
 

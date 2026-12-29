@@ -14,8 +14,9 @@ Frontend semantics (against false positives): the loader deduplicates entities b
 name (store.persons/organizations/works as a map name->entry). The index match in
 the pipeline hangs on the RAW Verknuepfungen name though; typo-laden occurrences
 do not match. Decisive per entity (by name) is therefore: at least ONE occurrence
-carries the correct value, and NO occurrence carries a wrong one. Minimum
-occurrences prevent trivial green.
+carries the correct value, and NO occurrence carries a wrong one. Every name the
+index lists once and the graph uses has to carry its value, so no expected
+number depends on the present delivery.
 """
 
 import sys
@@ -51,6 +52,20 @@ def _index_field_map(index_name: str, field: str) -> dict:
         if name and pd.notna(val) and str(val).strip():
             out.setdefault(name.lower(), str(val).strip())
     return out
+
+
+def _lost(entities: list, index_name: str, field_map: dict, present: set) -> set:
+    """Names listed once in the index and used in the graph without the value.
+
+    A name of several index rows is left out: the pipeline withholds its
+    fields, because the name does not say which row is meant (E-152).
+    """
+    names = load_index(index_name)["name"].dropna().astype(str).str.strip().str.lower()
+    single = set(names[~names.duplicated(keep=False)])
+    used = {e["name"].strip().lower() for e in entities if e.get("name")}
+    expected = used & single & set(field_map)
+    assert expected, f"Kein Name aus {index_name} mit diesem Feld im Datensatz"
+    return expected - present
 
 
 def _agents_of_type(graph: list, atype: str) -> list:
@@ -116,17 +131,14 @@ def _coverage(entities: list, field_map: dict, prop: str):
 
 def test_org_sitz_reaches_jsonld(graph):
     sitz_map = _index_field_map("Organisationsindex", "ort")
-    assert len(sitz_map) >= 40, f"Nur {len(sitz_map)} Org-Sitze im Index — Reader kaputt."
-
-    present, wrong = _coverage(_agents_of_type(graph, "rico:CorporateBody"), sitz_map, "m3gim-ontology:headquarters")
+    orgs = _agents_of_type(graph, "rico:CorporateBody")
+    present, wrong = _coverage(orgs, sitz_map, "m3gim-ontology:headquarters")
     assert not wrong, (
         f"{len(wrong)} Institution(en) mit falschem m3gim-ontology:headquarters. Erste 10:\n  "
         + "\n  ".join(f"{n}: {got!r} != {want!r}" for n, got, want in wrong[:10])
     )
-    assert len(present) >= 15, (
-        f"Nur {len(present)} Institutionen mit korrektem Index-Sitz im Graph — "
-        f"der Sitz erreicht das Frontend nicht."
-    )
+    lost = _lost(orgs, "Organisationsindex", sitz_map, present)
+    assert not lost, f"Institutionen ohne ihren Index-Sitz: {sorted(lost)[:10]}"
 
 
 def test_org_sitz_anchor_bayreuther_festspiele(graph):
@@ -145,17 +157,14 @@ def test_org_sitz_anchor_bayreuther_festspiele(graph):
 
 def test_werk_partie_reaches_jsonld(graph):
     partie_map = _index_field_map("Werkindex", "rolle_stimme")
-    assert len(partie_map) >= 55, f"Nur {len(partie_map)} Werk-Partien im Index — Reader kaputt."
-
-    present, wrong = _coverage(_subjects_of_type(graph, "m3gim-ontology:MusicalWork"), partie_map, "m3gim-ontology:sungPart")
+    works = _subjects_of_type(graph, "m3gim-ontology:MusicalWork")
+    present, wrong = _coverage(works, partie_map, "m3gim-ontology:sungPart")
     assert not wrong, (
         f"{len(wrong)} Werk(e) mit falscher m3gim-ontology:sungPart. Erste 10:\n  "
         + "\n  ".join(f"{n}: {got!r} != {want!r}" for n, got, want in wrong[:10])
     )
-    assert len(present) >= 15, (
-        f"Nur {len(present)} Werke mit korrekter Index-Partie im Graph — die von "
-        f"Malaniuk gesungene Partie erreicht das Frontend nicht."
-    )
+    lost = _lost(works, "Werkindex", partie_map, present)
+    assert not lost, f"Werke ohne die von Malaniuk gesungene Partie: {sorted(lost)[:10]}"
 
 
 def test_werk_partie_anchor_tristan(graph):
@@ -174,8 +183,6 @@ def test_werk_partie_anchor_tristan(graph):
 
 def test_person_beruf_reaches_jsonld(graph):
     beruf_map = _index_field_map("Personenindex", "anmerkung")
-    assert len(beruf_map) >= 250, f"Nur {len(beruf_map)} Personen-Anmerkungen im Index — Reader kaputt."
-
     present, wrong = _coverage(_persons(graph), beruf_map, "m3gim-ontology:indexNote")
     df = load_index("Personenindex")
     allowed = {}
@@ -187,10 +194,8 @@ def test_person_beruf_reaches_jsonld(graph):
     assert all(got in allowed.get(name, set()) for name, got, _ in wrong), (
         "Nicht aus einer realen gleichnamigen Indexzeile stammende Werte: " + repr(wrong[:10])
     )
-    assert len(present) >= 50, (
-        f"Nur {len(present)} Personen mit korrektem Index-Beruf im Graph — der "
-        f"kuratierte Beruf erreicht das Frontend nicht."
-    )
+    lost = _lost(_persons(graph), "Personenindex", beruf_map, present)
+    assert not lost, f"Personen ohne ihren Index-Beruf: {sorted(lost)[:10]}"
 
 
 # ---------------------------------------------------------------------------
@@ -199,8 +204,7 @@ def test_person_beruf_reaches_jsonld(graph):
 
 def test_person_lifespan_reaches_jsonld(graph):
     span_map = _index_field_map("Personenindex", "lebensdaten")
-    assert len(span_map) >= 15, f"Nur {len(span_map)} Lebensdaten im Index — Reader kaputt."
-
     present, wrong = _coverage(_persons(graph), span_map, "m3gim-ontology:lifespan")
     assert not wrong, f"Falsche m3gim-ontology:lifespan-Werte: {wrong[:10]}"
-    assert len(present) >= 3, f"Nur {len(present)} Personen mit Index-Lebensdaten im Graph."
+    lost = _lost(_persons(graph), "Personenindex", span_map, present)
+    assert not lost, f"Personen ohne ihre Lebensdaten: {sorted(lost)[:10]}"

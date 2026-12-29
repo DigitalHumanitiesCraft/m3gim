@@ -17,30 +17,30 @@ vom Dokument zu seinen Datierungen bricht.
 import re
 
 
-from _helpers import ensure_list
+from _helpers import ensure_list, is_source_notation
 
 
 # Die sechzehn Namen, die die Rolle im Property-Namen gefuehrt haben. Sie
 # stehen hier als Sperrliste, damit ein Rueckfall benannt wird statt still zu
 # passieren.
 RETIRED_DATE_PROPS = {
-    "m3gim:eventDate",
-    "m3gim:erstelldatum",
-    "m3gim:absendedatum",
-    "m3gim:empfangsdatum",
-    "m3gim:ausstellungsdatum",
-    "m3gim:erscheinungsdatum",
-    "m3gim:abreisedatum",
-    "m3gim:auftrittsdatum",
-    "m3gim:auffuehrungsdatum",
-    "m3gim:probendatum",
-    "m3gim:probenbeginn",
-    "m3gim:premieredatum",
-    "m3gim:ausstrahlungsdatum",
-    "m3gim:spielzeitVon",
-    "m3gim:spielzeitBis",
-    "m3gim:ueberweisungsdatum",
-    "m3gim:gespraechsdatum",
+    "m3gim-ontology:eventDate",
+    "m3gim-ontology:erstelldatum",
+    "m3gim-ontology:absendedatum",
+    "m3gim-ontology:empfangsdatum",
+    "m3gim-ontology:ausstellungsdatum",
+    "m3gim-ontology:erscheinungsdatum",
+    "m3gim-ontology:abreisedatum",
+    "m3gim-ontology:auftrittsdatum",
+    "m3gim-ontology:auffuehrungsdatum",
+    "m3gim-ontology:probendatum",
+    "m3gim-ontology:probenbeginn",
+    "m3gim-ontology:premieredatum",
+    "m3gim-ontology:ausstrahlungsdatum",
+    "m3gim-ontology:spielzeitVon",
+    "m3gim-ontology:spielzeitBis",
+    "m3gim-ontology:ueberweisungsdatum",
+    "m3gim-ontology:gespraechsdatum",
 }
 
 ISO_OR_QUALIFIED = re.compile(
@@ -116,12 +116,11 @@ def test_dated_annotations_carry_their_recorded_role(records, graph):
     )
 
 
-def test_annotation_dates_preserve_source_notation(records, graph):
+def test_annotation_dates_preserve_source_notation(records, graph, xlsx_objekte):
     """Werte sind ISO-8601, TimeSpan (YYYY/YYYY) oder qualifiziert.
 
-    Eine Notationsabweichung der Quelle bleibt im Wortlaut stehen und traegt
-    dafuer das Flag datierung-malformed, statt eine eigene Bauform zu
-    erzwingen.
+    Eine Notationsabweichung der Quelle bleibt im Wortlaut stehen. Jeder Wert
+    ausserhalb der drei Formen muss deshalb so in seiner Quellzelle stehen.
     """
     annotations = _annotations_by_id(graph)
     offenders = []
@@ -132,7 +131,7 @@ def test_annotation_dates_preserve_source_notation(records, graph):
             value = node["m3gim-ontology:atDate"]
             if isinstance(value, str) and ISO_OR_QUALIFIED.match(value):
                 continue
-            if node.get("m3gim-ontology:xlsxSource"):
+            if is_source_notation(node, xlsx_objekte):
                 continue
             offenders.append((r["@id"], node["@id"], value))
     assert total >= 50, f"Nur {total} datierte Annotationen im Output"
