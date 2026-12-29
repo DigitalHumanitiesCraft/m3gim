@@ -45,6 +45,7 @@
     "agrelon:metadataProvenance"
   ],
   "schema": [
+    "schema:Dataset",
     "schema:birthDate",
     "schema:deathDate",
     "schema:birthPlace",

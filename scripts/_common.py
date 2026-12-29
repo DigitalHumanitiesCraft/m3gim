@@ -48,7 +48,9 @@ def has_source_value(value: object) -> bool:
 
 def has_record_content(row: object) -> bool:
     """Match the fields that make a non-folio object row publishable."""
-    return any(has_source_value(row.get(field)) for field in RECORD_CONTENT_FIELDS)
+    # The transform lowercases the headers, the validator keeps them.
+    return any(has_source_value(row.get(name))
+               for field in RECORD_CONTENT_FIELDS for name in {field, field.lower()})
 
 
 def find_object_folio_column(df: object) -> object | None:
@@ -216,7 +218,7 @@ def load_objekte(sheets_dir: Path):
 
     path = resolve_objekte_source(sheets_dir)
     if path.suffix.lower() == ".csv":
-        df = pd.read_csv(path, dtype=str)
+        df = pd.read_csv(path, dtype=str, keep_default_na=False, na_values=[""])
     else:
         df = pd.read_excel(path)
     df.columns = [c.lower().strip() if isinstance(c, str) else c

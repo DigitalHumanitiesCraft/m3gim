@@ -116,7 +116,9 @@ export async function loadArchive(url = './data/m3gim.jsonld') {
  * @property {string[]} children         child concept ids (resolved backwards)
  */
 function buildStore(jsonld) {
-  const graph = jsonld['@graph'] || [];
+  const allNodes = jsonld['@graph'] || [];
+  const dataset = allNodes.find(node => node['@type'] === 'schema:Dataset') || {};
+  const graph = allNodes.filter(node => node !== dataset);
 
   const store = {
     // The Korb export cuts the shipped document itself and needs the @context
@@ -137,12 +139,12 @@ function buildStore(jsonld) {
     cityNames: new Map(),      // city key -> recorded name the city is grouped under
     works: new Map(),
     konvolutChildren: new Map(),
-    recordCount: jsonld['m3gim-ontology:recordCount'] || 0,
-    konvolutCount: jsonld['m3gim-ontology:recordSetCount'] || 0,
-    exportDate: jsonld['m3gim-ontology:exportDate'] || '',
+    recordCount: dataset['m3gim-ontology:recordCount'] || 0,
+    konvolutCount: dataset['m3gim-ontology:recordSetCount'] || 0,
+    exportDate: dataset['m3gim-ontology:exportDate'] || '',
     qualityMeta: {
-      approvedManualMatches: jsonld['m3gim-ontology:approvedManualMatches'] ?? 0,
-      lowConfidenceSkipped: jsonld['m3gim-ontology:lowConfidenceSkipped'] ?? 0,
+      approvedManualMatches: dataset['m3gim-ontology:approvedManualMatches'] ?? 0,
+      lowConfidenceSkipped: dataset['m3gim-ontology:lowConfidenceSkipped'] ?? 0,
     },
     childToKonvolut: new Map(),
     // v2 structures (Phase 6). Shapes: see JSDoc above buildStore().
@@ -276,11 +278,11 @@ function buildStore(jsonld) {
 
   for (const [kid, konvolut] of store.konvolute) {
     const childIds = store.konvolutChildren.get(kid) || [];
-    const folioId = childIds.find(cid => cid.endsWith('_Folio'));
+    const folioId = childIds.find(cid => /_folio$/i.test(cid));
     const folioRecord = folioId ? store.records.get(folioId) : null;
     if (folioId) store.folioIds.add(folioId);
 
-    const realChildIds = childIds.filter(cid => !cid.endsWith('_Folio'));
+    const realChildIds = childIds.filter(cid => !/_folio$/i.test(cid));
     let minYear = Infinity, maxYear = -Infinity;
     let datedCount = 0;
     let totalLinks = 0;

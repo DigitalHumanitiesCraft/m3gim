@@ -29,6 +29,7 @@ import re
 import sys
 from collections import Counter
 from datetime import datetime
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import pandas as pd
@@ -98,6 +99,8 @@ def print_drop_summary() -> None:
         suffix = f"  (z.B. {', '.join(samples)})" if samples else ""
         print(f"  {reason}: {DROPS[reason]}{suffix}")
 
+DATASET_ID = "m3gim-data:dataset"
+
 CONTEXT = {
     "rico": "https://www.ica.org/standards/RiC/ontology#",
     "ric-rst": "https://www.ica.org/standards/RiC/vocabularies/recordSetTypes#",
@@ -116,7 +119,11 @@ CONTEXT = {
     # Inline property aliases: bare keys → qualified URIs
     "name": "rico:name",
     "role": "m3gim-ontology:role",
-    "composer": "m3gim-ontology:composer"
+    "composer": "m3gim-ontology:composer",
+    # The value names a property, so it expands to an IRI, bare aliases included.
+    "m3gim-ontology:sourceProperty": {
+        "@id": "m3gim-ontology:sourceProperty", "@type": "@vocab",
+    },
 }
 
 # Role concepts of the formal vocabulary, German label → (CURIE, prefLabel).
@@ -1010,14 +1017,16 @@ def _parse_amount_token(token: str) -> str | None:
     token = token.strip().rstrip(",").strip()
     if not token:
         return None
-    cleaned = token.replace(".", "").replace(",", ".")
-    try:
-        amount_decimal = float(cleaned)
-    except ValueError:
+    # A dot that does not separate groups of three contradicts the convention.
+    # The raw cell stays in detailValue, so no number is guessed.
+    if "." in token and not re.fullmatch(r"\d{1,3}(?:\.\d{3})+(?:,\d+)?", token):
         return None
-    if amount_decimal == int(amount_decimal):
-        return str(int(amount_decimal))
-    return f"{amount_decimal:g}"
+    try:
+        amount = Decimal(token.replace(".", "").replace(",", "."))
+    except InvalidOperation:
+        return None
+    text = f"{amount:f}"
+    return text.rstrip("0").rstrip(".") if "." in text else text
 
 
 def _parse_single_monetary(segment: str) -> tuple[str | None, str | None]:
@@ -1031,6 +1040,9 @@ def _parse_single_monetary(segment: str) -> tuple[str | None, str | None]:
         return None, None
     num_token = head.group(1)
     rest = s[head.end():].strip()
+    # An amount range is no single amount; the raw cell keeps it.
+    if re.match(r"[-–]\s*\d", rest):
+        return None, None
     # 'rest' may start with the currency separator (comma) -> strip it.
     rest = rest.lstrip(",").strip()
     currency = rest.rstrip(".").strip() or None
@@ -1278,7 +1290,8 @@ def _load_verknuepfungen_csv(directory: Path) -> list[pd.DataFrame]:
     """
     frames = []
     for path in sorted(directory.glob("Box_*.csv"), key=_box_order):
-        df = pd.read_csv(path, dtype=str, encoding="utf-8-sig")
+        df = pd.read_csv(path, dtype=str, encoding="utf-8-sig",
+                         keep_default_na=False, na_values=[""])
         if df.empty:
             continue
         df = _normalize_verknuepfungen_columns(df)
@@ -1529,9 +1542,10 @@ def process_verknuepfungen(df: pd.DataFrame, indices: dict) -> dict:
                     "recordedRole": recorded_role,
                 }
                 p_lookup = indices.get("person", {}).get(person_val.strip().lower())
-                if p_lookup and 'wikidata_id' in p_lookup:
-                    perf_rel["performer_wikidata_id"] = p_lookup["wikidata_id"]
+                if p_lookup and not p_lookup.get("ambiguous"):
                     perf_rel["_performer_index"] = p_lookup
+                    if 'wikidata_id' in p_lookup:
+                        perf_rel["performer_wikidata_id"] = p_lookup["wikidata_id"]
                 relations.setdefault(objekt_id, []).append(perf_rel)
                 roleperson_emitted = True
 
@@ -1556,9 +1570,10 @@ def process_verknuepfungen(df: pd.DataFrame, indices: dict) -> dict:
                     "recordedRole": recorded_role,
                 }
                 w_lookup = indices.get("werk", {}).get(werk_val.strip().lower())
-                if w_lookup and 'wikidata_id' in w_lookup:
-                    perf_rel["work_wikidata_id"] = w_lookup["wikidata_id"]
+                if w_lookup and not w_lookup.get("ambiguous"):
                     perf_rel["_work_index"] = w_lookup
+                    if 'wikidata_id' in w_lookup:
+                        perf_rel["work_wikidata_id"] = w_lookup["wikidata_id"]
                 relations.setdefault(objekt_id, []).append(perf_rel)
                 datumwerk_emitted = True
 
@@ -1851,7 +1866,7 @@ def _rel_ensemble(ctx: _RelationContext, rel: dict, entry: dict, name: str) -> N
 
 def _rel_ort(ctx: _RelationContext, rel: dict, entry: dict, name: str) -> None:
     # Skip date-like strings that leaked into locations
-    if name and re.match(r'^\d{4}(-\d{2}){0,2}', name):
+    if name and re.match(r'^\d{4}([-/].*)?$', name):
         record_drop("Ortszeile mit Datumswert", _rel_location(rel))
         return
     entry["@type"] = "rico:Place"
@@ -1861,6 +1876,8 @@ def _rel_ort(ctx: _RelationContext, rel: dict, entry: dict, name: str) -> None:
     # semantisch nur zum Datum-Teil — am Ort produziert sie im UI
     # Etiketten wie "Muenchen (erscheinungsdatum)". Hier strippen,
     # damit die Rolle nur dort erscheint, wo sie aussagekraeftig ist.
+    # Eine reine Ortszeile mit "Aufführung" bleibt ebenso ohne typisierte Rolle,
+    # weil das Dashboard nur datierte Aufführungen zaehlt; recordedRole bleibt.
     if (rel.get("rolle") or "").strip().lower() in DATE_ONLY_ROLES:
         entry.pop("role", None)
         entry.pop("m3gim-ontology:derivedFromRole", None)
@@ -1997,14 +2014,21 @@ def _rel_performance(ctx: _RelationContext, rel: dict, entry: dict, name: str) -
             pen = ctx.enrichment_data.get(pwid, {}).get("properties", {})
             if pen:
                 _inject_enrichment(performer, pen, pwid, ctx.authority_labels)
-            _attach_authority_source(performer, rel.get("_performer_index"))
+        _attach_index_fields(
+            performer, {"_index": rel.get("_performer_index")}, "person")
         perf["m3gim-ontology:hasPerformer"] = performer
     if rel.get("performanceOf"):
         work = {"name": rel["performanceOf"], "@type": "m3gim-ontology:MusicalWork"}
         wwid = rel.get("work_wikidata_id", "")
         if wwid and re.match(r'^Q\d+$', wwid):
             work["m3gim-ontology:authorityReference"] = {"@id": f"wd:{wwid}"}
-            _attach_authority_source(work, rel.get("_work_index"))
+            wen = ctx.enrichment_data.get(wwid, {}).get("properties", {})
+            if wen:
+                _inject_enrichment(work, wen, wwid, ctx.authority_labels)
+        work_index = rel.get("_work_index")
+        if work_index and work_index.get("komponist"):
+            work["composer"] = work_index["komponist"]
+        _attach_index_fields(work, {"_index": work_index}, "werk")
         perf["m3gim-ontology:performanceOf"] = work
     if rel.get("auffuehrungsdatum"):
         perf["m3gim-ontology:atDate"] = rel["auffuehrungsdatum"]
@@ -2583,14 +2607,20 @@ def main():
     graph = ([fonds] + konvolute + records + dft_concepts + role_concepts
              + annotations + performances + stage_role_nodes)
 
-    jsonld = {
-        "@context": CONTEXT,
-        "@graph": graph,
+    # A node of its own: any key beside @graph would turn the whole dataset
+    # into a named graph (JSON-LD 1.1, named graphs).
+    dataset = {
+        "@id": DATASET_ID,
+        "@type": "schema:Dataset",
         "m3gim-ontology:exportDate": datetime.now().isoformat(),
         "m3gim-ontology:recordCount": len(records),
         "m3gim-ontology:recordSetCount": len(konvolute),
         "m3gim-ontology:approvedManualMatches": recon_count,
         "m3gim-ontology:lowConfidenceSkipped": recon_low_skipped,
+    }
+    jsonld = {
+        "@context": CONTEXT,
+        "@graph": [dataset, *graph],
     }
 
     # Speichern

@@ -94,7 +94,9 @@ def test_approvals_for_ambiguous_names_are_listed_and_not_counted(staging_run):
 
     for match in blocked:
         assert f"'{match['name']}' ({match['qid']})" in stdout
-    applied = staging_run["jsonld"]["m3gim-ontology:approvedManualMatches"]
+    applied = next(
+        node["m3gim-ontology:approvedManualMatches"] for node in staging_run["jsonld"]["@graph"]
+        if node["@id"] == transform.DATASET_ID)
     assert applied <= len(approved) - len(blocked)
     assert f"{applied} von {len(approved)} freigegebenen" in stdout
 

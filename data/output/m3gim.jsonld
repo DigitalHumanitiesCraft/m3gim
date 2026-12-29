@@ -16,9 +16,22 @@
     "dcterms": "http://purl.org/dc/terms/",
     "name": "rico:name",
     "role": "m3gim-ontology:role",
-    "composer": "m3gim-ontology:composer"
+    "composer": "m3gim-ontology:composer",
+    "m3gim-ontology:sourceProperty": {
+      "@id": "m3gim-ontology:sourceProperty",
+      "@type": "@vocab"
+    }
   },
   "@graph": [
+    {
+      "@id": "m3gim-data:dataset",
+      "@type": "schema:Dataset",
+      "m3gim-ontology:exportDate": "2026-12-29T23:05:15.383385",
+      "m3gim-ontology:recordCount": 1007,
+      "m3gim-ontology:recordSetCount": 19,
+      "m3gim-ontology:approvedManualMatches": 181,
+      "m3gim-ontology:lowConfidenceSkipped": 234
+    },
     {
       "@id": "m3gim-data:UAKUG_NIM",
       "@type": "rico:RecordSet",
@@ -179859,7 +179872,71 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q23085"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1850-08-28",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850-08-28",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 74
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Ortrud",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 74
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -179868,7 +179945,9 @@
               "@id": "http://www.wikidata.org/entity/Q23085"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Ortrud"
       },
       "m3gim-ontology:atDate": "1953-07-23",
       "m3gim-ontology:xlsxSource": {
@@ -179888,7 +179967,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -179897,7 +180028,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1953-07-24",
       "m3gim-ontology:xlsxSource": {
@@ -179913,7 +180045,35 @@
       "@type": "m3gim-ontology:Annotation",
       "m3gim-ontology:performanceOf": {
         "name": "Das Rheingold",
-        "@type": "m3gim-ontology:MusicalWork"
+        "@type": "m3gim-ontology:MusicalWork",
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Fricka",
+        "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 20
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Fricka",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 20
+            }
+          }
+        ]
       },
       "m3gim-ontology:atDate": "1953-07-25",
       "m3gim-ontology:xlsxSource": {
@@ -179933,7 +180093,85 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q324319"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Musikdrama",
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1870-06-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q324319"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Musikdrama",
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q324319"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1870-06-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q324319"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q324319"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 32
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Fricka",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 32
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_5_1)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 32
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -179942,7 +180180,10 @@
               "@id": "http://www.wikidata.org/entity/Q324319"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Fricka",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_5_1)"
       },
       "m3gim-ontology:atDate": "1953-07-26",
       "m3gim-ontology:xlsxSource": {
@@ -179958,7 +180199,22 @@
       "@type": "m3gim-ontology:Annotation",
       "m3gim-ontology:performanceOf": {
         "name": "Siegfried",
-        "@type": "m3gim-ontology:MusicalWork"
+        "@type": "m3gim-ontology:MusicalWork",
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 132
+            }
+          }
+        ]
       },
       "m3gim-ontology:atDate": "1953-07-27",
       "m3gim-ontology:xlsxSource": {
@@ -179978,7 +180234,85 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q272029"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Musikdrama",
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1876-08-17",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Musikdrama",
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1876-08-17",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Waltraute/Zweite Norn",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_5_1)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -179987,7 +180321,10 @@
               "@id": "http://www.wikidata.org/entity/Q272029"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Waltraute/Zweite Norn",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_5_1)"
       },
       "m3gim-ontology:atDate": "1953-07-29",
       "m3gim-ontology:xlsxSource": {
@@ -180007,7 +180344,83 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q1324254"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1865-06-10",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1865-06-10",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 121
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Brangäne",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 121
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 121
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180016,7 +180429,10 @@
               "@id": "http://www.wikidata.org/entity/Q1324254"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Brangäne",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)"
       },
       "m3gim-ontology:atDate": "1953-07-30",
       "m3gim-ontology:xlsxSource": {
@@ -180036,7 +180452,71 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q23085"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1850-08-28",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850-08-28",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 74
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Ortrud",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 74
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180045,7 +180525,9 @@
               "@id": "http://www.wikidata.org/entity/Q23085"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Ortrud"
       },
       "m3gim-ontology:atDate": "1953-08-01",
       "m3gim-ontology:xlsxSource": {
@@ -180065,7 +180547,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180074,7 +180608,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1953-08-02",
       "m3gim-ontology:xlsxSource": {
@@ -180094,7 +180629,71 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q23085"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1850-08-28",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850-08-28",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 74
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Ortrud",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 74
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180103,7 +180702,9 @@
               "@id": "http://www.wikidata.org/entity/Q23085"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Ortrud"
       },
       "m3gim-ontology:atDate": "1953-08-04",
       "m3gim-ontology:xlsxSource": {
@@ -180123,7 +180724,83 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q1324254"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1865-06-10",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1865-06-10",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 121
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Brangäne",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 121
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 121
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180132,7 +180809,10 @@
               "@id": "http://www.wikidata.org/entity/Q1324254"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Brangäne",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)"
       },
       "m3gim-ontology:atDate": "1953-08-05",
       "m3gim-ontology:xlsxSource": {
@@ -180152,7 +180832,71 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q23085"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1850-08-28",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850-08-28",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 74
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Ortrud",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 74
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180161,7 +180905,9 @@
               "@id": "http://www.wikidata.org/entity/Q23085"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Ortrud"
       },
       "m3gim-ontology:atDate": "1953-08-07",
       "m3gim-ontology:xlsxSource": {
@@ -180177,7 +180923,35 @@
       "@type": "m3gim-ontology:Annotation",
       "m3gim-ontology:performanceOf": {
         "name": "Das Rheingold",
-        "@type": "m3gim-ontology:MusicalWork"
+        "@type": "m3gim-ontology:MusicalWork",
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Fricka",
+        "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 20
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Fricka",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 20
+            }
+          }
+        ]
       },
       "m3gim-ontology:atDate": "1953-08-08",
       "m3gim-ontology:xlsxSource": {
@@ -180197,7 +180971,85 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q324319"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Musikdrama",
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1870-06-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q324319"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Musikdrama",
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q324319"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1870-06-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q324319"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q324319"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 32
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Fricka",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 32
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_5_1)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 32
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180206,7 +181058,10 @@
               "@id": "http://www.wikidata.org/entity/Q324319"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Fricka",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_5_1)"
       },
       "m3gim-ontology:atDate": "1953-08-09",
       "m3gim-ontology:xlsxSource": {
@@ -180222,7 +181077,22 @@
       "@type": "m3gim-ontology:Annotation",
       "m3gim-ontology:performanceOf": {
         "name": "Siegfried",
-        "@type": "m3gim-ontology:MusicalWork"
+        "@type": "m3gim-ontology:MusicalWork",
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 132
+            }
+          }
+        ]
       },
       "m3gim-ontology:atDate": "1953-08-10",
       "m3gim-ontology:xlsxSource": {
@@ -180242,7 +181112,85 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q272029"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Musikdrama",
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1876-08-17",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Musikdrama",
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1876-08-17",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Waltraute/Zweite Norn",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_5_1)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180251,7 +181199,10 @@
               "@id": "http://www.wikidata.org/entity/Q272029"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Waltraute/Zweite Norn",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_5_1)"
       },
       "m3gim-ontology:atDate": "1953-08-12",
       "m3gim-ontology:xlsxSource": {
@@ -180271,7 +181222,83 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q1324254"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1865-06-10",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1865-06-10",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 121
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Brangäne",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 121
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 121
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180280,7 +181307,10 @@
               "@id": "http://www.wikidata.org/entity/Q1324254"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Brangäne",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)"
       },
       "m3gim-ontology:atDate": "1953-08-13",
       "m3gim-ontology:xlsxSource": {
@@ -180300,7 +181330,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180309,7 +181391,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1953-08-15",
       "m3gim-ontology:xlsxSource": {
@@ -180329,7 +181412,71 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q23085"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1850-08-28",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850-08-28",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 74
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Ortrud",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 74
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180338,7 +181485,9 @@
               "@id": "http://www.wikidata.org/entity/Q23085"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Ortrud"
       },
       "m3gim-ontology:atDate": "1953-08-16",
       "m3gim-ontology:xlsxSource": {
@@ -180358,7 +181507,83 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q1324254"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1865-06-10",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1865-06-10",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 121
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Brangäne",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 121
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 121
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180367,7 +181592,10 @@
               "@id": "http://www.wikidata.org/entity/Q1324254"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Brangäne",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)"
       },
       "m3gim-ontology:atDate": "1953-08-18",
       "m3gim-ontology:xlsxSource": {
@@ -180387,7 +181615,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180396,7 +181676,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1953-08-19",
       "m3gim-ontology:xlsxSource": {
@@ -180416,7 +181697,71 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q23085"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1850-08-28",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850-08-28",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q23085"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 74
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Ortrud",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 74
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180425,7 +181770,9 @@
               "@id": "http://www.wikidata.org/entity/Q23085"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Ortrud"
       },
       "m3gim-ontology:atDate": "1953-08-21",
       "m3gim-ontology:xlsxSource": {
@@ -180445,7 +181792,83 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q1324254"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1865-06-10",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1865-06-10",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q1324254"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 121
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Brangäne",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 121
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 121
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180454,7 +181877,10 @@
               "@id": "http://www.wikidata.org/entity/Q1324254"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Brangäne",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)"
       },
       "m3gim-ontology:atDate": "1953-08-22",
       "m3gim-ontology:xlsxSource": {
@@ -180474,7 +181900,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -180483,7 +181961,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1953-08-23",
       "m3gim-ontology:xlsxSource": {
@@ -181283,7 +182762,73 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q272029"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Musikdrama",
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1876-08-17",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Musikdrama",
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1876-08-17",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 27
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Waltraute",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 27
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -181292,7 +182837,9 @@
               "@id": "http://www.wikidata.org/entity/Q272029"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Waltraute"
       },
       "m3gim-ontology:atDate": "1951-08-04",
       "m3gim-ontology:xlsxSource": {
@@ -181328,7 +182875,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -181337,7 +182936,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1951-07-30",
       "m3gim-ontology:xlsxSource": {
@@ -181385,7 +182985,22 @@
       "@type": "m3gim-ontology:Annotation",
       "m3gim-ontology:performanceOf": {
         "name": "Siegfried",
-        "@type": "m3gim-ontology:MusicalWork"
+        "@type": "m3gim-ontology:MusicalWork",
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 132
+            }
+          }
+        ]
       },
       "m3gim-ontology:atDate": "1951-08-02",
       "m3gim-ontology:xlsxSource": {
@@ -181405,7 +183020,85 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q272029"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Musikdrama",
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1876-08-17",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Musikdrama",
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1876-08-17",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Waltraute/Zweite Norn",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_5_1)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -181414,7 +183107,10 @@
               "@id": "http://www.wikidata.org/entity/Q272029"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Waltraute/Zweite Norn",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_5_1)"
       },
       "m3gim-ontology:atDate": "1951-08-04",
       "m3gim-ontology:xlsxSource": {
@@ -181434,7 +183130,46 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q190891"
         },
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Magdalene",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Magdalene",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "index",
@@ -181467,7 +183202,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -181476,7 +183263,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1951-08-07",
       "m3gim-ontology:xlsxSource": {
@@ -181496,7 +183284,46 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q190891"
         },
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Magdalene",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Magdalene",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "index",
@@ -181529,7 +183356,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -181538,7 +183417,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1951-08-10",
       "m3gim-ontology:xlsxSource": {
@@ -181586,7 +183466,22 @@
       "@type": "m3gim-ontology:Annotation",
       "m3gim-ontology:performanceOf": {
         "name": "Siegfried",
-        "@type": "m3gim-ontology:MusicalWork"
+        "@type": "m3gim-ontology:MusicalWork",
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 132
+            }
+          }
+        ]
       },
       "m3gim-ontology:atDate": "1951-08-13",
       "m3gim-ontology:xlsxSource": {
@@ -181606,7 +183501,85 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q272029"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Musikdrama",
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1876-08-17",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Musikdrama",
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1876-08-17",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Waltraute/Zweite Norn",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_5_1)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -181615,7 +183588,10 @@
               "@id": "http://www.wikidata.org/entity/Q272029"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Waltraute/Zweite Norn",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_5_1)"
       },
       "m3gim-ontology:atDate": "1951-08-15",
       "m3gim-ontology:xlsxSource": {
@@ -181635,7 +183611,46 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q190891"
         },
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Magdalene",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Magdalene",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "index",
@@ -181668,7 +183683,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -181677,7 +183744,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1951-08-18",
       "m3gim-ontology:xlsxSource": {
@@ -181697,7 +183765,46 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q190891"
         },
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Magdalene",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Magdalene",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "index",
@@ -181730,7 +183837,46 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q190891"
         },
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Magdalene",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Magdalene",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "index",
@@ -181763,7 +183909,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -181772,7 +183970,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1951-08-22",
       "m3gim-ontology:xlsxSource": {
@@ -181792,7 +183991,46 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q190891"
         },
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Magdalene",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Magdalene",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "index",
@@ -181825,7 +184063,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -181834,7 +184124,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1951-08-25",
       "m3gim-ontology:xlsxSource": {
@@ -181854,7 +184145,46 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q190891"
         },
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Magdalene",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Magdalene",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "index",
@@ -182431,7 +184761,46 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q190891"
         },
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Magdalene",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Magdalene",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "index",
@@ -182480,7 +184849,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -182489,7 +184910,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1951-07-30",
       "m3gim-ontology:xlsxSource": {
@@ -182537,7 +184959,22 @@
       "@type": "m3gim-ontology:Annotation",
       "m3gim-ontology:performanceOf": {
         "name": "Siegfried",
-        "@type": "m3gim-ontology:MusicalWork"
+        "@type": "m3gim-ontology:MusicalWork",
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 132
+            }
+          }
+        ]
       },
       "m3gim-ontology:atDate": "1951-08-02",
       "m3gim-ontology:xlsxSource": {
@@ -182557,7 +184994,85 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q272029"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Musikdrama",
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1876-08-17",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Musikdrama",
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1876-08-17",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Waltraute/Zweite Norn",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_5_1)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -182566,7 +185081,10 @@
               "@id": "http://www.wikidata.org/entity/Q272029"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Waltraute/Zweite Norn",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_5_1)"
       },
       "m3gim-ontology:atDate": "1951-08-04",
       "m3gim-ontology:xlsxSource": {
@@ -182586,7 +185104,46 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q190891"
         },
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Magdalene",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Magdalene",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "index",
@@ -182619,7 +185176,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -182628,7 +185237,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1951-08-07",
       "m3gim-ontology:xlsxSource": {
@@ -182648,7 +185258,46 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q190891"
         },
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Magdalene",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Magdalene",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "index",
@@ -182681,7 +185330,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -182690,7 +185391,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1951-08-10",
       "m3gim-ontology:xlsxSource": {
@@ -182738,7 +185440,22 @@
       "@type": "m3gim-ontology:Annotation",
       "m3gim-ontology:performanceOf": {
         "name": "Siegfried",
-        "@type": "m3gim-ontology:MusicalWork"
+        "@type": "m3gim-ontology:MusicalWork",
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 132
+            }
+          }
+        ]
       },
       "m3gim-ontology:atDate": "1951-08-13",
       "m3gim-ontology:xlsxSource": {
@@ -182758,7 +185475,85 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q272029"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Musikdrama",
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1876-08-17",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Musikdrama",
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1876-08-17",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q272029"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Waltraute/Zweite Norn",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_5_1)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 48
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -182767,7 +185562,10 @@
               "@id": "http://www.wikidata.org/entity/Q272029"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Waltraute/Zweite Norn",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_5_1)"
       },
       "m3gim-ontology:atDate": "1951-08-15",
       "m3gim-ontology:xlsxSource": {
@@ -182787,7 +185585,46 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q190891"
         },
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Magdalene",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Magdalene",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "index",
@@ -182820,7 +185657,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -182829,7 +185718,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1951-08-18",
       "m3gim-ontology:xlsxSource": {
@@ -182849,7 +185739,46 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q190891"
         },
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Magdalene",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Magdalene",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "index",
@@ -182882,7 +185811,46 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q190891"
         },
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Magdalene",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Magdalene",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "index",
@@ -182915,7 +185883,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -182924,7 +185944,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1951-08-22",
       "m3gim-ontology:xlsxSource": {
@@ -182944,7 +185965,46 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q190891"
         },
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Magdalene",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Magdalene",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "index",
@@ -182977,7 +186037,59 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q220340"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1882-07-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1882-07-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q220340"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 94
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -182986,7 +186098,8 @@
               "@id": "http://www.wikidata.org/entity/Q220340"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard"
       },
       "m3gim-ontology:atDate": "1951-08-25",
       "m3gim-ontology:xlsxSource": {
@@ -183006,7 +186119,46 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q190891"
         },
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Magdalene",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_4)",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Magdalene",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_4)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 31
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "index",
@@ -183487,7 +186639,85 @@
         "m3gim-ontology:authorityReference": {
           "@id": "wd:Q324319"
         },
+        "m3gim-ontology:wdComposer": "Richard Wagner",
+        "m3gim-ontology:wdGenre": [
+          "Musikdrama",
+          "Oper"
+        ],
+        "m3gim-ontology:wdPremiereDate": "1870-06-26",
+        "m3gim-ontology:wdPublicationDate": "1850",
         "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdComposer",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "Richard Wagner",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q324319"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdGenre",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": [
+              "Musikdrama",
+              "Oper"
+            ],
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q324319"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPremiereDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1870-06-26",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q324319"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:wdPublicationDate",
+            "m3gim-ontology:sourceKind": "wikidata",
+            "m3gim-ontology:sourceValue": "1850",
+            "dcterms:source": {
+              "@id": "http://www.wikidata.org/entity/Q324319"
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "composer",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 32
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:sungPart",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Fricka",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 32
+            }
+          },
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Wagner, Richard (UAKUG/NIM_007_5_1)",
+            "dcterms:source": {
+              "@id": "urn:sha256:0e2fdde88ea78dd82fe23ed3446ad95b1b7c65fc8a12f32f5e9eff65da8067c3"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Werkindex",
+              "m3gim-ontology:xlsxRow": 32
+            }
+          },
           {
             "m3gim-ontology:sourceProperty": "m3gim-ontology:authorityReference",
             "m3gim-ontology:sourceKind": "wikidata",
@@ -183496,7 +186726,10 @@
               "@id": "http://www.wikidata.org/entity/Q324319"
             }
           }
-        ]
+        ],
+        "composer": "Wagner, Richard",
+        "m3gim-ontology:sungPart": "Fricka",
+        "m3gim-ontology:indexNote": "Wagner, Richard (UAKUG/NIM_007_5_1)"
       },
       "m3gim-ontology:atDate": "1951-08-01",
       "m3gim-ontology:xlsxSource": {
@@ -185034,7 +188267,22 @@
       },
       "m3gim-ontology:hasPerformer": {
         "name": "Mödl, Martha",
-        "@type": "rico:Person"
+        "@type": "rico:Person",
+        "m3gim-ontology:indexNote": "Sängerin",
+        "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Sängerin",
+            "dcterms:source": {
+              "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Personenindex",
+              "m3gim-ontology:xlsxRow": 239
+            }
+          }
+        ]
       },
       "m3gim-ontology:xlsxSource": {
         "m3gim-ontology:xlsxSheet": "Box 5",
@@ -186000,7 +189248,22 @@
       },
       "m3gim-ontology:hasPerformer": {
         "name": "Georges Alvès",
-        "@type": "rico:Person"
+        "@type": "rico:Person",
+        "m3gim-ontology:indexNote": "Sänger",
+        "m3gim-ontology:propertySource": [
+          {
+            "m3gim-ontology:sourceProperty": "m3gim-ontology:indexNote",
+            "m3gim-ontology:sourceKind": "index",
+            "m3gim-ontology:sourceValue": "Sänger",
+            "dcterms:source": {
+              "@id": "urn:sha256:1677e97e3f18fc24102b116b0b62a1bc7c757acaf773eee487d033cac304d44e"
+            },
+            "m3gim-ontology:xlsxSource": {
+              "m3gim-ontology:xlsxSheet": "Personenindex",
+              "m3gim-ontology:xlsxRow": 90
+            }
+          }
+        ]
       },
       "m3gim-ontology:xlsxSource": {
         "m3gim-ontology:xlsxSheet": "Box 6",
@@ -198217,10 +201480,5 @@
         "m3gim-ontology:xlsxRow": 383
       }
     }
-  ],
-  "m3gim-ontology:exportDate": "2026-12-29T21:45:42.750042",
-  "m3gim-ontology:recordCount": 1007,
-  "m3gim-ontology:recordSetCount": 19,
-  "m3gim-ontology:approvedManualMatches": 181,
-  "m3gim-ontology:lowConfidenceSkipped": 234
+  ]
 }

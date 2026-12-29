@@ -22,6 +22,7 @@
 @prefix agrelon:          <https://d-nb.info/standards/elementset/agrelon#> .
 @prefix skos:             <http://www.w3.org/2004/02/skos/core#> .
 @prefix owl:              <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:              <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:             <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:              <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms:          <http://purl.org/dc/terms/> .
@@ -208,25 +209,25 @@ m3gim-ontology:recordedType
     a owl:DatatypeProperty ;
     rdfs:label "erfasster Typ"@de , "recorded type"@en ;
     rdfs:comment "Unveränderter Wert der Typzelle einer Verknüpfungszeile. Er beschreibt die Erfassungsaussage und klassifiziert keine historische Entität."@de ;
-    rdfs:domain m3gim-ontology:Annotation ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://dhcraft.org/m3gim/ontology> .
+    rdfs:isDefinedBy <https://dhcraft.org/m3gim/ontology> ;
+    skos:editorialNote "Ohne rdfs:domain, weil die Property auch an dokumentlokalen Nennungen von Personen, Orten und Werken steht. Eine Domain würde diese zu Annotationen erklären."@de .
 
 m3gim-ontology:recordedValue
     a owl:DatatypeProperty ;
     rdfs:label "erfasster Wert"@de , "recorded value"@en ;
     rdfs:comment "Unveränderter Wert der Namens- oder Wertzelle einer Verknüpfungszeile."@de ;
-    rdfs:domain m3gim-ontology:Annotation ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://dhcraft.org/m3gim/ontology> .
+    rdfs:isDefinedBy <https://dhcraft.org/m3gim/ontology> ;
+    skos:editorialNote "Ohne rdfs:domain, weil die Property auch an dokumentlokalen Nennungen von Personen, Orten und Werken steht. Eine Domain würde diese zu Annotationen erklären."@de .
 
 m3gim-ontology:recordedRole
     a owl:DatatypeProperty ;
     rdfs:label "erfasste Rolle"@de , "recorded role"@en ;
     rdfs:comment "Unveränderter Wert der Rollenzelle einer Verknüpfungszeile. Ein leerer Quellwert bleibt abwesend."@de ;
-    rdfs:domain m3gim-ontology:Annotation ;
     rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://dhcraft.org/m3gim/ontology> .
+    rdfs:isDefinedBy <https://dhcraft.org/m3gim/ontology> ;
+    skos:editorialNote "Ohne rdfs:domain, weil die Property auch an dokumentlokalen Nennungen von Personen, Orten und Werken steht. Eine Domain würde diese zu Annotationen erklären."@de .
 
 m3gim-ontology:datingEvidence
     a owl:DatatypeProperty ;
@@ -554,10 +555,10 @@ m3gim-ontology:wdInception
 # ---------------------------------------------------------------------------
 
 m3gim-ontology:sourceProperty
-    a owl:DatatypeProperty ;
+    a owl:ObjectProperty ;
     rdfs:label "belegte Eigenschaft"@de , "sourced property"@en ;
-    rdfs:comment "Name der ausgegebenen Eigenschaft, deren Herkunft der Deskriptor beschreibt."@de ;
-    rdfs:range xsd:string ;
+    rdfs:comment "Ausgegebene Eigenschaft, deren Herkunft der Deskriptor beschreibt."@de ;
+    rdfs:range rdf:Property ;
     rdfs:isDefinedBy <https://dhcraft.org/m3gim/ontology> .
 
 m3gim-ontology:sourceKind
@@ -571,8 +572,8 @@ m3gim-ontology:sourceValue
     a owl:DatatypeProperty ;
     rdfs:label "ursprünglicher Quellwert"@de , "original source value"@en ;
     rdfs:comment "Wert in der angegebenen Index- oder Autoritätsquelle vor der Serialisierung."@de ;
-    rdfs:range xsd:string ;
-    rdfs:isDefinedBy <https://dhcraft.org/m3gim/ontology> .
+    rdfs:isDefinedBy <https://dhcraft.org/m3gim/ontology> ;
+    skos:editorialNote "Ohne rdfs:range, weil Koordinaten als Zahl und alle übrigen Werte als Zeichenkette stehen."@de .
 
 m3gim-ontology:xlsxSheet
     a owl:DatatypeProperty ;
@@ -602,9 +603,9 @@ m3gim-ontology:dataPointId
 # ---------------------------------------------------------------------------
 # Datatype Properties, Kennzahlen des Exports
 # ---------------------------------------------------------------------------
-# Diese Properties stehen am Wurzelknoten der Serialisierung, der keinen Typ
-# trägt. Eine Domain lässt sich deshalb nicht angeben. Ein eigener Knoten für
-# den Datensatz würde die Angaben adressierbar machen.
+# Diese Properties stehen am Knoten m3gim-data:dataset vom Typ schema:Dataset.
+# Neben @graph würden sie den Datensatz nach JSON-LD 1.1 zu einem benannten
+# Graphen machen und den Standardgraphen leeren.
 
 m3gim-ontology:exportDate
     a owl:DatatypeProperty ;

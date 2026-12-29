@@ -31,7 +31,7 @@ SHIPPED = REPO_ROOT / "docs" / "data" / "m3gim.jsonld"
 # transform.py rejects an incomplete standard run before producing JSON-LD.
 NORMDATA_FILES = ("wikidata-reconciliation.json", "wikidata-enrichment.json")
 
-# The only root value that belongs to the run and not to the data.
+# The only value that belongs to the run and not to the data.
 RUN_DATE = "m3gim-ontology:exportDate"
 
 # A run on redirected sources says nothing about the published file.
@@ -40,6 +40,10 @@ REDIRECTED = sorted(
                       "M3GIM_VOCAB_PATH")
     if os.environ.get(name)
 )
+
+
+def _drop_run_date(data: dict) -> str | None:
+    return next((node.pop(RUN_DATE) for node in data["@graph"] if RUN_DATE in node), None)
 
 
 def _source_output_dir() -> Path:
@@ -62,7 +66,7 @@ def _run_transform(out_dir: Path) -> dict:
     target = out_dir / "m3gim.jsonld"
     assert target.exists(), f"transform.py hat nicht nach $M3GIM_OUTPUT_DIR ({out_dir}) geschrieben"
     data = json.loads(target.read_text(encoding="utf-8"))
-    assert data.pop(RUN_DATE, None), f"{RUN_DATE} fehlt im Lauf"
+    assert _drop_run_date(data), f"{RUN_DATE} fehlt im Lauf"
     return data
 
 
@@ -74,7 +78,7 @@ def fresh_run(tmp_path_factory) -> dict:
 @pytest.mark.skipif(bool(REDIRECTED), reason=f"Umgeleiteter Lauf: {REDIRECTED}")
 def test_shipped_data_equals_a_fresh_run(fresh_run):
     shipped = json.loads(SHIPPED.read_text(encoding="utf-8"))
-    shipped.pop(RUN_DATE, None)
+    _drop_run_date(shipped)
     differing = [
         (new.get("@id"), old.get("@id"))
         for new, old in zip(fresh_run["@graph"], shipped["@graph"], strict=False)

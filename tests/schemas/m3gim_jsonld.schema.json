@@ -13,11 +13,9 @@
       "type": "array",
       "minItems": 1,
       "items": { "$ref": "#/$defs/graphNode" }
-    },
-    "m3gim-ontology:exportDate": { "type": "string" },
-    "m3gim-ontology:recordCount": { "type": "integer", "minimum": 0 },
-    "m3gim-ontology:recordSetCount": { "type": "integer", "minimum": 0 }
+    }
   },
+  "additionalProperties": false,
   "$defs": {
     "graphNode": {
       "type": "object",
@@ -29,8 +27,11 @@
         },
         "@type": {
           "type": "string",
-          "enum": ["rico:Record", "rico:RecordSet", "skos:Concept", "m3gim-ontology:Annotation", "m3gim-ontology:Performance", "m3gim-ontology:StageRole"]
+          "enum": ["schema:Dataset", "rico:Record", "rico:RecordSet", "skos:Concept", "m3gim-ontology:Annotation", "m3gim-ontology:Performance", "m3gim-ontology:StageRole"]
         },
+        "m3gim-ontology:exportDate": { "type": "string" },
+        "m3gim-ontology:recordCount": { "type": "integer", "minimum": 0 },
+        "m3gim-ontology:recordSetCount": { "type": "integer", "minimum": 0 },
         "rico:identifier": { "type": "string" },
         "rico:title": { "type": "string" },
         "rico:date": {
