@@ -38,6 +38,26 @@ function stackKey(bin, part) {
   return String(part.key).startsWith(prefix) ? String(part.key).slice(prefix.length) : String(part.key);
 }
 
+/**
+ * Axis labels at the centre of the bars. A bar covers whole years, so a label
+ * at a numeric tick would stand at its edge and be read as the next year.
+ * @param {number} first start year of the first bar
+ * @param {[number, number]} domain visible years, the end exclusive
+ * @param {number} step years per bar
+ * @returns {{at: number, label: string}[]}
+ */
+export function timeAxisTicks(first, domain, step) {
+  const starts = [];
+  for (let year = first; year < domain[1]; year += step) {
+    const centre = year + step / 2;
+    if (centre >= domain[0] && centre <= domain[1]) starts.push(year);
+  }
+  const every = Math.ceil(starts.length / (step === 1 ? 12 : 8));
+  return starts.filter((_, index) => index % every === 0).map(year => ({
+    at: year + step / 2, label: step === 1 ? String(year) : `${year}–${year + step - 1}`,
+  }));
+}
+
 export function renderTime(host, context) {
   clear(host);
   const grouping = context.config.grouping || 'year';
@@ -66,9 +86,11 @@ export function renderTime(host, context) {
   const svg = svgEl('svg', { class: 'dashboard-svg', viewBox: `0 0 ${width} ${height}`,
     role: 'group', 'aria-label': `Zeitverteilung nach Dokumentdatum. ${dated.length} Zeitgruppen über einer kontinuierlichen Jahresachse.` });
   const x = d3.scaleLinear().domain(domain).range([margin.left, width - margin.right]);
+  const ticks = timeAxisTicks(fullRange[0], domain, step);
   const y = d3.scaleLinear().domain([0, d3.max(shown, bin => bin.count) || 1]).nice().range([height - margin.bottom, margin.top]);
   d3.select(svg).append('g').attr('transform', `translate(0,${height - margin.bottom})`)
-    .call(d3.axisBottom(x).ticks(8).tickFormat(d3.format('d')));
+    .call(d3.axisBottom(x).tickValues(ticks.map(tick => tick.at))
+      .tickFormat((_, index) => ticks[index].label));
   d3.select(svg).append('g').attr('transform', `translate(${margin.left},0)`).call(d3.axisLeft(y).ticks(5));
   const marks = svgEl('g'); svg.appendChild(marks);
   for (const bin of shown) {
