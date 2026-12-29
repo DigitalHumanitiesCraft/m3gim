@@ -43,6 +43,8 @@ The data mirror carries the marker `data_quality` and checks source cleanliness 
 
 The contract between the layers is the value list `Typ-Rolle.csv`. A recorded value outside the value list is a data mirror finding. A value that stands in the value list but is missing from the vocabulary is an invariant finding, because then the model lags behind.
 
+`scripts/check-before-push.py` joins what has to pass before a push to `main`: the shipped data against a fresh pipeline run, the Node tests and the invariants without a browser. Browser tests and the data mirror stay separate runs.
+
 ## The three test modes and the pass-through policy
 
 Hard tests assert a structural invariant and must be green. They catch crashes and silent data loss as well as referential, namespace and identifier guarantees.
@@ -97,7 +99,7 @@ The per-file list is the directory itself together with the module docstrings. T
 | 01 to 19 | The generated dataset against the source. Schema, string hygiene, roundtrip of object and link tables, referential integrity, frontend contract, Wikidata provenance and typing, regression baselines, determinism of the run, mobility, agent relations, finance, parse units, vocabulary coverage, the dating model and its meta contract. |
 | 20 to 39 | Model extensions and provenance. Source reference down to the cell, anchor records, coordinates, role hygiene, composer uniqueness, mobility clusters and events, term conformance against RiC-O and AgRelOn, stage parts and performances, quality flags, document vocabulary, freshness of the published copy, identifier stability, index completeness, the dropdown export, the confirmed modelling rules, calendar validity of the dates. |
 | 40 to 52 | Artefacts beside the dataset. Vocabulary gate in both directions, naming convention, the narrow Turtle reader of the pipeline, the generated model page, the read sites of the evaluation scripts, reconciliation and approval logic, integrity of the knowledge base, the sender side of correspondence, footer and markup hygiene of the delivered pages, link proposals, role positions of an agent relation, dating scope and rank. |
-| 60 to 73 | Source layer, reports and preservation. CSV paths, orphan and unmodelled links, recording value lists, diagnostics, duplicate stage parts, report accounting, data preservation under failed input, requests, writes or backup replacement, place coordinates and the admission of authority matches. |
+| 60 to 76 | Source layer, reports and preservation. CSV paths, orphan and unmodelled links, recording value lists, diagnostics, duplicate stage parts, report accounting, data preservation under failed input, requests, writes or backup replacement, place coordinates and the admission of authority matches. |
 | `tests/frontend/` | Node unit tests of the DOM-free frontend functions, plus browser-bound pytest modules for the smoke run, stable shared-view contracts, register and holdings behaviour, map keyboard operation and basket downloads. |
 
 The numbering has gaps and collisions. Numbers are stable identifiers rather than a continuous index, so a retired module does not free its number, and several numbers carry two modules each. A reference by number alone is therefore ambiguous and has to name the file.
@@ -107,6 +109,8 @@ Beside the numbered modules the directory holds `conftest.py` with the session-s
 The source-diagnostics checks compare the validator's valid target keys with the actual transformed hierarchy, including synthetic intermediate Folio parents. Isolated boundary cases preserve null-value and literal-cell semantics, deterministic join repair and the distinction between missing source content and a valid Folio row. Calendar checks assert accepted partial/season forms, rejected impossible dates and source-row W010 warnings for both midnight timestamp separators. Valid dates remain unflagged; shared processing-status normalisation accepts recorded variants while unknown values retain E004. Report links are checked from an overridden output directory. A diagnostic refactoring also needs a comparison with the former transformation output; two identical candidate runs establish determinism alone.
 
 Relative Markdown links are checked across the root entry documents, maintained knowledge and the reports and migration evidence under `data/`. Historical statements retain their dated meaning, while their references must remain reachable after consolidation.
+
+`test_74_pipeline_diagnostics.py` checks that a run reports data problems, `test_75_displayed_values.py` compares the displayed values with the recorded cells, and `test_76_index_and_role_preservation.py` checks composers, stage parts and roles against the index. `test_71_pipeline_preservation.py` reruns the Wikidata alignment offline on the shipped file and requires every approved match to stay with its composer.
 
 ## Vocabulary gates
 

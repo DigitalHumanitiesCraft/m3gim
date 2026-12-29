@@ -31,12 +31,23 @@ This section carries what the next session needs. Accepted future work lives in 
 - The project lead still needs to assess the [corrected M12 candidate](#2026-12-12-m12-finish) in an unaided [T1–T10 and A12 run](plan.md#remaining-acceptance). The cataloguing team owns the [unresolved targets](#recording-decisions).
 - The fifth reading of `ui-variant-r2` on 2026-12-09 withheld acceptance of `c4e2480`. Only a changed, stable revision awaits review against the dated findings and [plan](plan.md). The project lead decides the scope of free text. Include quality flags, undated place labels, the 1953 place grouping and the T6 examples in that review.
 - The earlier `ui-variant` remains unaccepted. Its November reading is historical evidence. The second round remains separate from the M12 review on main.
+- Who accepts version 0.9 is open, the technical lead or the professorship that leads the project. Whether 0.9 may be released with known gaps in the source data belongs to the same decision.
+- The technical lead compares `0.9.1a`, `0.9.1b` and `0.9.1c` once each shows a complete first state, and decides which one continues.
 - The release label still identifies `0.9-rc.1` on a later code base. The user controls tags and publication.
 - Settle the scope of the recording sheets before any replacement. Confirm the role discrepancy at NIM_139 folio 104. The BibTeX count for a location and its dating on one row remains undecided. AF-11 remains open for rounded publication dates without cached precision beyond the [corrected Q731927 case](#2026-12-12-grouping-identifiers).
 
 ## Entries
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register. The full wording of condensed entries stands in [journal-archive.md](journal-archive.md).
+
+### 2026-12-29 Full review and release of main
+
+- Trigger: the technical lead asked for a complete check of data, pipeline, model and documents.
+- Found: the [review](../data/reports/full-review-2026-12-29.md) names losses in the pipeline, tests that could not fail, and source errors for the cataloguing team.
+- Changed: composers and stage parts, place names with additions, run diagnostics, the tests against the source, agent instructions, README and changelog. A Wikidata alignment now distinguishes works of one title by composer and never replaces an approved match. The Wikidata requests carry the project address instead of an e-mail address.
+- Decided by the technical lead, 2026-12-29: details from the unpublished archive inventory may stand in the repository ([specification](specification.md)), `main` is pushed, and three new implementations start on `0.9.1a`, `0.9.1b` and `0.9.1c`.
+- Rejected: changing the source tables. The errors go to the cataloguing team.
+- Evidence: `python scripts/check-before-push.py`; `tests/test_71_pipeline_preservation.py` fails once the composer is taken out of the key. No alignment was run against Wikidata.
 
 ### 2026-12-25 Condensed 2026-02-19 to 2026-12-09
 

@@ -4,21 +4,18 @@ Each version states its number, date and review status. The status follows three
 
 ## Unreleased
 
-Status: built, on the branch `ui-variant` (pushed to origin for safekeeping). Not merged, not published.
+Status: built, on `main` and published with the site. No version number is assigned and no tag set.
 
-- The tab list keeps its width on phones, so views can be switched below 700 pixels again (`tests/frontend/test_phone_navigation.py`, which fails on the published state).
-- Interface text uses no middle dot as separator. Counts stand as label and number, enumerations are joined by commas, page titles name the page and the project (`tests/test_72_interface_separators.py`).
-- Dashboard panels and the network carry their coverage as a compact count with the explanation in its tooltip. The network count opens the same cut in Bestand. The pressed preset button alone marks an active view pair.
-- Bestand and Indizes show a provenance key for plain source values, supplemented values and Wikidata matches. The register Wikidata mark takes the match colour used everywhere else.
-- The empty basket says in one sentence how documents get into it.
-- Unused frontend exports and the tests that only exercised them were removed.
-- Proposed number 0.10.0. The research coordination confirmed the three-place number on 2026-11-15; the tag stays with the user.
-- Semicolons and dashes no longer join statements in interface strings, and executable checks now cover explanatory sentences above figures, empty views, the coverage counts' path to their data and the connectors (`tests/frontend/test_interface_rules.py`, `tests/test_72_interface_separators.py`). They fail on the published state.
-- Below 700 pixels an arrow at the right edge of the band shows that further views follow and scrolls to them.
-- `docs/js/views/karte-data.js` and `scripts/assemble-verknuepfungen.py` were removed after every importer moved to `docs/js/data/place-evidence.js`.
-- A separate branch `ui-variant-sidebar` starts the filter column folded at every width. It lowers the visible text elements of the first screen, yet no research view meets the density limits of the `work` profile yet.
+- The dashboard keeps every source row when marks from two panels are combined, and its exports name the row behind each filter (M12, 2026-12-12).
+- Works carry the composer of the work index and stage parts carry their work wherever the source binds them.
+- Places given with a country or an addition are recognised, and the application reports data problems of a run instead of passing over them.
+- The two tests that compared the graph with itself now compare it with the source tables.
+- A new Wikidata alignment keeps every approved match and tells works of the same title apart by their composer. The requests identify the project without an e-mail address.
+- `scripts/check-before-push.py` runs the checks that have to pass before a push.
 
-Checked: Node unit suite, Python invariants and browser suite as recorded in [knowledge/plan.md](knowledge/plan.md). Unchecked: scholarly validation of any view.
+Checked: Node unit suite, Python invariants and a fresh pipeline run against the shipped data. Known source defects stay red in the data quality tests. Unchecked: scholarly validation of any view.
+
+Not on `main`: the branches `ui-variant*` hold interface drafts that were not accepted. The branches `0.9.1a`, `0.9.1b` and `0.9.1c` hold three new implementations under construction, started from `0.9.1-basis`.
 
 ## Knowledge curation, 2026-11-15
 

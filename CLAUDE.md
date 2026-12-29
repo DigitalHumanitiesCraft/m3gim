@@ -10,11 +10,11 @@ Project identity, requirements and version definitions live in [knowledge/specif
 
 ## Lanes and delegation
 
-The project lead authorised the stabilisation work and one commit per achieved milestone. Follow-up review checks the result, relevant tests and knowledge before committing. This authorisation persists across turns; do not ask for the same commit permission again. Commits use German descriptions and a truthful Co-Authored-By trailer. This Codex-led stabilisation work uses `Co-Authored-By: Codex <noreply@openai.com>`.
+Check the result, the relevant tests and the affected knowledge before committing. Commits use German descriptions and a Co-Authored-By trailer that names the agent which did the work.
 
-Use Sol 5.6 for delegated work in this stabilisation session, as explicitly approved by the project lead. Give agents bounded tasks and disjoint write sets; root integrates and verifies their reports against actual files. Existing global model preferences are subject to this explicit override.
+Give delegated agents bounded tasks and disjoint write sets. The delegating agent integrates their work and verifies their reports against the actual files.
 
-Communicate in compact, substantive German paragraphs. Ask only for a necessary decision or missing input. When the user is discussing a proposal, evaluate it without silently implementing it. Keep draft, implementation, technical verification and user acceptance separate. A local commit does not authorise pushing, deployment or external communication.
+Communicate in compact, substantive German paragraphs. Ask only for a necessary decision or missing input. When the user is discussing a proposal, evaluate it without silently implementing it. Keep draft, implementation, technical verification and user acceptance separate. A push to `main` publishes the site. Run `python scripts/check-before-push.py` first and push only what the technical lead has released. A local commit authorises neither a push nor external communication.
 
 ## Binding conventions
 
@@ -51,6 +51,7 @@ The invariant suite must pass. Source-data checks report the named source defect
 - Never hand-edit `docs/data/m3gim.jsonld`; it is generated from `data/output/` through `build-views.py`. The world geometry in `docs/data/geo/` is separately shipped.
 - Source formats, identifier exceptions and pipeline compensations belong to [knowledge/data.md](knowledge/data.md). Do not rewrite recording values to conceal data errors.
 - Transformation requires the reconciliation and enrichment files in its output directory. A deliberate run without them uses `M3GIM_ALLOW_NO_WIKIDATA=1`; ordinary isolated runs must retain the authority inputs.
+- Never send an e-mail address or another personal identifier to an outside service. The Wikidata scripts name the project by its address on the web.
 - Run `python scripts/verify-manual-approvals.py` after every batch of manual Wikidata approvals. Its offline exception is `SKIP_VERIFY_MANUAL=1`.
 - Personal research source documents `antrag.md` and `handreichung.md` belong in the Obsidian vault, never in this repository. From a repository session the vault remains read-only.
 - Do not discard unrelated work, apply an old stash automatically, bypass hooks or perform destructive Git operations without the user's explicit request.

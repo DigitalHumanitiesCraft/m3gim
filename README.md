@@ -2,9 +2,9 @@
 
 M³GIM is a digital humanities pilot study on the mobility and the knowledge production of a twentieth-century mezzo-soprano, built on the partial fonds UAKUG/NIM at the university archive of the University of Music and Performing Arts Graz. The cataloguing team records the material in tables, a Python pipeline transforms that recording into JSON-LD modelled in RiC-O 1.1 with the m3gim extension and AgRelOn, and a static single-page application on GitHub Pages links dashboard findings to records and supporting source rows. Links without an identified record remain in the [cataloguing review](knowledge/journal.md#recording-decisions). Promptotyping is the context and knowledge engineering method behind the repository, so the maintained knowledge base in `knowledge/` is the source of truth and the code is the derived artefact.
 
-The published application is available at [dhcraft.org/m3gim](https://dhcraft.org/m3gim). It serves the pushed state of `main`. The [current plan](knowledge/plan.md) records the implemented state, its verification and the pending user acceptance.
+The published application is available at [dhcraft.org/m3gim](https://dhcraft.org/m3gim). It serves the pushed state of `main`, and three new implementations are under construction on the branches `0.9.1a`, `0.9.1b` and `0.9.1c`. The [current plan](knowledge/plan.md) records the implemented state, its verification and the pending user acceptance.
 
-The tagged [partner preview 0.9-rc.1](https://github.com/DigitalHumanitiesCraft/m3gim/releases/tag/v0.9-rc.1) identifies `2079f27`. `main` includes the [later dashboard corrections](knowledge/journal.md#2026-12-12-m12-finish). The project lead and partners still need to assess the [tasks and paired comparisons](knowledge/plan.md#source-backed-task-samples). [CHANGELOG.md](CHANGELOG.md) records the release history.
+The tagged [partner preview 0.9-rc.1](https://github.com/DigitalHumanitiesCraft/m3gim/releases/tag/v0.9-rc.1) identifies `2079f27`. `main` is ahead of that tag and includes the [later dashboard corrections](knowledge/journal.md#2026-12-12-m12-finish) and the [review of data, pipeline and model](data/reports/full-review-2026-12-29.md). The project lead and partners still need to assess the [tasks and paired comparisons](knowledge/plan.md#source-backed-task-samples). [CHANGELOG.md](CHANGELOG.md) records the release history.
 
 ## Structure
 
@@ -78,6 +78,14 @@ Three points mislead easily in a fresh clone.
 - `docs/data/m3gim.jsonld` is the single archival data source of the frontend and is written only by `build-views.py`. Separately, `docs/data/geo/` carries the map geometry.
 
 ### Tests
+
+Before a push to `main`, which publishes the site, run the one check that joins a fresh pipeline run, the Node tests and the invariants without a browser:
+
+```bash
+python scripts/check-before-push.py
+```
+
+The parts and the further suites can be called on their own:
 
 ```bash
 pytest tests/ -m "not slow and not data_quality"  # invariants, must always be green
