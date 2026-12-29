@@ -1,39 +1,36 @@
 # Quellbefunde und Korrekturprüfungen für die Erfassung
 
-Stand der Prüfung 2026-09-01, gegen den Datenstand vom 2026-08-31 plus den CSV-Export vom 2026-09-01.
+Stand der ersten Prüfung 2026-09-01, gegen den Datenstand vom 2026-08-31 plus den CSV-Export vom 2026-09-01. Ergänzt am 29. Dezember 2026 um die Ergebnisse der [Gesamtprüfung](#gesamtprüfung-vom-29-dezember-2026), mit der die Bearbeitung beginnen sollte.
 
 Wirkungsangaben zur Pipeline wurden am 2026-09-09 gegen den E-301-Datenstand geprüft. Historische Bestandszahlen unten beziehen sich weiterhin auf den jeweils genannten älteren Datenstand. Korrekturen an Namen, Typen und Zuordnungen setzen einen Quellen- oder Identitätsbeleg voraus. Der aktuelle Datenstand bewahrt auch nicht modellierte Angaben als neutrale Aussagen, sofern ihre Signatur und ihr Folio ein vorhandenes Objekt auflösen.
 
 Diese Liste führt nur Fehler, die in den Erfassungstabellen selbst zu beheben sind. Fehler des automatischen Wikidata-Abgleichs stehen nicht hier, sie werden in einem eigenen Abgleichlauf korrigiert. Jeder Punkt nennt die Datei, die Fundstelle und das betroffene Feld sowie den Ist-Wert und was zu tun ist. Zeilennummern beziehen sich auf die Zeile der Tabelle einschließlich der Kopfzeile. In den Verknüpfungs-CSV wird über Signatur und Folio adressiert, weil das der Navigation in der Tabelle entspricht.
 
-Reihenfolge nach Datei, damit ein Blatt am Stück durchgearbeitet werden kann. Die vier mit **[Kopfzeile]** markierten Punkte stehen zuerst, weil eine fehlende oder mit Daten überschriebene Kopfzeile die Pipeline zu dauerhaften Notbehelfen zwingt und zugleich echte Datenwerte verloren gehen.
+Reihenfolge nach Datei, damit ein Blatt am Stück durchgearbeitet werden kann. Die mit **[Kopfzeile]** markierten Punkte stehen zuerst, weil eine fehlende oder mit Daten überschriebene Kopfzeile die Pipeline zu dauerhaften Notbehelfen zwingt und zugleich echte Datenwerte verloren gehen.
 
 ## Objekttabelle (`M3GIM-Objekte.csv`)
 
 | Fundstelle | Feld | Ist-Wert | Zu tun |
 |---|---|---|---|
 | Kopfzeile, erste Spalte **[Kopfzeile]** | Spaltentitel | `1` statt `box_nr` | Kopfzelle auf den Spaltennamen setzen |
-| `UAKUG/NIM_004` Folio 34 | entstehungsdatum | `2026-09-06` | Wert entstand aus der jahrlosen Angabe `06-09` durch Autokonvertierung. Korrekten Monat oder korrektes Jahr eintragen, notfalls leeren. Spalte als Text formatieren, sonst kehrt der Effekt zurück |
 | `UAKUG/NIM_004` Folio 5 | entstehungsdatum | `1963` | Prüfen, ob 1963 gemeint ist oder 1953. Es ist der einzige 196x-Wert im Konvolut. Betrifft eine Orpheus-Rezension der Süddeutschen Zeitung, nicht ein Bayreuth-Objekt |
 | `UAKUG/NIM/PL_07` | ganze Zeile | zwei Zeilen, die zweite bis auf die Signatur leer | Die leere Doppelzeile entfernen |
 | `UAKUG/NIM_138` | ganze Zeile | nur Signatur, sonst leer | Zeile befüllen oder entfernen |
 | Objekttabelle Zeile 725, Folio 11_62 | ganze Zeile | Die Zeile trägt nur die Folio-Nummer. Signatur, Titel und Typ fehlen. Daneben adressieren 114 Verknüpfungszeilen `UAKUG/NIM_137` Folio 11_62, ohne ein vorhandenes Objekt zu treffen | Ohne Signatur kann die Pipeline für Zeile 725 keinen Objekt-Identifier bilden. Anhand der Quelle prüfen, zu welcher Signatur das Folio gehört. Erst danach die Signatur und die übrigen belegten Felder nachtragen. Die Nachbarschaft zu den 114 Verknüpfungszeilen allein belegt die Zuordnung zu `UAKUG/NIM_137` nicht |
+| Zeile 75, `UAKUG/NIM_004` Folio 34 | entstehungsdatum | `06-09` | Das Jahr fehlt. Am Original prüfen, sonst das Feld leeren und die Angabe in der Anmerkung festhalten |
 | `UAKUG/NIM_005` Folio-Zeile, Zeile 76 | folio nr | `folio` klein; die Objektverarbeitung bildet daraus den eigenen Record `UAKUG/NIM_005 folio`. Der Link-Resolver behandelt das Literal `Folio` dagegen als Verweis auf das Konvolut | An der Quelle prüfen, ob die Zeile das gesamte Konvolut oder ein eigenes Folio beschreibt. Die belegte Granularität einheitlich erfassen; Groß- und Kleinschreibung allein lösen den semantischen Unterschied nicht |
 | `UAKUG/NIM_137` Folio 7 | titel | `... "das Reihngold" ...` | Tippfehler auf `Rheingold` korrigieren |
 | `UAKUG/NIM_137` Folio 9 | titel | `... "Siegfreid" ...` | Tippfehler auf `Siegfried` korrigieren |
-| `UAKUG/NIM_137` Folios 12_1 bis 12_42 | dokumenttyp | `presse`; die Titel beschreiben Spielplan, Besetzungen und Personal eines Festivalhefts | Dokumenttyp am Original prüfen. Bei einem belegten Programmheft auf `programm` setzen; die Inhaltsbeschreibung allein entscheidet den Dokumenttyp nicht |
+| `UAKUG/NIM_137` Folios 12_1 bis 12_11 (Zeilen 726 bis 736; 12_12 bis 12_42 haben nur Signatur und Folio) | dokumenttyp | `presse`; die Titel beschreiben Spielplan, Besetzungen und Personal eines Festivalhefts | Dokumenttyp am Original prüfen. Bei einem belegten Programmheft auf `programm` setzen; die Inhaltsbeschreibung allein entscheidet den Dokumenttyp nicht |
 | `UAKUG/NIM_137` Folio 12_1 | titel | offenes Anführungszeichen `"Die Mitwirkenden ...` | Anführungszeichen schließen |
 | `UAKUG/NIM_137` Heft 12 | fehlende Folios | endet bei Folio 12_42 | Folios 12_43 bis 12_45 ergänzen, sie stehen physisch im Heft (Technik, Verwaltung, Anzeigen, Bildrechte) |
-| `UAKUG/NIM_073` Folio 5 | entstehungsdatum | `1956-10-01` | Autokonvertierung einer Monatsangabe zum Monatsersten. Auf `1956-10` zurücksetzen, Spalte als Text formatieren |
-| `UAKUG/NIM_142` Folio 20 | entstehungsdatum | `1954-12-01` | wie vor, auf `1954-12` |
-| `UAKUG/NIM_168` Folio 2 | entstehungsdatum | `1990-12-01` | wie vor, ein Weihnachtsgruß, also `1990-12` |
 | `UAKUG/NIM_168` | fehlende Folios | nur Folios 1 und 2 erfasst | Die Verknüpfungen adressieren Sub-Folios 2_1 bis 2_3. Entweder die Sub-Folios hier anlegen oder in den Verknüpfungen auf 2 vereinheitlichen |
 
-Die Autokonvertierung der Datumsspalte betrifft in der Objekttabelle 156 Zellen. Grundlegend behoben ist sie erst, wenn die Spalte als Text erfasst oder die Objekttabelle wie die Verknüpfungen als CSV ausgeführt wird.
+Die Objekttabelle liegt seit dem 1. September 2026 als CSV vor. Damit ist die Autokonvertierung der Datumsspalte behoben, die in der Excel-Fassung Monatsangaben zum Monatsersten machte.
 
 ### Jahreszahlen als Konvolut-Titel (2026-09-03)
 
-Drei Konvolute tragen als Titel nur eine Jahresangabe. Im Bestand steht das Datum damit zweimal in der Kopfzeile, einmal als Titel und einmal als Zeitspanne, und ein beschreibender Titel fehlt.
+Mehrere Objekte haben als Titel nur eine Jahresangabe, darunter die Zeilen 523, 671, 779, 937, 938, 979 bis 991 und 993. Im Bestand steht das Datum damit zweimal in der Kopfzeile, einmal als Titel und einmal als Zeitspanne, und ein beschreibender Titel fehlt.
 
 | Fundstelle | Feld | Ist-Wert | Zu tun |
 |---|---|---|---|
@@ -116,7 +113,7 @@ Die Anwendung baut ihr Ortsregister aus den Ortsnamen der Verknüpfungstabelle. 
 
 ### Rollen ohne Werkbezug und abweichende Partienschreibung (2026-09-04)
 
-Bei Objekten mit mehreren Werken stehen Werke und Bühnenrollen als zwei getrennte Zeilenläufe, sodass keine Rolle einem Werk zuzuordnen ist. `UAKUG/NIM_004` Folio 10 führt in Box 1 zwei Werke (Zeilen 247 und 248) und fünfundzwanzig Rollenzeilen (Zeilen 249 bis 273), deren Partien aus vier Opern stammen. `UAKUG/NIM_022` Folio 1_1 führt in Box 2 drei Werke (Zeilen 22 bis 24) und drei Rollen (Zeilen 25 bis 27). Die Rollenspalte nennt nur die Partie der Sängerin und nie die übrige Besetzung, und die Anwendung zeigt solche Rollen deshalb als Chips ohne Werk. Zu tun ist ein Werkbezug je Rollenzeile, etwa über die Beteiligungskennung `datenpunkt_id`, die dafür bereits vorgesehen ist.
+Bei Objekten mit mehreren Werken stehen Werke und Bühnenrollen als zwei getrennte Zeilenläufe, sodass keine Rolle einem Werk zuzuordnen ist. `UAKUG/NIM_004` Folio 10 führt in Box 1 zwei Werke (Zeilen 247 und 248) und fünfundzwanzig Rollenzeilen (Zeilen 249 bis 273), deren Partien aus vier Opern stammen. Dass es anders geht, zeigt `UAKUG/NIM_022` Folio 1_1. Dort verbindet `datenpunkt_id` in Box 2 jedes Werk mit Partie, Terminen und Gage (Zeilen 6 bis 30), die Anwendung wertet das noch nicht aus. Die Rollenspalte nennt nur die Partie der Sängerin und nie die übrige Besetzung, und die Anwendung zeigt solche Rollen deshalb als Chips ohne Werk. Zu tun ist ein Werkbezug je Rollenzeile, etwa über die Beteiligungskennung `datenpunkt_id`, die dafür bereits vorgesehen ist.
 
 | Fundstelle | Feld | Ist-Wert | Zu tun |
 |---|---|---|---|
@@ -245,6 +242,52 @@ Die Genitiv-s-Namen der Zeilen 56, 80, 139, 212 und 276 stammen aus einer Tannh�
 | Zeilen zu W80, W120, W121 | titel / komponist | `Stabat mater` dreimal (ohne Angabe, Pergolesi, Rossini) | wie vor, dem titellosen Eintrag den Komponisten geben |
 | Zeilen zu W64, W73, W93 | komponist | leer, Anmerkung `Ukrainisches Lied` | Komponist ergänzen, sonst nicht identifizierbar |
 
+## Gesamtprüfung vom 29. Dezember 2026
+
+LLM-Agenten haben alle Tabellen vollständig ausgezählt und die Fundstellen verglichen. Kein Original wurde eingesehen, die Vorschläge sind am Dokument zu prüfen. Die Zeilennummern gelten für die CSV-Fassung vom 12. Dezember 2026 im Repository und zählen die Kopfzeile mit. In den Online-Tabellen können sie abweichen, dort hilft die Suche nach Signatur, Folio und Ist-Wert. Zu Box 7 gab es im Dezember kein Online-Blatt. Schreibvarianten einzelner Namen und die Punkte mit niedriger Schwere stehen in [full-review-2026-12-29.md](full-review-2026-12-29.md), Abschnitt D.
+
+### Zuerst zu klären
+
+| Fundstelle | Feld | Ist-Wert | Zu tun |
+|---|---|---|---|
+| Box 5, Zeilen 441 bis 711, `UAKUG/NIM_137` Folios 7_1, 7_29, 8_1, 8_30, 9_1, 9_27, 10_1, 10_27, 11_1, 11_21 | Folio | 271 Zeilen zu Bayreuth 1953, überwiegend Besetzungen. Die Objekttabelle führt nur die Hefte 7 bis 11 (Zeilen 720 bis 724) | Prüfen, ob die Folios eigene Objektzeilen brauchen oder die Verknüpfungen auf die Hefte zeigen sollen, und danach ergänzen oder berichtigen. Bis dahin fehlen die Besetzungen in der Anwendung |
+| Personenindex, Kennungen P286 bis P296 | m3gim_id | Jede Kennung steht bei zwei oder drei Einträgen. P286 Zeilen 173, 435. P287 Zeilen 112, 436. P288 Zeilen 54, 438. P289 Zeilen 47, 167, 302. P290 Zeilen 32, 126, 198. P291 Zeilen 103, 175, 351. P292 Zeilen 160, 241. P293 Zeilen 30, 39, 181. P294 Zeilen 114, 171, 187. P295 Zeilen 46, 229, 325. P296 Zeilen 116, 261 | Jeder Person eine eigene Kennung geben |
+| Werkindex, Zeilen 64 und 69 | m3gim_id | W53 zweimal, `Le chant de la Terre` und `Lied von der Erde`. Zeile 70 führt `Lieder von der Erde` als W126 | Prüfen, ob dasselbe Werk gemeint ist, dann eine Zeile behalten |
+| Objekttabelle Zeile 306, `UAKUG/NIM_050` | entstehungsdatum | `1949-01-01/1965-12-31` wie Zeile 305 | Die Beschreibung im Archivverzeichnis nennt den 27.07.1956 |
+| Objekttabelle Zeile 320, `UAKUG/NIM_064` | entstehungsdatum | `1953-11-14` wie Zeile 319 | Titel nennt einen Abend am 21.02.1961 |
+| Objekttabelle Zeile 395, `UAKUG/NIM_092` | entstehungsdatum | `1989-12-19/1998-08-25` wie Zeile 394 | Titel nennt den 06.05.1999 |
+| Objekttabelle Zeile 434, `UAKUG/NIM_131` | entstehungsdatum | `1999-06-01` wie Zeile 433 | Titel nennt den 12./13.08.2000 |
+| Objekttabelle Zeilen 407 und 435, `UAKUG/NIM_104` und `UAKUG/NIM_132` | entstehungsdatum | gleich der Vorzeile | Am Dokument prüfen. Bei den vier Fällen darüber ist schon das Datumsfeld des Archivverzeichnisses falsch |
+| Objekttabelle Zeile 673, Folio 100 | archivsignatur | `UAKUG/NIM_135`, die 36 Seiten in den Zeilen 674 bis 709 haben `UAKUG/NIM_136` | Signatur auf `UAKUG/NIM_136` prüfen, das Archivverzeichnis nennt das Heft dort |
+| Box 5 Zeilen 359 bis 376 und 344, Box 1 Zeile 644 | Folio | leer, die Angaben hängen am ganzen Konvolut | Vermutlich Folio 13, Folio 1 und ein Folio von `UAKUG/NIM_004` |
+| Box 1 Zeilen 3428 und 3451, Box 2 Zeile 199, Box 6 Zeile 8 | name | `Malnaiuk`, `Maklaniuk`, `Malaiuk`, `Malniuk` | Auf `Malaniuk, Ira`, sofern nicht die Vorlage so schreibt |
+
+### Daten, die sich widersprechen
+
+| Fundstelle | Ist-Wert | Zu tun |
+|---|---|---|
+| Box 1 Zeile 203 gegen Objekttabelle Zeile 50 | `1964-01-08` gegen `1954-01-08`, Premiere in Zeile 206 am `1954-01-07` | vermutlich 1954 |
+| Box 2 Zeile 254 gegen Objekttabelle Zeile 220 | `1963-08-29` gegen `1962-08-29` | vermutlich 1962 |
+| Box 2 Zeilen 346, 347 gegen 355, 356 | Aufführung und Generalprobe am 21. und 22. Juni 1958 vertauscht | an beiden Briefen prüfen |
+| Box 1 Zeilen 408 und 436, Box 2 Zeile 382, Box 5 Zeilen 352, 395, 432 | weichen von der Objekttabelle oder voneinander ab | am Dokument prüfen |
+| Box 1 Zeile 2650 | `1965-02-29` gibt es nicht | korrektes Datum eintragen |
+| Box 6 Zeilen 40 bis 42 | `1956-5-13`, `1956-5-12`, `1956-5-11` | Monat zweistellig schreiben |
+| Objekttabelle Zeilen 128, 210, 313 | Titel und Datum passen nicht zusammen | am Dokument prüfen |
+| Objekttabelle Zeilen 106, 215, 242, 285, 329 | Zeitraum des Konvoluts schließt eigene Seiten aus | Zeitraum anpassen |
+
+### Personen, Rollen und doppelte Erfassung
+
+| Fundstelle | Ist-Wert | Zu tun |
+|---|---|---|
+| Box 2 Zeilen 215 bis 231 und Box 7 Zeilen 3 bis 31 | `UAKUG/NIM_016` Folio 1 und 2 zweimal mit abweichendem Inhalt | Eine Erfassung behalten |
+| Box 5 Zeilen 253, 345, 360 | Karajan, Richard Wagner und Wieland Wagner als `sänger:in` | Rollen prüfen |
+| Box 5 Zeilen 470, 486, 490, 495 | Besetzung des Rheingold vom 25. Juli 1953 weicht von der dokumentierten Scanprüfung ab | am Programm prüfen, siehe [bayreuth-1953-source-analysis.md](bayreuth-1953-source-analysis.md) |
+| Box 1 Zeilen 623 und 2965 | Person ohne Namen | Namen ergänzen oder Zeile entfernen |
+| Personenindex Zeilen 8/9, 31/32, 63/64, 74 bis 76, 77 bis 79, 115/116, 122/123, 125/126, 132 bis 134, 154/155, 182/183, 199 bis 201, 240/241, 247/248, 255/256, 270/271, 272 bis 274, 335/336, 352/353, 371/372, 381/382, 389/390, 397/398, 405 bis 407, 428/429 | gleicher Name in mehreren Zeilen | Bei bestätigter Identität zusammenführen, die Zeile mit Kennung behalten |
+| Personenindex Zeilen 170, 203, 308, 438 | Königin von Belgien als Sängerin, `K` als Wikidata-Kennung, `Sängerin` als Name, kein Name | Zeilen berichtigen |
+| Werkindex Zeilen 73, 108, 135 bis 139 | Komponist `Requiem`, kein Komponist, kein Titel | Zeilen berichtigen |
+| Organisationsindex Zeilen 74 und 108, Ortsindex Zeilen 27 und 28 | Stuttgarter Nachrichten in Neapel, Zeile ohne Namen, Stuttgart zweimal | Zeilen berichtigen |
+
 ## Als bearbeitet geführte Objekte ohne Verknüpfung (2026-09-03)
 
 Die Verknüpfung ist die Dokumentbasis der Anwendung. Ein Objekt gilt als verknüpft, sobald es eine der fünf Eigenschaften trägt, die das Frontend zählt, also einen beteiligten Akteur, einen Ort, ein genanntes Thema, eine Anmerkung oder eine Aufführung. Ein Objekt ohne jede davon erscheint in keiner Ansicht, auch dann nicht, wenn sein Bearbeitungsstand `abgeschlossen` oder `begonnen` lautet, und die Erfassung behauptet damit einen Stand, den die Anwendung nicht zeigt.
@@ -273,6 +316,7 @@ Diese Punkte betreffen das Tabellenformat, nicht einzelne Fehlwerte. Jeder erled
 
 - Der Tippfehler `Requium` im Werkindex ist korrigiert, alle Requiem-Zeilen sind sauber geschrieben.
 - In Box 5 steht kein Datum mehr in der Folio-Spalte.
+- `UAKUG/NIM_073` Folio 5, `UAKUG/NIM_142` Folio 20 und `UAKUG/NIM_168` Folio 2 führen in der CSV die Monatsangaben `1956-10`, `1954-12` und `1990-12` (geprüft am 29. Dezember 2026).
 
 ## Nicht auf dieser Liste
 

@@ -7,7 +7,7 @@ status: complete
 language: en
 version: 0.9
 created: 2026-02-19
-updated: 2026-12-12
+updated: 2026-12-29
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -181,7 +181,7 @@ Every result carries one status. Agent and pipeline output is a proposal, a part
 
 Model invariants cannot establish the correctness of cataloguing decisions or historical identities. The source layer remains subject to editorial correction and scholarly review. The data mirror makes missing input evidence explicit without modifying it. Strict xfails retain their named source-fix signals.
 
-Network acceptance retains the concrete former F2 criteria. The unfiltered graph must contain every actor and mention of its linked records, with `UAKUG/NIM_023 5` as a source-backed canary. After data readiness its first unfiltered draw must complete in less than one second on the named acceptance environment; hover and click updates must complete within one animation frame. Visual acceptance covers lattice avoidance, record-node size, relation-mark readability, the second neighbourhood step, central label density and use of the drawing area. Measurements name the environment and graph size. A fast warm click cannot establish the cold-click criterion, and technical observations cannot establish human visual acceptance.
+Network acceptance retains the concrete former F2 criteria. The unfiltered graph must contain every actor and mention of its linked records, with `UAKUG/NIM_023 5` as a source-backed canary. After data readiness its first unfiltered draw must complete in less than one second on the named acceptance environment; hover and click updates must complete within one animation frame. Visual acceptance covers lattice avoidance, record-node size, the second neighbourhood step, central label density and use of the drawing area. Measurements name the environment and graph size. A fast warm click cannot establish the cold-click criterion, and technical observations cannot establish human visual acceptance.
 
 The full smoke still includes fixed waits and overlaps with focused browser tests. It remains a broad integration canary; gradual replacement should remove a check only once an equivalent behaviour check covers its failure mode. The stable-view consumer comparison uses the common selector and is complemented by independent source-backed cases. No framework migration or wholesale test renumbering is needed.
 

@@ -7,7 +7,7 @@ status: active
 language: en
 version: 0.9
 created: 2026-09-06
-updated: 2026-12-25
+updated: 2026-12-29
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -24,36 +24,21 @@ related: [INDEX, specification, research-framework, data, data-model, architectu
 
 ## Current state and next action
 
-The [revised M12 dashboard](journal.md#2026-12-12-m12-finish) addresses A7 and A11 on the graph of `2be7ab2`. The [earlier candidate](journal.md#2026-12-12-m12-handoff) remains available at `d5d0b57` for comparison. Run the [task samples](#source-backed-task-samples) and the A12 pairs on this cut. The team owns identification of missing items and recording authority. Keep R2 separate.
+The application on `main` is the version to test. All M12 commits are on `origin/main` since 2026-12-13; whether the public page serves them has to be checked before the run. The [revised M12 dashboard](journal.md#2026-12-12-m12-finish) addresses A7 and A11 on the graph of `2be7ab2`.
 
-The partner-review prerelease `0.9-rc.1` (E-305) is published with the visible label `Prüffassung für Projektpartner`. The annotated tag `v0.9-rc.1` resolves to `2079f27`, and the [GitHub prerelease](https://github.com/DigitalHumanitiesCraft/m3gim/releases/tag/v0.9-rc.1) carries the reviewed notes. The local project page still names that prerelease. The application header says `Research Preview`. Neither identifies the candidate revision. Tags and publication stay with the user.
+The [full review of 2026-12-29](../data/reports/full-review-2026-12-29.md) lists the findings in data, code, interface and documents with a proposed order. Before the run, the open points on [acceptance](specification.md#acceptance-and-project-end) have to be decided, because T5 and T8 have no answer in the data and the acceptance role is ambiguous. The cataloguing team owns the source findings and the recording authority. Keep R2 separate.
+
+The partner-review prerelease `0.9-rc.1` (E-305) is published with the visible label `Prüffassung für Projektpartner`. The annotated tag `v0.9-rc.1` resolves to `2079f27`, and the [GitHub prerelease](https://github.com/DigitalHumanitiesCraft/m3gim/releases/tag/v0.9-rc.1) carries the reviewed notes. The project page still names that prerelease. The application header says `Research Preview`. Neither identifies the candidate revision. Tags and publication stay with the user.
 
 E-301 governs source fidelity. Unknown types and inseparable composites remain neutral statements with their original values, an unmatched link or missing archival identifier remains a reported defect, and separate source witnesses establish neither a shared identity nor a historical occurrence. The generated and shipped JSON-LD must be graph-identical (E-107). The [quality snapshot](../data/reports/quality-snapshot.md) describes its September run. Use [source coverage](journal.md#2026-12-12-source-coverage) for the M12 document basis and the [M12 handoff](journal.md#2026-12-12-m12-handoff) for unresolved targets.
 
-The phone tab repair reached `main` in `6e250ad`. The two interface rounds remain separate. The fifth reading of `ui-variant-r2` at `c4e2480` withheld acceptance. Keep the approved view budgets and initially folded filters. Review the outstanding reader-facing text, date grouping, live counts and phone layout on a stable revision before the next independent reading. [journal.md](journal.md) records the findings.
+The phone tab repair reached `main` in `6e250ad`. The two interface rounds remain separate. The fifth reading of `ui-variant-r2` at `c4e2480` withheld acceptance. Keep the approved view budgets and initially folded filters. If the branch is [continued](specification.md#interface-and-operation), review the outstanding reader-facing text, date grouping, live counts and phone layout on a stable revision before the next independent reading. [journal.md](journal.md) records the findings.
 
 Use the [review cases](testing.md#frontend-checks) when repeating the technical checks. Confirm [recording authority](journal.md#2026-12-12-recording-authority) with the cataloguing team before importing corrections. Recheck the graph after any import. The project team has yet to complete A12 and T1–T10 unaided.
 
 ## Search, places and dashboard
 
-Implementation units U1–U7 (E-296–E-300) are implemented; their unit-level evidence is in Git history. [design.md](design.md) owns the implemented interaction and geometry, [architecture.md](architecture.md) the query, evidence and state responsibilities, and [testing.md](testing.md) the test methods. E-301 supersedes their data semantics where the source-fidelity contract says so. The increment targets and scenarios below remain the acceptance frame.
-
-### Increment targets for search, places and dashboard
-
-This table specifies the result to demonstrate. The existing story-coverage table below remains the evidence for the implemented baseline. A planned visualization or passing aggregate test alone does not fulfil a story.
-
-| Stories | Required user operation in the new UI | Observable success and limit |
-|---|---|---|
-| US1.1, US1.2 | Find Zürich, select it, inspect roles and explicit statement dates; compare place roles/countries and time. | Navigator, map, role matrix, Sankey and detail lead to identical appropriate source sets. A bound Zürich performance-place query yields zero. Geography and country enrichment limitations remain accessible. |
-| US4.1 | Inspect every recorded place/event role, including datings and events with no place, and restrict their supporting documents. | The common role inventory gives complete labelled roles and distinct-document counts. Role families remain separated; geographic eligibility cannot hide a pure event/date role. Every role selection reaches its source entries. |
-| US2.1–US2.3 | Find a work or spelling variant; explore composer and stage parts; open their source documents. | Treemap/type filtering and repertoire matrices retain variants and distinguish explicit bindings from unassigned parts. `NIM_004_34` cannot establish Amneris/Venus as Tristan parts. The absence of a binding remains visible and reaches its source. |
-| US3.1 | Select a chart mark, open one source document and inspect its complete record detail, using `NIM_023_5`/T9. | Place, work, stage part, date, institution and participants retain their roles and separate evidence in the full record detail. The route never implies that these fields form one occurrence. |
-| US3.2, US5.1, US5.3 | Follow a typed person/institution through works, places, time and role-bearing sources. | Shared search and navigation preserve the cut and identity family. Bound entity-role selections match the same source entry. Unbound work/place/house combinations are identified as document co-mentions. |
-| US3.3 | Reach a contract's complete record detail from the dashboard. | Amount, currency, contract place and contracting party are shown where recorded; missing/ambiguous values remain explicit. Sparse party/status recording limits the story. No realized-income total is inferred. |
-| US4.2 | Apply a contract/residence role filter and inspect the resulting time distribution and Chronik statements. | Primary anchors, own statement dates and undated context remain distinct. Sparse residence evidence does not become a continuous biographical period. |
-| US5.2 | Inspect recorded roles and notes alongside names in one document. | E-301 removes inferred formal relationship nodes. Original role and note wording remains reachable; co-mention cells identify shared documents. A formal relationship view requires explicit participant and relation recording. |
-| US6.1, US6.2 | Explore document-type composition and combine type, work, place, person and time. | Treemap hierarchy partitions correctly; typed filters and supported intersections are reproducible. T4 distinguishes dated documents and retained undated context, including the Brussels review. |
-| US7.1–US7.4 | Read coverage, follow the exact record and authority identity, collect sources and export the result. | Source navigation, source-cell-preserving exports, external-link independence and dataset/denominator labels work from every chart and empty/missing-data state. Basket contents remain user-owned. |
+Implementation units U1–U7 (E-296–E-300) are implemented; their unit-level evidence is in Git history. [design.md](design.md) owns the implemented interaction and geometry, [architecture.md](architecture.md) the query, evidence and state responsibilities, and [testing.md](testing.md) the test methods. E-301 supersedes their data semantics where the source-fidelity contract says so. The scenarios below remain the acceptance frame. The increment targets of September are implemented or superseded; their wording is in `git show 0ad766f:knowledge/plan.md`.
 
 ### Required verification scenarios
 
@@ -122,7 +107,7 @@ The story identifiers are fixed at the stories in [specification.md](specificati
 | US1.1 | Read place, role, date and record | Map evidence/geometry tests, actual keyboard record jump, exhaustive record provenance. Source-backed sample T1. Location and date describe their recorded context. |
 | US1.2 | Restrict places by role, country and time | Shared facet and map-cut checks include empty and undated cases; unlocated places remain listed. Samples T2–T3. Missing coordinates limit drawing, and missing evidence limits historical completeness. |
 | US2.1 | Read stage part, work, composer and evidence | Grouping tests cover explicit index binding, source-local composites and unassigned parts. E-301 prohibits single-work derivation. T6 supplies real-data cases. |
-| US2.2 | Reach a work's composer, parts and records | Register tests cover the common binding rule, document counts and evidence links; browser checks operate register rows and jumps. Absent recording remains absent. |
+| US2.2 | Reach a work's composer and records | Register tests cover document counts and evidence links; browser checks operate register rows and jumps. The register shows no stage parts; they are read at the record and in the Dashboard. |
 | US2.3 | Discover recorded spelling variants | Shared typed search and facet-inventory tests retain separate entries. No automatic identity merge occurs. Editorial identity remains a curation task. |
 | US3.1 | Inspect recorded aspects together | Record partition and source tests plus exhaustive browser detail verification. Multiple aspects remain co-mentioned until occurrence binding exists. |
 | US3.2 | Follow an actor through places, works and time | Register hubs and shared-filter tests cover transfer to appropriate views. Network nodes represent actors and documents; map points represent places. T4 and T9 prepare the combined reading. |
@@ -141,32 +126,24 @@ The story identifiers are fixed at the stories in [specification.md](specificati
 
 ## Source-backed task samples
 
-These examples were first checked against the versioned data of 2026-09-06. E-301 revises date and relationship semantics below. Record identifiers omit the common `m3gim-data:` prefix. They prepare tasks 1–10 in [research-framework.md](research-framework.md). Browser mechanisms have the coverage stated above. A researcher completing every task without help, interpreting its result and accepting the source limits remains unobserved.
+One row per task of [research-framework.md](research-framework.md#task-set), with the answer the versioned data give. Samples were checked against the source rows on 2026-09-06 and 2026-12-12, those marked with an asterisk again on 2026-12-29. Record identifiers omit the prefix `m3gim-data:`. Counts belong to the graph of `2be7ab2` and have to be recomputed after an import. No person has completed a task without help.
 
-| Task | Expected evidence | Interpretation to check in the human run |
-|---|---|---|
-| T1 | `NIM_023_5`, Wuppertal with performance-place role, Box 2 row 134; object row 257 dates the record 1953-04-26 | Read the place role and distinguish the record date from a bound performance date. |
-| T2 | `NIM_004_24`, guest-performance evidence for Bayreuth, Box 1 row 577, and Salzburg, row 578; `NIM_007_4`, Lisbon, row 2982 | Follow a place-role finding to its exact source and respect mixed mentions within a document. |
-| T3 | Inspect the country facet and its exact supporting location statements; compare the place names Warsaw (`NIM_005_15`, Box 1 row 903), Copenhagen (`NIM_005_25`, row 2485) and Belgrade (`NIM_073_33_1_3`, Box 4 row 341) | E-301 restricts country membership to explicitly sourced enrichment. A place name without an admitted country value cannot establish a country-filter hit. Earlier country counts included automatic authority assignments and must be rechecked. |
-| T4 | Bayreuth, Tristan und Isolde and `zeitfenster: [1954, 1954]` yield nine records under E-301: `NIM_004_18`, `NIM_004_24`, `NIM_004_29`, `NIM_005_17`, `NIM_011_3`, `NIM_011_5`, `NIM_011_6`, `NIM_142_22_4`, `NIM_142_27` | `NIM_004_18`, `NIM_004_24`, `NIM_004_29` and `NIM_005_17` have no document date and remain as declared undated context. The set includes a Brussels review. Inspect the separate source statements; the result does not establish appearances in 1954. |
-| T5 | `NIM_016_13` names Malaniuk as addressee at Box 2 row 330 and Rüger as author at row 331. The detail retains their recorded roles and notes; the network identifies their source document | Read the original wording. E-301 creates no formal correspondence relation from those roles or the fonds creator. Account for creator exclusion in the network. |
-| T6 | `NIM_022_1_1` names Meistersinger, Tristan and Rheingold in Box 2 rows 22–24; its three stage parts remain unbound. `NIM_139_104` has one Tristan work statement, Box 6 row 17, nine bare part rows 18–26 and nine part/person rows 27–35 | Inspect all eighteen source rows. The separately recorded work does not assign these parts to Tristan. E-301 removes the earlier single-work derivation. |
-| T7 | `NIM_007_5_1` advances from page one to page two; the signature and URL change and one detail stays open | Verify that the displayed page and its evidence remain citable. All 51 Folio pages were opened by the verifier. |
-| T8 | `NIM_007_11` has own date 1968-11-18 at object row 135 and separate statement date 1959-09-05 from performance/rehearsal at Box 1 rows 3081/3087 | Read the separate 1959 statement groups and 1968 document group, keeping Zürich as the dispatch place on 1968-11-18. Neither 1959 statement specifies a place. |
-| T9 | `NIM_023_5` carries Malaniuk as contracting party (Box 2 row 128), Fues as conductor (129), Mahler as composer (138), Herminghaus as signatory (140), institutions (135/136), Wuppertal (134) and Das Lied von der Erde (137) | Compare the appropriate view subsets, including the creator exception and places with/without coordinates. |
-| T10 | Object cell B725 is blank and C725 reads `11_62`. The target of the corresponding Box 5 references remains unresolved. | Reach the source finding through the cataloguing artefacts and identify the cell requiring editorial correction. |
+| Task | Sample and expected answer | What the answer must respect | Readiness |
+|---|---|---|---|
+| T1 | 1950 to 1955 gives 128 records, 46 of them undated*. `NIM_023_5` names Wuppertal as performance place (Box 2 row 134); its record date is 1953-04-26 (object row 257). | The place statement has no date of its own, so it proves no dated appearance. | Needs a limit. The selection holds 515 place statements, and "time anchor" is no term of the interface. |
+| T2 | Guest performance stands in 26 statements, eleven documents and eight places: Barcelona, Bayreuth, Berlin, Brüssel, Lissabon, Salzburg, Stuttgart, Wien. Example `NIM_004_24`, Bayreuth and Salzburg (Box 1 rows 577, 578). | Roles stand at a statement, and a document can mention further places. | Needs an addition. It is open whether "the other places" means the same documents or the whole holdings. |
+| T3 | The facet offers Deutschland, Österreich, Italien, Ukraine, Vereinigte Staaten, Portugal, Argentinien, Frankreich and Schweiz. Switzerland has the fewest documents (two)*. | This order reflects reviewed country values only. Zürich alone is named in 42 documents and has none*, like Warsaw, Copenhagen and Belgrade. "Switzerland" as a statement about the holdings is therefore wrong. | Needs the coverage beside the facet, otherwise the interface suggests the wrong answer. |
+| T4 | Bayreuth, Tristan und Isolde and 1954 give `NIM_004_18`, `NIM_004_24`, `NIM_004_29`, `NIM_005_17`, `NIM_011_3`, `NIM_011_5`, `NIM_011_6`, `NIM_142_22_4`, `NIM_142_27`. | The first four have no document date. The set includes a review from Brussels and proves no appearance in 1954. | Needs the expected persons and roles for one of the nine. |
+| T5 | No answer. The graph has no recorded relationship. `NIM_016_13` names Malaniuk as addressee and Rüger as author (Box 2 rows 330, 331). | Two roles in one letter are no recorded relationship. | Not solvable as worded. |
+| T6 | `NIM_022_1_1` names Meistersinger, Tristan and Rheingold (Box 2 rows 22–24) and three stage parts. `NIM_139_104` names Tristan (Box 6 row 17), nine parts (rows 18–26) and nine parts with a person (rows 27–35). | The application shows no part bound to a work. In `NIM_022_1_1` the recording has this binding in its grouping identifiers, in `NIM_139_104` it has none. The register shows no parts, so the way leads through the record or the Dashboard. | Needs a rule whether an unbound part counts. |
+| T7 | `NIM_007_5_1` leads to `NIM_007_5_2`; signature and address change, one detail stays open. | The displayed page stays citable. | Ready. |
+| T8 | No answer. `NIM_007_11` is dated 1968-11-18 (object row 135) and reports 1959-09-05 (Box 1 rows 3081, 3087). Its document year stays 1968. | Link dates no longer date a document (E-301). | Not solvable as worded. |
+| T9 | `NIM_023_5` names Malaniuk as contracting party (Box 2 row 128), Fues as conductor (129), Wuppertal (134), two institutions (135, 136), Das Lied von der Erde (137), Mahler as composer (138) and Herminghaus as signatory (140). The network shows three persons and two institutions. | The creator of the fonds is left out of the network, and Wuppertal has no map point. | Needs splitting. It holds several questions and asks to separate document date and time anchor, which are the same since E-301. |
+| T10 | Object row 725, folio 11_62: cell B725 (signature) is empty, and 114 rows of Box 5 point to it*. | The intended signature needs the original. | Needs rewording. The list does not say who recorded a row, so "your own recording" cannot be answered. |
 
-## Technical evidence for the human run
+For the five paired comparisons, two agent readings exist and no run by a person. The [independent exercise](journal.md#2026-12-12-dashboard-reading) covered the place pair and the A/B comparison. For the place pair, ask the reader to distinguish the role selection within the evidence list from applying a document filter. The other comparisons lack a sample and an expected answer.
 
-Checks of the versioned cut on 2026-12-12 complement the samples above. [Sheet differences](journal.md#2026-12-12-acceptance-checks) apply throughout. The [grouping correction](journal.md#2026-12-12-grouping-identifiers) preserves the identifier at each source row. It does not resolve ambiguous participation numbers or bind statements to a journey.
-
-- T1–T2. The 1950–55 selection retains 128 records including 46 without a document date. Of 515 place statements, 56 lack a role and 36 specify a performance place. Across the full linked cut, 26 guest-role statements concern eleven documents and eight places. The Zürich city group combines six name and address forms. It has seven explicit mentions and no performance-place role among 63 statements. Wuppertal has a performance-place role without its own date. Neither a mention nor the document date proves a dated journey. Check the original for the person, event and actual travel.
-- T3–T4. Switzerland has the fewest documents in the admitted country facet (two). Coverage depends on sourced enrichment. The nine-record intersection above is reproducible. Check each person and role against the selected document.
-- T5. The graph contains no formal `hasAgentRelation`. The role pair is inspectable. A positive relationship claim requires independent evidence from the original.
-- T6–T7. Verified independent role chips in both samples and navigation to `NIM_007_5_2` with a changed signature and URL in one detail. Check source meaning and citability.
-- T8. The 1959 statements appear in Chronik, but the document year is 1968. This sample demonstrates separate dates. It cannot satisfy a requirement for a derived document year.
-- T9–T10. The place drill-down preserves the filter. Wuppertal lacks admitted coordinates. Check exclusions and return to the witness. B725 is blank in both object tables and C725 reads `11_62`. The [handover](../data/reports/source-errors-handover-2026-09-01.md) identifies the defect. The intended signature needs editorial confirmation.
-- For the [revised place comparison](journal.md#2026-12-12-source-coverage), ask the reader to distinguish the role selection within the evidence list from applying a document filter. The [independent A12 exercise](journal.md#2026-12-12-dashboard-reading) covered the place pair and A/B comparison. The team run is outstanding. Record success, wrong turns and stalls for each unaided task and the five paired comparisons above. Ask for the unit, overlap where applicable, the source row and the limits of the claim. Record T5 and T8 limitations explicitly before judging task success.
+Record success, wrong turns and stalls for every task and comparison. Ask for the counted unit, the overlap where there is one, the source row and the limit of the claim. The tasks exist in English only, while the interface is German; a German test sheet with test address, commit and starting view, and a separate answer key, are still to be written.
 
 ## Source and model limits requiring acceptance
 
@@ -174,8 +151,19 @@ The source checks identify link rows without matching records, object row 725 wi
 
 Missing records and links limit completeness for tasks 1–6, 8 and 9. Invalid or missing roles/types constrain role, contract and document-type interpretation. Neutral activity statements include engagement and radio-recording wording from Box 2; they establish no realized appearance. The maintained [data.md](data.md) and the [source handover list](../data/reports/source-errors-handover-2026-09-01.md) own these findings. Acceptance must name the admitted limits or require source correction; a blanket “expected red” label is insufficient.
 
-Further limits remain the ambiguous work/part binding, sparse residence and contracting-party evidence, source dating qualifiers, unresolved identities and incomplete location coverage. The decided occurrence model, editorial identity decisions and partner-side recording changes remain outside this stabilisation increment. [specification.md](specification.md) § Open decisions is the single address for those decisions.
+The application does not use the [grouping identifiers](data.md#target-model-decided-and-not-built), although a few contracts already join work, part and dates through them. Further limits remain the ambiguous work/part binding, sparse residence and contracting-party evidence, source dating qualifiers, unresolved identities and incomplete location coverage. The decided occurrence model, editorial identity decisions and partner-side recording changes remain outside this stabilisation increment. [specification.md](specification.md) § Open decisions is the single address for those decisions.
 
 ## Remaining acceptance
 
-After technical verification, the project lead runs T1–T10 and the five [A12 comparisons](#required-verification-scenarios) without coaching on the recorded examples and current data state, records interpretation failures or accepted limits, and decides version 0.9. Partner acceptance establishes 1.0 under the existing definition. Publication, archiving and external communication do not follow from a local commit.
+After technical verification, the person responsible for [acceptance](specification.md#acceptance-and-project-end) runs T1–T10 and the five [A12 comparisons](#required-verification-scenarios) without coaching on the recorded examples and current data state, records interpretation failures or accepted limits, and decides version 0.9. Partner acceptance establishes 1.0 under the existing definition. Publication, archiving and external communication do not follow from a local commit.
+
+## Before the project ends
+
+The public page on the project names February 2027 as its end. The documents promise the following. Archiving and EAD export are deferred, and for none of the points is it recorded who does it before the end.
+
+- The answer of the pilot, whether RiC-O 1.1, the m3gim extension and AgRelOn suffice for this material and for a follow-up study ([specification.md](specification.md#project), [research-framework.md](research-framework.md)). Material for it exists in [data-model.md](data-model.md), [data.md](data.md) and the reports.
+- Archiving at Zenodo and the EAD export, or the decision to leave them to a later project.
+- Rights notes per item and the licence decision of the archive.
+- The run of the project partners for version 1.0.
+
+Not promised anywhere, but needed for use after the end are a short German user guide, a citable description of the dataset that names everyone who contributed, and an arrangement for hosting, corrections and new recordings.

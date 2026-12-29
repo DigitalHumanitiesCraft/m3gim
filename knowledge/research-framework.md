@@ -7,7 +7,7 @@ status: complete
 language: en
 version: 0.9
 created: 2026-02-19
-updated: 2026-12-12
+updated: 2026-12-29
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -41,7 +41,7 @@ Two related projects exist, both confined to the early modern period.
 - MUSICI, Goulet and zur Nieden, [musici.eu](https://musici.eu)
 - MusMig, Katalinic, Zagreb
 
-M³GIM closes the gap to the twentieth century and tests a modelling based on RiC-O 1.1 for it, described in [data.md](data.md).
+M³GIM closes the gap to the twentieth century and tests a modelling based on RiC-O 1.1 for it, described in [data-model.md](data-model.md).
 
 ## Mobility types
 
@@ -211,7 +211,7 @@ For the cataloguing team
 
 ### Machine pre-check
 
-Before every round with people the machine check runs, so that a failed task does not rest on a data state that cannot carry the question. The epics on place and time need coverage on those axes, the epic on collaboration a named relationship, the epic on repertoire a reference to a work. Check the [candidate evidence](plan.md#technical-evidence-for-the-human-run) before scoring. The [quality snapshot](../data/reports/quality-snapshot.md) describes its own run. Under E-301 the role pair in task 5 cannot establish a formal relationship, and the separate statement dates in task 8 do not supply a document year. The project lead decides how to evaluate these tasks when the requested example is unavailable.
+Before every round with people the machine check runs, so that a failed task does not rest on a data state that cannot carry the question. The epics on place and time need coverage on those axes, the epic on collaboration a named relationship, the epic on repertoire a reference to a work. Check the [candidate evidence](plan.md#source-backed-task-samples) before scoring. The [quality snapshot](../data/reports/quality-snapshot.md) describes its own run. Under E-301 the role pair in task 5 cannot establish a formal relationship, and the separate statement dates in task 8 do not supply a document year. The proposed rewording waits under the open decisions on [acceptance](specification.md#acceptance-and-project-end).
 
 Time and staffing of the rounds are a matter for project leadership.
 

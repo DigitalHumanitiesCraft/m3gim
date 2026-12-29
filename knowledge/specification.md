@@ -7,7 +7,7 @@ status: reviewed
 language: en
 version: 0.9
 created: 2026-06-17
-updated: 2026-12-25
+updated: 2026-12-29
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -256,7 +256,7 @@ All research views use the shared document cut. The common toolbar and sidebar o
 | Bestand | Browse linked archival records in signature and Konvolut order, inspect every recorded field and follow Folio pages. Unlinked records remain outside the application basis. |
 | Chronik | Compare recorded document and statement dates in source and entity lanes, preserving precision, qualifiers, undated evidence and access to dense groups. |
 | Orte | Find places and recorded roles, inspect complete source evidence, compare geographical distribution through an optional map and open the selected place in the Chronik. Document dates and explicitly dated place statements remain separate. Places without coordinates remain in the list. Historical journeys and realized appearances require source assessment and occurrence binding. |
-| Register | Enter through persons, institutions, places or works, inspect sourced enrichment and document evidence, and continue into the relevant analytical view. Explicit source bindings and unassigned stage parts remain distinguishable. |
+| Register | Enter through persons, institutions, places or works, inspect sourced enrichment and document evidence, and continue into the relevant analytical view. The work register shows no stage parts. |
 | Netzwerk | Inspect actor/document co-mention and follow original roles and notes under the contract above. |
 | Dashboard | Coordinate two chosen visualizations, explore composition, co-mentions, temporal coverage, place-role evidence and set intersections, compare two document sets and extract the exact supporting evidence. The Dashboard uses the `statistik` route. |
 | Korb | Collect records across views and export CSV, BibTeX, JSON-LD or GEXF with source cells and links sufficient to trace the evidence. |
@@ -277,11 +277,22 @@ This is the single address for decisions that are open. [journal.md](journal.md)
 - Formal contract status and realization fields. Current statements in the annotation column are already retained as `rico:generalDescription` and displayed at their data points. A structured status model remains pending clarification with the cataloguing team.
 - Additional recording of date precision and explicit bounds. E-301 already requires preservation of qualifiers and prohibits turning a qualified or free-text dating into an exact year. No tolerance around `circa` is inferred. Wikidata time precision is retained through the recorded value's length.
 - The RDF shape of annotations and embedded identities, RiC-O range alignment for language, extent and document type, and the placement of `dataPointId` provenance. [data-model.md](data-model.md) records the present compromises.
+- Which name a place carries. The recording guide asks for the historical name of the source and elsewhere for the heading of the Integrated Authority File, [data.md](data.md#naming-conventions-and-place-duplicates) for the customary German name.
 - Processing-status vocabulary and conventions for neutral detail recording require agreement with the cataloguing team. E-301 already prohibits currency defaults; missing currencies remain missing.
 - Whether the five movement types of [research-framework.md](research-framework.md) enter the model as a second mobility axis beside the five event perspectives, or whether both sets are merged.
 
+### Acceptance and project end
+
+- Who accepts version 0.9. § Project gives the project lead to the professorship at the KUG. The plan, the journal and the recorded feedback use the same words for the technical lead at DH Craft. If the professorship is meant, none of the recorded feedback comes from it; if the technical lead is meant, the acceptance is no scholarly judgement (doubted, agent review, 2026-12-29).
+- T5 and T8. Both ask for something E-301 removed, a recorded relationship and a document year taken from a link. Proposal for T5: name for two persons in one document the roles the source records, and say why this is no recorded relationship. Proposal for T8: find a document that reports a date different from its own, and name both source rows (proposals, agent, 2026-12-29).
+- The wording of the other tasks. T1, T9 and T10 need a limit, a split or a new wording, T2, T3, T4 and T6 a small addition. The reasons stand in the [task table](plan.md#source-backed-task-samples).
+- Which gaps in the recording count as admitted for 0.9. The definition demands complete data, while link rows without a record and object row 725 remain open at the cataloguing team.
+- The six stories without a task (US2.3, US3.3, US6.1, US7.2, US7.3, US7.4). They need a question in the task set or the statement that a technical check suffices.
+- Archiving, EAD export, rights notes, dataset citation and care of the application after the project, listed in [plan.md](plan.md#before-the-project-ends).
+
 ### Interface and operation
 
+- `ui-variant-r2`. The branch holds an unaccepted interface round and falls further behind `main`. It is either brought up to date and reviewed again, or its usable parts (browser back button, phone tab strip, interface text checks) are taken over singly and the branch is closed.
 - The KUG logo in the footer, taken from the press area of the institution, whose use on the project page is to be confirmed with it.
 
 ### Repository

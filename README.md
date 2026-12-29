@@ -2,9 +2,9 @@
 
 M³GIM is a digital humanities pilot study on the mobility and the knowledge production of a twentieth-century mezzo-soprano, built on the partial fonds UAKUG/NIM at the university archive of the University of Music and Performing Arts Graz. The cataloguing team records the material in tables, a Python pipeline transforms that recording into JSON-LD modelled in RiC-O 1.1 with the m3gim extension and AgRelOn, and a static single-page application on GitHub Pages links dashboard findings to records and supporting source rows. Links without an identified record remain in the [cataloguing review](knowledge/journal.md#recording-decisions). Promptotyping is the context and knowledge engineering method behind the repository, so the maintained knowledge base in `knowledge/` is the source of truth and the code is the derived artefact.
 
-The published application is available at [dhcraft.org/m3gim](https://dhcraft.org/m3gim). Local changes become available there only after publication. The [current plan](knowledge/plan.md) records the locally implemented state, verification and pending user acceptance.
+The published application is available at [dhcraft.org/m3gim](https://dhcraft.org/m3gim). It serves the pushed state of `main`. The [current plan](knowledge/plan.md) records the implemented state, its verification and the pending user acceptance.
 
-The tagged [partner preview 0.9-rc.1](https://github.com/DigitalHumanitiesCraft/m3gim/releases/tag/v0.9-rc.1) identifies `2079f27`. The [local M12 candidate](knowledge/journal.md#2026-12-12-m12-finish) includes later dashboard corrections. The project lead and partners still need to assess the [tasks and paired comparisons](knowledge/plan.md#technical-evidence-for-the-human-run). [CHANGELOG.md](CHANGELOG.md) records the release history.
+The tagged [partner preview 0.9-rc.1](https://github.com/DigitalHumanitiesCraft/m3gim/releases/tag/v0.9-rc.1) identifies `2079f27`. `main` includes the [later dashboard corrections](knowledge/journal.md#2026-12-12-m12-finish). The project lead and partners still need to assess the [tasks and paired comparisons](knowledge/plan.md#source-backed-task-samples). [CHANGELOG.md](CHANGELOG.md) records the release history.
 
 ## Structure
 
@@ -14,7 +14,7 @@ m3gim/
 |-- data/
 |   |-- google-spreadsheet/  # source material, versioned: object table and links as CSV, four index XLSX
 |   |-- output/              # pipeline output: m3gim.jsonld and the two wikidata-*.json
-|   |-- curated/             # curated hand work the pipeline reads
+|   |-- curated/             # earlier biography, kept as evidence; no script reads it
 |   |-- reports/             # curation evidence, quality snapshot, finding registers, generated reports
 |-- scripts/                 # pipeline and related command-line tools
 |-- vocab/                   # m3gim.ttl, the formal project vocabulary, with its coverage checker
@@ -123,7 +123,7 @@ The application preserves original source statements and distinguishes separatel
 - Source material and known defects, [`knowledge/data.md`](knowledge/data.md), with the formal model in [`knowledge/data-model.md`](knowledge/data-model.md) and the German partner-facing [`knowledge/recording-guide.md`](knowledge/recording-guide.md)
 - Pipeline and frontend reference, [`knowledge/architecture.md`](knowledge/architecture.md), the design system in [`knowledge/design.md`](knowledge/design.md)
 - Test strategy, [`knowledge/testing.md`](knowledge/testing.md)
-- Decisions and their reasons, [`knowledge/journal.md`](knowledge/journal.md), earlier superseded decisions in [`knowledge/journal-archive.md`](knowledge/journal-archive.md); full session narratives remain in Git
+- Decisions and their reasons, [`knowledge/journal.md`](knowledge/journal.md), earlier superseded decisions and the full wording of condensed entries in [`knowledge/journal-archive.md`](knowledge/journal-archive.md)
 - Open handover points, [`knowledge/journal.md`](knowledge/journal.md) § Open
 
 ## Licence

@@ -7,7 +7,7 @@ status: complete
 language: en
 version: 0.9
 created: 2026-02-19
-updated: 2026-12-12
+updated: 2026-12-29
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -62,7 +62,7 @@ The quality snapshot computes its figures from the dataset and reconciliation ou
 | Script | Purpose |
 |---|---|
 | [plot-place-roles.py](../scripts/plot-place-roles.py) | Internal diagnostic only, retired from review. Run `python scripts/plot-place-roles.py` from the repository root with Node and Playwright Chromium installed. Uses the dashboard loader and place projection offline, checks the shipped graph against the pipeline result and the selected roles against the versioned CSV rows. Regenerates `roles.png`, `density.png` and the row ledger `witnesses.csv` in the ignored `tests/outputs/place-roles/` directory. [Scope and review](journal.md#2026-12-12-place-role-frequencies). |
-| `reconcile.py` | Wikidata reconciliation of the four indexes, exact and alias matches before fuzzy matching, type filter per entity kind, composer check for works, confidence levels exact, alias, fuzzy_high and fuzzy_low. Writes `data/output/wikidata-reconciliation.json` |
+| `reconcile.py` | Wikidata reconciliation of the four indexes, exact and alias matches before fuzzy matching, type filter per entity kind, composer check for works, confidence levels exact, alias, fuzzy_high and fuzzy_low. Writes `data/output/wikidata-reconciliation.json`. Do not run it before its cache key is corrected: earlier results are stored by type and name only, so works with the same title and different composers can overwrite each other's approved identifier |
 | `enrich-wikidata.py` | Wikidata properties for matched entities, occupation, voice type, life dates, coordinates, country, composer, genre, premiere date, foundation date. Uses only identities explicitly present in source indexes or manually approved matches (E-301). Writes `data/output/wikidata-enrichment.json` |
 | `verify-manual-approvals.py` | Holds every `match: "manual"` entry against live Wikidata labels, aliases and description, exit code 1 on a mismatch (E-78). `SKIP_VERIFY_MANUAL=1` skips it offline |
 | `export-wikidata-csv.py` | Lookup CSVs from the reconciliation file for import into the spreadsheet |
@@ -162,7 +162,7 @@ The content pages `about.html`, `projekt.html`, `datenmodell.html` and `impressu
 | `roleVocab`, `roleScope`, `roleRank` | role concepts with dating scope and rank (E-150) | display form and recorded aspect of a role |
 | `annotations`, `recordToAnnotations`, `recordDatings` | `m3gim-ontology:Annotation` and `m3gim-ontology:hasAnnotation` | datings in the detail, `primaryYear` |
 | `mobilityEvents`, `recordToEvents` | the located annotations with coordinates and country | Karte, undated Chronik document context, place block of the detail |
-| `agentRelations` | `m3gim-ontology:hasAgentRelation` | relation block of the detail, marks in the registers and the Netzwerk |
+| `agentRelations` | `m3gim-ontology:hasAgentRelation` | relation block of the detail, marks in the registers and the Netzwerk; empty in the current graph (E-301) |
 | `finances` | detail annotations with amount, currency and role | finance block of detail and Korb |
 | `stageRoles`, `performances`, `recordToPerformances` | `m3gim-ontology:StageRole` and `m3gim-ontology:Performance` | work and performance blocks, stage parts in the Statistik |
 | `eventsByRole`, `recordsByAgentRole` | precomputed facet indexes | axes of `recordsFor`, so a cut does not walk the graph |
@@ -227,7 +227,7 @@ The route orchestrator applies paired presets through one `setViewParams` call. 
 
 Aggregates carry stable keys, dimension values, counting unit, denominator, complete record IDs, source witnesses and an applicable descriptor. `dashboard-shared.js` supplies shared mark actions, complete list equivalents and download primitives. Source-statement Sankey aggregates reuse `data/place-evidence.js`, and `dashboard-map.js` reuses `karte-map.js`. A/B reference state retains the normalized filter, selected IDs and dataset fingerprint separately from current B. The router writes `dash-panel-a`, `dash-panel-b` and `dash-reference`; selecting a chart never writes a hidden document filter. Place witnesses share `placeStatementKey` in the map, Sankey, bound place matrix and place comparison. JSON keeps individual marks and their deduplicated union in `selectionWitnesses`. Matching filter rows appear in `filterWitnesses`. CSV preserves membership per mark, with `evidenceScope` separating selection and filter rows. For a union of place statements, count distinct selection `witnessId` values across marks. A row can support several marks with different counting units. Filter rows retain their `filterSide` for the active cut or A and B. An overlap restricts both sides to the selected documents. See [A7 and A11](testing.md#frontend-checks). Basket integration adds missing IDs only after an explicit action.
 
-The Indizes orchestrator (`views/indizes.js`) owns the active register, sorting, shared-cut entries and selection. `indizes-data.js` computes entries, roles and co-mentions without DOM. `indizes-detail.js` builds complete expandable lists inside the shared selection shell. Properties with their sources, explicitly bound or unassigned stage parts and document co-mentions have separate sections. The record count links to the corresponding shared facet; network and map actions carry view-specific context.
+The Indizes orchestrator (`views/indizes.js`) owns the active register, sorting, shared-cut entries and selection. `indizes-data.js` computes entries, roles and co-mentions without DOM. `indizes-detail.js` builds complete expandable lists inside the shared selection shell. Properties with their sources, roles in the documents, recorded relationships and document co-mentions have separate sections; the register shows no stage parts. The record count links to the corresponding shared facet; network and map actions carry view-specific context.
 
 The Orte view retains the `karte` route. `views/karte.js` coordinates the compact navigator, map and shared selection detail; `karte-detail.js` separates `buildPlaceOverview` from `buildPlaceSources`. Opening the latter with an optional role changes only the local panel. Its document disclosures retain every evidence row and the shared back callback restores the overview. `data/place-evidence.js` owns the pure projection, and `karte-data.js` re-exports its API for existing consumers. `buildOccurrences` preserves source rows, addresses and own statement dates. Only matching record/sheet/row/data-point/place identities merge mirrored graph paths. `documentDate`, `recordDate` and `recordYear` remain separate context. `karte-map.js` exposes `buildMap` with `draw`, `centerCity`, `selectCity` and `destroy`, reused in the dashboard. Explicit selection queues centring after shared-detail geometry settles; ordinary resize does not fit the full corpus again.
 

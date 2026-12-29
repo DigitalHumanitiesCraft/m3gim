@@ -7,7 +7,7 @@ status: complete
 language: en
 version: 0.9
 created: 2026-02-19
-updated: 2026-12-12
+updated: 2026-12-29
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -81,7 +81,7 @@ For repeatable builds the tracked inputs remain the baseline. The live sheets di
 
 The authoritative source format is the CSV export of the spreadsheet. The reason is that the XLSX export converts date, folio and bundling columns into cell types and thereby invents precision the recording does not carry, a bare month becoming the first of that month and a year-less entry becoming a calendar date of the export year (E-152). The CSV export passes the recorded text through unchanged.
 
-The link table lives as one CSV per sheet under `data/google-spreadsheet/verknuepfungen/`, one export per box sheet plus the value list `Typ-Rolle.csv`. File names carry the sheet label with an underscore, `Box_1.csv` and so on, while the sheet name in the provenance keeps the spelling of the source, `Box 1`. An incomplete or scaffolding row remains in its raw box export; the source-fidelity guard above prevents it from creating an apparent statement or enlarging the linked document basis. The object table is a CSV as well, `M3GIM-Objekte.csv`, beside the workbook. Ordinary production requires these CSV exports. The four index tables stay XLSX, because they hold no endangered column.
+The link table lives as one CSV per sheet under `data/google-spreadsheet/verknuepfungen/`, one export per box sheet plus the value list `Typ-Rolle.csv`. File names carry the sheet label with an underscore, `Box_1.csv` and so on, while the sheet name in the provenance keeps the spelling of the source, `Box 1`. Box number, initials of the recorder, recording date and completion flags are read from the tables and do not reach the dataset. An incomplete or scaffolding row remains in its raw box export; the source-fidelity guard above prevents it from creating an apparent statement or enlarging the linked document basis. The object table is a CSV as well, `M3GIM-Objekte.csv`, beside the workbook. Ordinary production requires these CSV exports. The four index tables stay XLSX, because they hold no endangered column.
 
 `resolve_verknuepfungen_source` takes every `Box_*.csv` in that directory. A missing required source stops production with an explicit error. Any legacy XLSX reader is a compatibility path, not an equivalent production input.
 
@@ -110,6 +110,8 @@ An index may carry the same name more than once. The source fidelity contract go
 
 Identity comes from `m3gim_id` where a row carries one. Rows sharing that explicit identifier may be grouped while preserving their witnesses. An identifier-less row keeps its own identity evidence and does not inherit an identifier from a namesake. Equal written names support a group of mentions only. Two rows with the same name and different identifiers remain a name collision.
 
+Both rules depend on correct identifiers, and the current indexes break them. Several identifiers of the person index and one of the work index are assigned to different entries. The pipeline then treats these as one identity, keeps the first name and drops the approved Wikidata reference of the others. The validation report warns of such identifiers without naming the rows. Names entered twice receive no index information at all, which includes the creator of the fonds. The rows are in the [handover list](../data/reports/source-errors-handover-2026-09-01.md#gesamtprüfung-vom-29-dezember-2026).
+
 Within an explicitly recorded identity, consistent values can be consolidated with all their source witnesses. Conflicting scalar values remain unresolved instead of choosing the first row. The associated-person field of the organization index is multi-valued and retains each recorded value with its provenance.
 
 An index identifier (`m3gim_id`) identifies a work entry. Rows without an identifier remain separate. The title retrieves candidates, which may differ in composer. If the title matches several entries, the link retains its recorded wording without borrowing a composer. `name_ambiguous` marks the ambiguity during transformation. The graph exposes no such quality flag.
@@ -133,7 +135,7 @@ Dates are recorded as text in ISO 8601 with the granularity the source supports.
 | time span of years | YYYY/YYYY | 1945/1947 |
 | season in the source spelling | YYYY-YYYY | 1947-1952 |
 
-The season form with a hyphen is the spelling of the source, and `clean_date()` normalizes it onto the slash form without loss. Four qualifiers prefix a value, `circa:` for an approximate dating, `vor:` for a terminus ante quem, `nach:` for a terminus post quem, and an empty value for undated.
+The season form with a hyphen is the spelling of the source, and `clean_date()` normalizes it onto the slash form without loss. Three qualifiers prefix a value, `circa:` for an approximate dating, `vor:` for a terminus ante quem and `nach:` for a terminus post quem. An undated object has an empty field. Some object rows say `ohne Datum` instead; the pipeline empties the field, so "checked and undated" can no longer be told from "not recorded".
 
 A value of the form `YYYY-MM-DD 00:00:00`, including the `T` separator variant, is outside the admissible source notation. Validation reports W010 at the source row in both object and link tables before date cleanup. The apparent day precision requires source review. The legacy transformer still removes the space-separated midnight suffix and can emit the remaining calendar date; it retains the `T` variant as a malformed annotation. Validation exposes this compatibility limit and does not infer the intended precision. The current source export contains neither timestamp form. Month and day places without padding, as in `1956-5-13`, are a source error and enter the report as well. The pipeline does not pad them, because padding produces exactly the claim the move to the CSV source removed.
 
@@ -206,7 +208,7 @@ Trimming surrounding whitespace can merge spelling variants. A street address do
 
 ## Processing status
 
-Two value systems for the processing status run in parallel. The recording guide specifies `in_bearbeitung`, `schicht1_fertig`, `schicht2_fertig` and `abgeschlossen`, which mirror the layer progress and allow a coverage measurement per layer. The pipeline normalizes onto `begonnen`, `abgeschlossen` and `zurueckgestellt` through `normalize_bearbeitungsstand()`, which absorbs the inconsistent spellings and synonyms of the source. Which system holds is an open decision, and only its answer makes the degree of cataloguing measurable per layer.
+Two value systems for the processing status run in parallel. The recording guide specifies `in_bearbeitung`, `schicht1_fertig`, `schicht2_fertig` and `abgeschlossen`, which mirror the layer progress and allow a coverage measurement per layer. The pipeline normalizes onto `begonnen`, `abgeschlossen` and `zurueckgestellt` through `normalize_bearbeitungsstand()`, which absorbs the inconsistent spellings and synonyms of the source. For objects put aside, the source often gives the reason after a comma, for instance that a document does not mention the creator of the fonds. The pipeline reads a reason only from brackets, so this one is lost and "checked, no reference" looks like "not yet processed". Which system holds is an open decision, and only its answer makes the degree of cataloguing measurable per layer.
 
 ## Compensations in the pipeline
 
@@ -221,6 +223,8 @@ A template row whose signature reads `beispiel` is excluded as recording scaffol
 ## Target model, decided and not built
 
 The current link table supplies document-level statements and composite fragments. It does not reliably bind all persons, parts, places and payments to an individual appearance. Existing `datenpunkt_id`/`data_id` values are retained as source metadata; transformation does not construct occurrences from them.
+
+The identifier is filled in a small part of the rows. In four contracts it already joins work, stage part and dates, mostly with the fee: `NIM_022` 1_1 and `NIM_023` 1_1 for Bayreuth 1952 and 1953, `NIM_023` 2 and `NIM_023` 11. `NIM_022` 3 joins place, season, works, parts and fees for Naples without single days. No group names a performance place of its own beside single dates; the Bayreuth contracts name the organiser in the parent group. The pipeline keeps these identifiers and the application does not use them, so it shows work, part and date side by side. A contract proves an agreement and not that the appearance took place. The [full review](../data/reports/full-review-2026-12-29.md), section G1, lists the rows and further documents that suit a first binding confirmed by the cataloguing team.
 
 The decided two-level activity/participation identifier requires human source grouping and an adapted pipeline (E-125, E-127, E-128). The migration workbook remains preparatory material. [data-model.md](data-model.md) § Target model v2 owns the proposed terms and relations; [recording-guide.md](recording-guide.md) distinguishes that target from the active recording format.
 

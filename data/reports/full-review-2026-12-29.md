@@ -16,10 +16,17 @@ Kennbuchstaben: D Fehler in den erfassten Daten (Erschließungsteam der Kunstuni
 
 ## Die Grenze, an der die Forschungsfragen hängen
 
-**G1. Aus den Tabellen lässt sich heute kein vollständiger Auftritt bilden. Schwere hoch, als Modelllücke bekannt (E-125, `data.md`, Spezifikation, Open decisions), die Zahlen sind neu.**
-Die Spalte `datenpunkt_id` (in Box 6 bis 8 `data_id`), die zusammengehörige Zeilen verbindet, ist in 151 von 5715 Zeilen gefüllt (Box 1 14, Box 2 88, Box 5 49). Sie ergeben 32 Gruppen mit mindestens zwei Zeilen. Keine enthält zugleich einen Aufführungsort, genau ein Aufführungsdatum und ein Werk. Sechzehn Gruppen verbinden immerhin ein Aufführungsdatum mit einem Werk oder einer Partie.
-Folge: Orte, Werke, Partien und Daten stehen in der Anwendung nur nebeneinander im selben Dokument. Die Fragen, wo sie wann was für welches Haus sang und welche Partie mit ihr wanderte (FF1, FF3, FF4), bleiben ohne Blick in jedes Dokument offen.
-Vorschlag: mit elf Dokumenten beginnen, die genau einen Aufführungsort, genau ein Aufführungsdatum und mindestens ein Werk nennen. Das sind NIM_011/16, NIM_023/5 und /6, NIM_073/33_1_3, NIM_135/2_25, /13_28 und /14_28, NIM_137/1 und /15_1, NIM_139/104 und NIM_142/22_18. Ein Agent schlägt die Bindung vor, das Erschließungsteam bestätigt sie.
+**G1. Die Anwendung nutzt keine Auftritte, obwohl einige Verträge sie schon verbunden erfassen. Schwere hoch, die Modelllücke ist bekannt (E-125, `data.md`), die Auszählung ist neu.**
+Die Spalte `datenpunkt_id` (in Box 6 bis 8 `data_id`), die zusammengehörige Zeilen verbindet, ist in 151 von 5715 Zeilen gefüllt. In vier Verträgen verbindet sie Werk, Partie und Termine, in drei davon auch die Gage:
+- NIM_022/1_1, Bayreuth 1952, drei Werke mit 14 Terminen (Box_2 5–31)
+- NIM_023/1_1, Bayreuth 1953, vier Werke mit 11 Terminen (Box_2 50–81)
+- NIM_023/2, Rheingold und Walküre 1953 mit je einem Termin (Box_2 93–100)
+- NIM_023/11, Tristan in Lausanne 1953, zwei Termine (Box_2 201–210)
+
+Das sind zehn Gruppen mit 29 vereinbarten Terminen. Ein eigener Aufführungsort fehlt in allen. In den Bayreuther Verträgen steht der Veranstalter in der übergeordneten Gruppe. NIM_022/3 (Neapel) nennt Ort, Spielzeit, Werke, Partien und Gagen, aber keine einzelnen Tage. Ein Vertrag belegt eine Vereinbarung, ob der Auftritt stattfand, muss eine andere Quelle zeigen.
+Folge: Pipeline und Anwendung bewahren die Kennungen, zeigen Werk, Partie und Termin aber nur nebeneinander. FF1, FF3 und FF4 lassen sich deshalb in der Oberfläche nicht verbunden beantworten, für diese Verträge in der Tabelle aber schon.
+Vorschlag: mit den vier Verträgen beginnen, weil dafür keine neue Erfassung nötig ist. Danach elf Dokumente binden, die genau einen Aufführungsort, ein Aufführungsdatum und mindestens ein Werk nennen: NIM_011/16, NIM_023/5 und /6, NIM_073/33_1_3, NIM_135/2_25, /13_28 und /14_28, NIM_137/1 und /15_1, NIM_139/104, NIM_142/22_18. Das Erschließungsteam bestätigt jede Bindung.
+In der ersten Fassung dieses Berichts stand, es lasse sich kein vollständiger Auftritt bilden. Diese Zählung verlangte genau ein Datum und einen eigenen Ort je Gruppe und übersah dadurch die Verträge.
 
 ## D. Fehler in den erfassten Daten
 
@@ -36,7 +43,7 @@ Stelle: `M3GIM-Personenindex.xlsx`, Spalte `m3gim_id`. P286 Krauss (173), Zadek 
 Folge: Die Pipeline behandelt gleiche Kennungen als dieselbe Person und behält nur den ersten Namen. Die geprüften Wikidata-Kennungen von Bruckner, Schubert und Kmett gehen verloren, bei Krauss, Heger und Haydn auch die Indexanmerkung. „Lied von der Erde“ bleibt ohne Komponist.
 Vorschlag: eigene Kennungen vergeben. Die fehlende Warnung ist C2.
 
-**D3. Vier Dokumente haben das Datum der Zeile darüber.** Neu. Der Fehler steht schon im Verzeichnis des Archivs und wurde übernommen.
+**D3. Vier Dokumente haben das Datum der Zeile darüber.** Neu. Das Archivverzeichnis hat im Datumsfeld denselben Fehler, nennt den richtigen Tag aber im Titel oder in der Beschreibung.
 Stelle: `M3GIM-Objekte.csv`, Spalte `entstehungsdatum`.
 - Zeile 306, NIM_050 „Salzburg 1956“: 1949/1965, laut Archivverzeichnis 27.07.1956
 - Zeile 320, NIM_064: 1953-11-14, der Titel nennt einen Abend am 21.02.1961
@@ -118,7 +125,7 @@ Stelle: `scripts/reconcile.py`, `load_previous_results` ab Zeile 513. Der Zwisch
 Folge: Der Bereichsprüfer hat mit abgeschalteter Suche gezeigt, dass Pergolesis Werk beim nächsten Lauf Rossinis Kennung erhält und Verdis freigegebene Kennung auf die übrigen Requiem-Zeilen übergeht. Die ausgelieferten Daten sind richtig. Die unabhängige Gegenprüfung war hier nicht möglich, weil eine Datenschutzsperre das Skript nicht öffnen ließ.
 Vorschlag: Komponist oder Indexkennung in den Schlüssel aufnehmen, einen Test ergänzen und das Skript bis dahin nicht ausführen.
 
-**C2. Gleiche Kennung mit verschiedenen Namen wird still zusammengelegt. Schwere hoch, neu.** `scripts/transform.py:583`, `build_index_lookup`. Vorschlag: abbrechen oder eine Meldung mit allen Namen und Zeilen ausgeben. Betrifft D2.
+**C2. Gleiche Kennung mit verschiedenen Namen wird beim Umwandeln still zusammengelegt. Schwere hoch, neu.** `scripts/transform.py:583`, `build_index_lookup`. `validate.py` warnt zwar (W013), nennt aber keine Zeilen und nicht alle Namen. Vorschlag: abbrechen oder eine Meldung mit allen Namen und Zeilen ausgeben. Betrifft D2.
 
 **C3. Freigegebene Zuordnungen verschwinden ohne Meldung. Mittel, neu.** Ist ein Name im Index mehrdeutig (D8), fällt die Freigabe weg, das Protokoll zählt sie trotzdem mit. Vorschlag: nicht angewandte Freigaben auflisten.
 
@@ -278,7 +285,7 @@ Die Befunde beschreiben den geprüften Stand `0ad766f`. Punkte aus Abschnitt W u
 3. Q1, Q3 und Q4 ergänzen, damit kein falscher Datenstand unbemerkt veröffentlicht wird.
 4. O1, O3 und O4 beheben, weil sie falsche Antworten nahelegen, zusammen mit V2.
 5. T1 bis T10 als deutsches Prüfblatt mit Startansicht und getrennter Lösung fassen, danach der Durchlauf.
-6. V1 am Beispiel der elf Dokumente beginnen, danach V3.
+6. V1 mit den vier verbundenen Verträgen beginnen, danach V3.
 
 ## Verworfen und nicht geprüft
 

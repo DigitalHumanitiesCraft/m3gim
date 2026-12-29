@@ -13,7 +13,7 @@ template:
   alias: https://dhcraft.org/Promptotyping/#promptotyping-document-index
 status: active
 created: 2026-02-19
-updated: 2026-12-12
+updated: 2026-12-29
 language: en
 version: 0.9
 authors: [Christopher Pollin]
@@ -40,7 +40,7 @@ This page is the entry point into the knowledge base of the project. It orders t
 | [design.md](design.md) | Declarative | Design | How does the application look, and how does it behave? | with a change to the design stance or the design system |
 | [testing.md](testing.md) | Action | Quality assurance | What is guaranteed, and how is it checked? | with a change to the test suite or the TDD workflow |
 | [journal.md](journal.md) | Process | Provenance | How did the project arrive here, and why was it decided this way? | after transitions that belong together, and with every decision in the decision register |
-| [journal-archive.md](journal-archive.md) | Process | Provenance archive | Which earlier decision was superseded or lapsed? | appended verbatim when the journal is condensed, never rewritten |
+| [journal-archive.md](journal-archive.md) | Process | Provenance archive | Which earlier decision was superseded, and how did a condensed entry read in full? | appended verbatim when the journal is condensed, never rewritten |
 
 The type column follows the three document types of Promptotyping. Declarative documents state what holds about material, model, requirements and design. The process documents are `journal.md`, which records what is open and how the project arrived here, and `plan.md`, which carries accepted work ahead. The agent instruction documents are [`../CLAUDE.md`](../CLAUDE.md) with [`../AGENTS.md`](../AGENTS.md) routing to it, and `testing.md`, which prescribes how results are checked. The partner-facing recording guide instructs people, not agents, and is listed as Action because it prescribes how recording is done. Every document carries the same schema `version`, raised together when the knowledge base is refactored.
 
@@ -62,8 +62,9 @@ The data findings live operationally under `data/reports/`. The errors that can 
 - Running or debugging the pipeline: [`../CLAUDE.md`](../CLAUDE.md) § Core commands → [architecture.md](architecture.md) § Pipeline → [testing.md](testing.md).
 - Adapting the frontend: [architecture.md](architecture.md) § Frontend → [design.md](design.md).
 - Stabilising the reviewed application: [specification.md](specification.md) → [plan.md](plan.md) → [research-framework.md](research-framework.md) § Evaluation. The plan distinguishes implemented behaviour, observed checks and human acceptance.
-- Comparing place roles in the dashboard and checking excluded rows: [source coverage](journal.md#2026-12-12-source-coverage) and [human checks](plan.md#technical-evidence-for-the-human-run).
-- Checking a finding before acceptance: [dashboard corrections](journal.md#2026-12-12-m12-finish) → [candidate and unresolved targets](journal.md#2026-12-12-m12-handoff) → [T1–T10 and A12](plan.md#technical-evidence-for-the-human-run) → [worksheet comparison](journal.md#2026-12-12-recording-sheets-and-chronology) → [grouping identifiers](journal.md#2026-12-12-grouping-identifiers).
+- Comparing place roles in the dashboard and checking excluded rows: [source coverage](journal.md#2026-12-12-source-coverage) and [human checks](plan.md#source-backed-task-samples).
+- Checking a finding before acceptance: [dashboard corrections](journal.md#2026-12-12-m12-finish) → [candidate and unresolved targets](journal.md#2026-12-12-m12-handoff) → [T1–T10 and A12](plan.md#source-backed-task-samples) → [worksheet comparison](journal.md#2026-12-12-recording-sheets-and-chronology) → [grouping identifiers](journal.md#2026-12-12-grouping-identifiers).
+- Seeing what is wrong in data, code, interface and documents: [full review of 2026-12-29](../data/reports/full-review-2026-12-29.md) → [handover list](../data/reports/source-errors-handover-2026-09-01.md) → [plan.md](plan.md).
 - Recording data: [recording-guide.md](recording-guide.md), which is German and addressed to the cataloguing team, then [data.md](data.md).
 - Entering from the research side: [research-framework.md](research-framework.md) → [specification.md](specification.md).
 
