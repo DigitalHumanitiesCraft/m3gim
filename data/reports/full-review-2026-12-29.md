@@ -10,6 +10,10 @@ Kennbuchstaben: D Fehler in den erfassten Daten (Erschließungsteam der Kunstuni
 
 Die Abschnitte unten beschreiben den geprüften Stand und bleiben unverändert. Mit `461b0e9` sind behoben: C2, C3, C4, C6, C7, aus C5 der Komponist `Q254` und aus C10 die Zählung und die Kodierung. Offen bleiben C1, C9 und das Geburtsjahr von Sophokles, weil sie Skripte mit einer Mailadresse betreffen, und C8, das eine Entscheidung über das Datenmodell braucht. Die Daten sind neu erzeugt. Schubert, Bruckner und Kmett haben ihre geprüften Angaben zurück. Richard Holm hat sie verloren, weil er zweimal im Index steht (D8).
 
+In der Oberfläche sind mit `8871122` behoben: O1 bis O5, O9, O10 und der Kontrast aus O13. Beim Durchspielen der Aufgaben fiel zusätzlich auf, dass die Zeitverteilung die Jahre an den Balkenrändern beschriftete und das Maximum dadurch ein Jahr zu spät gelesen wurde. Das ist mit `e0b2bb3` berichtigt.
+
+Die Testlücken Q1, Q2 und Q4 bis Q8 sind mit `724776e` und `25abbe1` geschlossen. Für Q3 gibt es mit `scripts/check-before-push.py` einen Befehl vor dem Push. Offen sind die Beschreibung dazu in README und testing.md sowie die Regeln in CLAUDE.md, das CHANGELOG und der Eintrag im Journal, die auf eine Entscheidung warten.
+
 ## Was zuverlässig funktioniert
 
 - Ein neuer Lauf der Pipeline ergibt bis auf den Zeitstempel dieselbe Datei wie die ausgelieferte. `data/output/m3gim.jsonld` und `docs/data/m3gim.jsonld` sind bytegleich.

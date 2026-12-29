@@ -10,13 +10,13 @@ Die Zeilennummern zählen die Kopfzeile mit. In den Online-Tabellen können sie 
 
 Beginnen Sie mit diesen fünf Punkten, weil an ihnen die meisten Angaben hängen.
 
-1. Die Hefte 7 bis 11 in `UAKUG/NIM_137`. 271 Zeilen zu Bayreuth 1953 zeigen auf Folios, die in der Objekttabelle fehlen. Die Besetzungen erscheinen deshalb nicht in der Anwendung.
+1. Die Hefte 7 bis 11 in `UAKUG/NIM_137`. 271 Zeilen zu Bayreuth 1953 zeigen auf Folios, die in der Objekttabelle fehlen. In zwei dieser Zeilen (Box 5 Zeilen 500 und 501) fehlt auch die Signatur. Die Besetzungen erscheinen deshalb nicht in der Anwendung.
 2. Folio 11_62, Objekttabelle Zeile 725. Die Signatur fehlt. In Box 5 stehen 114 Zeilen zu `UAKUG/NIM_137` Folio 11_62. Ob Zeile 725 dieses Folio meint, zeigt nur das Original.
 3. Die Kennungen P286 bis P296 im Personenindex und W53 im Werkindex. Sie stehen jeweils bei mehreren Einträgen.
 4. Personen, die im Personenindex in mehreren Zeilen stehen, darunter Ira Malaniuk. Solange das so ist, bekommen sie in der Anwendung keine Angaben aus dem Index.
-5. Vier Signaturen, deren Datum mit dem der Zeile darüber übereinstimmt und ihrem Inhalt widerspricht, nämlich `UAKUG/NIM_050`, `NIM_064`, `NIM_092` und `NIM_131`.
+5. Vier Signaturen mit demselben Datum wie die Zeile darüber, obwohl Titel oder Beschreibung einen anderen oder genaueren Tag nennen, nämlich `UAKUG/NIM_050`, `NIM_064`, `NIM_092` und `NIM_131`.
 
-Die Einzelheiten zu diesen Punkten stehen unter [Gesamtprüfung](#gesamtprüfung-vom-29-dezember-2026), Folio 11_62 steht unter Objekttabelle. Danach lässt sich die Liste Tabelle für Tabelle durcharbeiten. Mit **[Kopfzeile]** markierte Punkte betreffen fehlende oder überschriebene Kopfzeilen und kommen innerhalb ihrer Tabelle zuerst.
+Die Einzelheiten stehen unter [Gesamtprüfung](#gesamtprüfung-vom-29-dezember-2026). Folio 11_62 steht unter Objekttabelle, die beiden Zeilen zu Ira Malaniuk stehen unter Personenindex. Danach lässt sich die Liste Tabelle für Tabelle durcharbeiten. Mit **[Kopfzeile]** markierte Punkte betreffen fehlende oder überschriebene Kopfzeilen und kommen innerhalb ihrer Tabelle zuerst.
 
 Ein Punkt ist erledigt, wenn der Wert in der Tabelle berichtigt oder am Original bestätigt ist. Ob die Berichtigung angekommen ist, zeigt sich nach dem nächsten Einlesen der Tabellen.
 
@@ -66,12 +66,12 @@ Mehrere Objekte haben als Titel nur eine Jahresangabe, darunter die Zeilen 523, 
 | Box 1, `UAKUG/NIM_005` Kopfzeile der Tätigkeitslisten (Zeile 875) | Folio | Folio-Wert `1-29`, name `Tätigkeitslisten`; der Spannenwert trifft keinen Objektsatz | An der Quelle prüfen, ob die Zeile eine belegte Sammelaussage oder ein einzelnes Folio beschreibt. Für eine Sammelaussage eine dafür vorgesehene Granularität verwenden; eine einzelne Folio-Nummer nur mit Quellenbeleg vergeben |
 | Box 1, `UAKUG/NIM_005` Folio 16 (Teatro Dell Opera Zeile 1119, Stadttheater Zürich Zeile 1126), Folio 18 (Theatre Royal de la Monnaie Zeile 1391) | rolle | Institutionszeilen tragen die Rolle `v` statt eines gültigen Wertes | Der Rollenwert ist abgeschnitten, gemeint ist vermutlich `veranstalter:in`. Ausschreiben, das Dropdown erzwingt sonst keinen gültigen Wert |
 | Box 1, `UAKUG/NIM_005` Folio 16 (Solistin Zeile 1174), Folio 18 (Brangäne Zeile 1389), Folio 19 (Venus Zeile 1474) | rolle | Partiezeilen tragen `re` beziehungsweise `r` statt eines gültigen Wertes | Der Rollenwert ist abgeschnitten, gemeint ist vermutlich `repertoire`. Ausschreiben, das Dropdown erzwingt sonst keinen gültigen Wert |
-| Box 1, `UAKUG/NIM_005` Folios 16 bis 28 und die Kopfzeile mit Folio `1-29`, Box 5, `UAKUG/NIM_136` | typ | Der Lauf vom 2026-09-01 fand in der neuen NIM_005-Erschließung 228 Zeilen mit Name und Rolle, aber ohne Typ, darunter 226 Bezeichnungen von Dokumentgattungen. Die aktuelle Pipeline erhält eine typfehlende Angabe als neutrale Aussage, wenn Signatur und Folio ein vorhandenes Objekt auflösen. Die Zeile mit Folio `1-29` bleibt wegen ihres verwaisten Zielschlüssels außerhalb des Datensatzes. In NIM_136 (Box 5) bestand der Befund ebenfalls | Den Typ anhand der jeweiligen Quelle ergänzen. Die Pipeline erhält `dokument` als neutralen aufgezeichneten Typ. Eine Ergänzung der Werteliste ist mit der Erfassung abzugleichen. Bei `Brief` auf Folio 16, Zeile 1034, steht `dokument` in der Anmerkungsspalte; weitere Zeilen führen `person`. Vor dem Verschieben oder Ändern prüfen, welchen Typ die jeweilige Angabe beschreibt |
+| Box 1, `UAKUG/NIM_005` Folios 16 bis 28 und die Kopfzeile mit Folio `1-29`, Box 5, `UAKUG/NIM_136` | typ | Der Lauf vom 2026-09-01 fand in der neuen NIM_005-Erschließung 228 Zeilen mit Name und Rolle, aber ohne Typ, darunter 226 Bezeichnungen von Dokumentgattungen. Die aktuelle Pipeline erhält eine typfehlende Angabe als neutrale Aussage, wenn Signatur und Folio ein vorhandenes Objekt auflösen. Die Zeile mit Folio `1-29` fehlt in der Anwendung, weil es kein Objekt mit diesem Folio gibt. In NIM_136 (Box 5) bestand der Befund ebenfalls | Den Typ anhand der jeweiligen Quelle ergänzen. Die Pipeline erhält `dokument` als neutralen aufgezeichneten Typ. Eine Ergänzung der Werteliste ist mit der Erfassung abzugleichen. Bei `Brief` auf Folio 16, Zeile 1034, steht `dokument` in der Anmerkungsspalte; weitere Zeilen führen `person`. Vor dem Verschieben oder Ändern prüfen, welchen Typ die jeweilige Angabe beschreibt |
 | Box 2, `UAKUG/NIM_016` Folio 13 | werk / anmerkung | Werk `Requiem`, Komponist `Mozart` nur in der Anmerkung | Komponist in eine auswertbare Spalte bringen, sonst bleibt der Titel mehrdeutig |
 | Box 5, `UAKUG/NIM_137` | Folio | `15-1` und `15-2` mit Bindestrich; die Objekttabelle schreibt `15_1` und `15_2` mit Unterstrich | Die Pipeline verbindet diese Zeilen deterministisch mit den vorhandenen Unterstrich-Objekten. Die Quellschreibung anhand der realen Folio-Notation prüfen und anschließend vereinheitlichen; aktuell geht dadurch keine Verknüpfung verloren |
 | Box 1, `UAKUG/NIM_004` Folio 34, Zeile 867 | typ / name | Typ `ort, datum` mit Wert `06-09`, Rolle erscheinungsdatum, Anmerkung „ohne Jahr" | Die aktuelle Pipeline erhält den vollständigen Wert als neutrale Aussage und erzeugt daraus keinen Ort. An der Quelle prüfen, ob `06-09` einen Datumsrest bezeichnet. Bei bestätigter Datumsbedeutung als reine Datumsangabe mit der belegten Präzision erfassen |
 | Box 5, `UAKUG/NIM_137` Folios 15_1 und 15_2 | typ / rolle | Partien stehen einmal als Kompositzeile `rolle, Vorname Nachname Sänger*in`, etwa `Froh, Gerhard Stolze`, und einmal als reine Rollenzeile, etwa `Froh` | Die aktuelle Pipeline erhält beide Quellzeilen als getrennte Aussagen. An der Vorlage prüfen, ob beide Zeilen verschiedene Aussagen tragen oder eine Erfassungsdublette bilden. Eine Zeile erst nach belegter Dublettenentscheidung entfernen |
-| mehrere Boxen | Beteiligungskennung | `1.1` statt `1.01` in 26 Zeilen | Zweistellig schreiben, sonst ist Beteiligung 01 nicht von 10 zu unterscheiden |
+| Box 2 | datenpunkt_id | Einstellige Kennungen `1.1` bis `1.4` in 63 Zeilen | Zweistellig schreiben, also `1.01`, sonst ist Beteiligung 01 nicht von 10 zu unterscheiden |
 | Verknüpfungstabelle | Name | `Teatro Colon` ohne Akzent | Der Index führt `Teatro Colón` mit Akzent. Schreibung angleichen, sonst greift die Normdaten-Verknüpfung nicht |
 | Verknüpfungstabelle | Ortsname | `bayreuth` (klein) und `Bayeuth` (Tippfehler, Box 5 Zeile 44 im Komposit `Bayeuth, 1951-08-04`) | Auf `Bayreuth` vereinheitlichen. `Bayeuth` steht heute als eigener Eintrag im Ortsregister der Anwendung |
 | Box 3, `UAKUG/NIM_024`, Zeile 2, am 2026-09-09 bereitgestellter Export | name / rolle / anmerkung | Nur Signatur und Typ `dokument` sind ausgefüllt | Den gemeinten Dokumentwert anhand der Quelle ergänzen, falls eine Aussage erfasst werden soll. Die Rohzeile bleibt erhalten; die Pipeline meldet die unvollständige Erfassung und erzeugt daraus keinen Detailknoten oder zusätzlichen Treffer |
@@ -125,7 +125,7 @@ Die Anwendung baut ihr Ortsregister aus den Ortsnamen der Verknüpfungstabelle. 
 
 ### Rollen ohne Werkbezug und abweichende Partienschreibung (2026-09-04)
 
-Bei Objekten mit mehreren Werken stehen Werke und Bühnenrollen als zwei getrennte Zeilenläufe, sodass keine Rolle einem Werk zuzuordnen ist. `UAKUG/NIM_004` Folio 10 führt in Box 1 zwei Werke (Zeilen 247 und 248) und fünfundzwanzig Rollenzeilen (Zeilen 249 bis 273), deren Partien aus vier Opern stammen. Dass es anders geht, zeigt `UAKUG/NIM_022` Folio 1_1. Dort verbindet `datenpunkt_id` in Box 2 jedes Werk mit Partie, Terminen und Gage (Zeilen 6 bis 30), die Anwendung wertet das noch nicht aus. Die Rollenspalte nennt nur die Partie der Sängerin und nie die übrige Besetzung, und die Anwendung zeigt solche Rollen deshalb als Chips ohne Werk. Zu tun ist ein Werkbezug je Rollenzeile, etwa über die Beteiligungskennung `datenpunkt_id`, die dafür bereits vorgesehen ist.
+Bei Objekten mit mehreren Werken stehen Werke und Bühnenrollen als zwei getrennte Zeilenläufe, sodass keine Rolle einem Werk zuzuordnen ist. `UAKUG/NIM_004` Folio 10 führt in Box 1 zwei Werke (Zeilen 247 und 248) und fünfundzwanzig Rollenzeilen (Zeilen 249 bis 273), deren Partien aus mehreren Opern stammen. Dass es anders geht, zeigt `UAKUG/NIM_022` Folio 1_1. Dort verbindet `datenpunkt_id` in Box 2 jedes Werk mit Partie, Terminen und Gage (Zeilen 6 bis 30), die Anwendung wertet das noch nicht aus. Die Rollenspalte nennt nur die Partie der Sängerin und nie die übrige Besetzung, und die Anwendung zeigt solche Rollen deshalb als Chips ohne Werk. Zu tun ist ein Werkbezug je Rollenzeile, etwa über die Beteiligungskennung `datenpunkt_id`, die dafür bereits vorgesehen ist.
 
 | Fundstelle | Feld | Ist-Wert | Zu tun |
 |---|---|---|---|
@@ -139,7 +139,7 @@ Bei Objekten mit mehreren Werken stehen Werke und Bühnenrollen als zwei getrenn
 
 ### Verknüpfungszeilen mit dem Typ `Aktivität` (2026-09-03)
 
-Sechs Zeilen tragen den Typ `Aktivität`, ihre Rollenspalte ist leer. Seit E-301 erreichen sie den Datensatz als neutrale Aussagen mit aufgezeichnetem Typ und Wert. Dasselbe gilt für den Typ `dokument`. Eine fachliche Untergliederung oder Bündelung nimmt die Pipeline nicht vor.
+Sechs Zeilen tragen den Typ `Aktivität`, ihre Rollenspalte ist leer. Sie erreichen die Anwendung als Angaben ohne nähere Zuordnung, mit dem erfassten Typ und Wert. Dasselbe gilt für den Typ `dokument`. Eine fachliche Untergliederung oder Bündelung nimmt die Pipeline nicht vor.
 
 | Fundstelle | Feld | Ist-Wert | Zu tun |
 |---|---|---|---|
@@ -147,7 +147,7 @@ Sechs Zeilen tragen den Typ `Aktivität`, ihre Rollenspalte ist leer. Seit E-301
 
 ### Datum in der Ortsspalte (2026-09-05)
 
-Das Komposit `ort, datum` verlangt getrennt erkennbare Orts- und Datumsbestandteile. Seit E-301 bleibt ein untrennbarer Einzelwert als neutrale Aussage erhalten. Ein Wert, der nur ein Datum enthält, erzeugt keinen Ortsnamen und geht in keine Ortszählung ein. Der jahrlose Fall auf Folio 34 steht bereits oben in der Tabelle, hier folgt der zweite.
+Das Komposit `ort, datum` verlangt getrennt erkennbare Orts- und Datumsbestandteile. Ein untrennbarer Einzelwert bleibt als Angabe ohne nähere Zuordnung erhalten. Ein Wert, der nur ein Datum enthält, erzeugt keinen Ortsnamen und geht in keine Ortszählung ein. Der jahrlose Fall auf Folio 34 steht bereits oben in der Tabelle, hier folgt der zweite.
 
 | Fundstelle | Feld | Ist-Wert | Zu tun |
 |---|---|---|---|
@@ -271,7 +271,7 @@ LLM-Agenten haben alle Tabellen vollständig ausgezählt und die Fundstellen ver
 | Objekttabelle Zeile 434, `UAKUG/NIM_131` | entstehungsdatum | `1999-06-01` wie Zeile 433 | Titel nennt den 12./13.08.2000 |
 | Objekttabelle Zeilen 407 und 435, `UAKUG/NIM_104` und `UAKUG/NIM_132` | entstehungsdatum | gleich der Vorzeile | Am Dokument prüfen. Bei den vier Fällen darüber ist schon das Datumsfeld des Archivverzeichnisses falsch |
 | Objekttabelle Zeile 673, Folio 100 | archivsignatur | `UAKUG/NIM_135`, die 36 Seiten in den Zeilen 674 bis 709 haben `UAKUG/NIM_136` | Signatur auf `UAKUG/NIM_136` prüfen, das Archivverzeichnis nennt das Heft dort |
-| Box 5 Zeilen 359 bis 376 und 344, Box 1 Zeile 644 | Folio | leer, die Angaben hängen am ganzen Konvolut | Vermutlich Folio 13, Folio 1 und ein Folio von `UAKUG/NIM_004` |
+| Box 5 Zeilen 358 bis 376 und 344, Box 1 Zeile 644 | Signatur und Folio | In Zeile 358 fehlt die Signatur, in den Zeilen 359 bis 376 fehlen Signatur und Folio, in den beiden anderen fehlt das Folio. Die Angaben hängen dadurch am ganzen Konvolut | Vermutlich Folio 13, Folio 1 und ein Folio von `UAKUG/NIM_004` |
 | Box 1 Zeilen 3428 und 3451, Box 2 Zeile 199, Box 6 Zeile 8 | name | `Malnaiuk`, `Maklaniuk`, `Malaiuk`, `Malniuk` | Auf `Malaniuk, Ira`, sofern nicht die Vorlage so schreibt |
 
 ### Daten, die sich widersprechen
@@ -306,7 +306,7 @@ Diese Objekte sind als `abgeschlossen` oder `begonnen` geführt, haben aber kein
 
 - `UAKUG/NIM_001` und `UAKUG/NIM_002`
 - `UAKUG/NIM_005` Zeile mit dem Folio-Wert `folio`
-- `UAKUG/NIM_007` Folio 5
+- `UAKUG/NIM_007` Folio 5. Die acht Seiten 5_1 bis 5_8 sind verknüpft und erscheinen, nur das Blatt selbst hat keine Angaben.
 - `UAKUG/NIM_022` Folio 1_2
 - `UAKUG/NIM_023` Folios 1_2 und 1_3
 - `UAKUG/NIM_043` Folio 2
@@ -322,7 +322,7 @@ Diese Objekte sind als `abgeschlossen` oder `begonnen` geführt, haben aber kein
 
 Diese Punkte betreffen das Tabellenformat, nicht einzelne Fehlwerte. Jeder erledigte Punkt erlaubt den Abbau einer defensiven Sonderbehandlung in der Verarbeitung.
 
-- Saubere Kopfzeilen in Organisations-, Orts- und Werkindex einfügen (heute wird die erste Datenzeile als Kopf gelesen, die vier oben unter [Kopfzeile] genannten Datenwerte gehen dabei verloren). Der Schaden im Ortsindex erzeugt zusätzlich ein Scheinapproval, weil beim Eintrag `Frankfurt` eine Erfassungsnotiz als Wikidata-Spalte gelesen wird; belegt wäre Q1794.
+- Saubere Kopfzeilen in Organisations-, Orts- und Werkindex einfügen (heute wird die erste Datenzeile als Kopf gelesen, die vier oben unter [Kopfzeile] genannten Datenwerte gehen dabei verloren). Der Schaden im Ortsindex lässt außerdem eine Zuordnung als geprüft erscheinen, die es nicht ist, weil beim Eintrag `Frankfurt` eine Erfassungsnotiz als Wikidata-Spalte gelesen wird; belegt wäre Q1794.
 - Namensspalten-Kopfzeile im Personenindex einfügen.
 - Bearbeitungsstand als Dropdown mit den kanonischen Werten `abgeschlossen`, `begonnen`, `zurueckgestellt` konfigurieren.
 - Datumsangaben mit ihrer belegten Präzision in den unterstützten Formen erfassen, darunter `YYYY`, `YYYY-MM`, `YYYY-MM-DD` und `YYYY/YYYY`. Gemischte Orts- und Datumswerte nach Quellenprüfung in getrennte Aussagen überführen; der ursprüngliche Wortlaut bleibt als Quellwert erhalten.

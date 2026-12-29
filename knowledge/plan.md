@@ -139,7 +139,7 @@ One row per task of [research-framework.md](research-framework.md#task-set), wit
 | T7 | `NIM_007_5_1` leads to `NIM_007_5_2`; signature and address change, one detail stays open. | The displayed page stays citable. | Ready. |
 | T8 | No answer. `NIM_007_11` is dated 1968-11-18 (object row 135) and reports 1959-09-05 (Box 1 rows 3081, 3087). Its document year stays 1968. | Link dates no longer date a document (E-301). | Not solvable as worded. |
 | T9 | `NIM_023_5` names Malaniuk as contracting party (Box 2 row 128), Fues as conductor (129), Wuppertal (134), two institutions (135, 136), Das Lied von der Erde (137), Mahler as composer (138) and Herminghaus as signatory (140). The network shows three persons and two institutions. | The creator of the fonds is left out of the network, and Wuppertal has no map point. | Needs splitting. It holds several questions and asks to separate document date and time anchor, which are the same since E-301. |
-| T10 | Object row 725, folio 11_62: cell B725 (signature) is empty, and 114 rows of Box 5 point to it*. | The intended signature needs the original. | Needs rewording. The list does not say who recorded a row, so "your own recording" cannot be answered. |
+| T10 | Object row 725, folio 11_62: cell B725 (signature) is empty, and 114 rows of Box 5 point to `UAKUG/NIM_137` folio 11_62*. | The intended signature needs the original. | Needs rewording. The list does not say who recorded a row, so "your own recording" cannot be answered. |
 
 The German [test sheet](test-sheet.md) asks these tasks in a revised wording and adds the five paired comparisons as tasks 11 to 15. It asks for the roles in one letter where T5 asks for a relationship (task 5), for the earliest performance a letter names where T8 asks for a time anchor (task 8), splits T9, and names the row in T10. This wording is a proposal (agent, 2026-12-29) and becomes the task set once the project lead accepts it.
 
@@ -149,9 +149,11 @@ Expected answers where the sheet asks more than the table above:
 |---|---|
 | 2 | The holdings view shows documents, and its place facet counts every place in them. `NIM_007_4` names Lissabon also as destination and Stuttgart as place of origin. |
 | 4 | Nine documents, four without a date. `NIM_011_3` has Carl-Heinz Klebe as author and Malaniuk as addressee. The letter proves no joint performance. |
-| 8 | Dated 18 November 1968. The earliest performance named is 5 September 1959 (Box 1 row 3081). |
+| 7 | After reloading, page 5_2 is still open when it was reached through the holdings tree. Reached through a search result, it opens as a source outside the active filter, without the page arrows. |
+| 8 | Dated 18 November 1968. The earliest performance named is 5 September 1959 (Box 1 row 3081). The Chronik shows both, the letter in 1968 and the performance in 1959. |
+| 9 | The network shows Fues, Herminghaus, Mahler, Chorgemeinschaft Wuppertal and Volksbühne Wuppertal, and leaves out Malaniuk. Wuppertal has no map point. The filter stays. |
 | 10 | The signature. The row matches no object, and 114 link rows for `UAKUG/NIM_137` folio 11_62 stay without one. Whether row 725 is that folio is unproven. |
-| 11 | 44 documents name Tristan und Isolde. The largest cell is press with 17, contracts are four. The matrix counts documents. |
+| 11 | 44 documents name Tristan und Isolde. The largest cell is press with 17, contracts are four, namely `NIM_022_1_1`, `NIM_023_1_1`, `NIM_023_3` and `NIM_023_11`. The matrix counts documents. |
 | 12 | The 46 documents without a date stay in the selection and get no bar. 77 have an exact year, five an interval. |
 | 13 | 26 statements in eleven documents. Barcelona, Berlin, Brüssel, Salzburg and Stuttgart have no map point. The map shows every place named in the selected documents, so not every point is a guest performance. |
 | 14 | 106 documents. Most fall in 1952 (14), 1953 (14), 1954 (11) and 1956 (10). 34 have no exact year, 29 without a date and five with an interval. |
