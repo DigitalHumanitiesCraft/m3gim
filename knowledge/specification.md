@@ -301,6 +301,8 @@ This is the single address for decisions that are open. [journal.md](journal.md)
 
 - The unversioned holdings in `data/_archive/`, which hold the original files of the institution beside versioned material.
 
+Decided on 2026-12-29: details taken from the unpublished archive inventory may be used and may stand in this public repository. The technical lead at DH Craft answered the question with „ja alels wir könne alle daten nutzen!“ (relayed by the coordinating session). The question concerned details from the inventory, so the original files in `data/_archive/` stay unversioned.
+
 ## State
 
 Implemented are the eight-step source-to-JSON-LD pipeline, its validation and cataloguing reports, the formal vocabulary and coverage checks, and the static application described above. [plan.md](plan.md) owns the current implementation, defects, verification and human acceptance. Version acceptance follows the definitions above.
