@@ -24,9 +24,11 @@ related: [INDEX, specification, research-framework, data, data-model, architectu
 
 ## Current state and next action
 
-The application on `main` is the version to test. All M12 commits are on `origin/main` since 2026-12-13; whether the public page serves them has to be checked before the run. The [revised M12 dashboard](journal.md#2026-12-12-m12-finish) addresses A7 and A11 on the graph of `2be7ab2`.
+The application on `main` is the stable version and the one to test. It was pushed on 2026-12-30, and the public page served the same dataset as the repository when checked. The [revised M12 dashboard](journal.md#2026-12-12-m12-finish) addresses A7 and A11 on the graph of `2be7ab2`.
 
-The [full review of 2026-12-29](../data/reports/full-review-2026-12-29.md) lists the findings in data, code, interface and documents with a proposed order. Before the run, the open points on [acceptance](specification.md#acceptance-and-project-end) have to be decided, because T5 and T8 have no answer in the data and the acceptance role is ambiguous. The cataloguing team owns the source findings and the recording authority. Keep R2 separate.
+The [full review of 2026-12-29](../data/reports/full-review-2026-12-29.md) lists the findings in data, code, interface and documents with a proposed order. Before the run, the open points on [acceptance](specification.md#acceptance-and-project-end) have to be decided, because T5 and T8 have no answer in the data and the acceptance role is ambiguous. The cataloguing team owns the source findings and the recording authority.
+
+Beside `main` stand three new implementations, ordered by the technical lead on 2026-12-29: `0.9.1a` starts from the evening, `0.9.1b` from the career and `0.9.1c` from the research question. They share the branch `0.9.1-basis` with joined appearances, merged person names and a neutral place property. Its document `knowledge/rebuild.md` holds concept, data contract and requirements, and each variant records its own state in `knowledge/variant.md` on its branch. None is pushed or merged. The next step is the comparison by the technical lead. The chosen variant continues, the others are harvested first. The shared data changes of the basis reach `main` with the chosen variant.
 
 The partner-review prerelease `0.9-rc.1` (E-305) is published with the visible label `Prüffassung für Projektpartner`. The annotated tag `v0.9-rc.1` resolves to `2079f27`, and the [GitHub prerelease](https://github.com/DigitalHumanitiesCraft/m3gim/releases/tag/v0.9-rc.1) carries the reviewed notes. The project page still names that prerelease. The application header says `Research Preview`. Neither identifies the candidate revision. Tags and publication stay with the user.
 
