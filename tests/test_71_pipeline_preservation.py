@@ -96,7 +96,50 @@ def test_transient_search_failure_is_retryable_and_not_unmatched(
     assert result["unmatched"] == []
     assert result["errors"][0]["retryable"] is True
     cached = reconcile.load_previous_results()
-    assert ("work", "Aida") not in cached["unmatched_keys"]
+    assert ("work", "Aida", None) in cached["retryable"]
+    assert cached["entries"]["unmatched"] == {}
+
+
+def test_rerun_keeps_every_stored_match_with_its_composer(tmp_path, monkeypatch):
+    """A rerun without new hits moves no stored identifier to another work.
+
+    Several works share a title (Stabat mater, Requiem), and an approval has to
+    stay with its composer, also under --force. An open match may only drop out
+    when its name has left the index.
+    """
+    shipped = json.loads((REPO_ROOT / "data/output/wikidata-reconciliation.json")
+                         .read_text(encoding="utf-8"))
+    titles = {}
+    for entry in shipped["matched"]:
+        titles.setdefault((entry["type"], entry["name"]), set()).add(entry["qid"])
+    assert any(len(qids) > 1 for qids in titles.values()), "no shared title left"
+
+    destination = tmp_path / "reconciliation.json"
+    monkeypatch.setattr(reconcile, "OUTPUT_FILE", destination)
+    monkeypatch.setattr(reconcile, "REQUEST_DELAY", 0)
+    monkeypatch.setattr(reconcile, "search_wikidata", lambda *args, **kwargs: [])
+    monkeypatch.setattr(reconcile, "verify_existing_qid",
+                        lambda *args, **kwargs: {"verified": True, "reason": ""})
+
+    def stored(entries):
+        return {(e["type"], e["name"], e.get("komponist"), e["qid"]) for e in entries}
+
+    approved = [e for e in shipped["matched"] if reconcile.is_approved(e)]
+    shared = [e for e in shipped["matched"]
+              if len(titles[(e["type"], e["name"])]) > 1]
+    for force, kept in ((False, approved + shared), (True, approved)):
+        destination.write_text(json.dumps(shipped), encoding="utf-8")
+        result = reconcile.run_reconciliation(
+            ["person", "org", "location", "work"], force=force)
+        assert stored(kept) <= stored(result["matched"]) <= stored(shipped["matched"])
+
+
+def test_wikidata_requests_name_the_project_without_an_address():
+    for name in ("reconcile.py", "enrich-wikidata.py", "verify-manual-approvals.py"):
+        source = (SCRIPTS / name).read_text(encoding="utf-8")
+        agent = next(line for line in source.splitlines()
+                     if line.startswith("USER_AGENT = "))
+        assert "dhcraft.org/m3gim" in agent and "@" not in agent
 
 
 def test_force_reconciliation_keeps_previous_match_on_transient_failure(

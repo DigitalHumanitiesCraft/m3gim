@@ -47,7 +47,7 @@ ENRICHMENT_FILE = BASE_DIR / "data" / "output" / "wikidata-enrichment.json"
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 REQUEST_DELAY = 0.5
 BATCH_SIZE = 50  # Max 50 IDs pro wbgetentities-Aufruf (nur Label-Aufloesung)
-USER_AGENT = "M3GIM-Enrich/1.0 (DH research project; mailto:pollin@dhcraft.org)"
+USER_AGENT = "m3gim-research/1.0 (https://dhcraft.org/m3gim)"
 
 # ---------------------------------------------------------------------------
 # Property-Konfiguration pro Entitaetstyp

@@ -40,7 +40,7 @@ if sys.stdout.encoding != "utf-8":
 
 BASE = Path(__file__).parent.parent
 RECONCILIATION = BASE / "data" / "output" / "wikidata-reconciliation.json"
-USER_AGENT = "M3GIM-Pipeline/1.0 (office@dhcraft.org)"
+USER_AGENT = "m3gim-research/1.0 (https://dhcraft.org/m3gim)"
 BATCH = 50
 
 # Heuristic type signals in the description text.

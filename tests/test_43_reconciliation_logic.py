@@ -28,9 +28,7 @@ if str(SCRIPTS) not in sys.path:
 import reconcile  # noqa: E402
 
 
-PROJECT_USER_AGENT = (
-    "m3gim-research/1.0 (https://dhcraft.org/m3gim; office@dhcraft.org)"
-)
+PROJECT_USER_AGENT = "m3gim-research/1.0 (https://dhcraft.org/m3gim)"
 
 
 # ---------------------------------------------------------------------------

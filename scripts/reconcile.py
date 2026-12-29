@@ -35,6 +35,7 @@ import urllib.request
 import urllib.parse
 import urllib.error
 import pandas as pd
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from thefuzz import fuzz
@@ -47,7 +48,7 @@ if sys.stdout.encoding != "utf-8":
 OUTPUT_FILE = OUTPUT_DIR / "wikidata-reconciliation.json"
 
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
-USER_AGENT = "m3gim-research/1.0 (https://dhcraft.org/m3gim; office@dhcraft.org)"
+USER_AGENT = "m3gim-research/1.0 (https://dhcraft.org/m3gim)"
 REQUEST_DELAY = 0.5  # seconds between requests (rate limiting)
 
 
@@ -510,42 +511,59 @@ INDEX_CONFIG = [
 # Caching: vorhandene Ergebnisse laden
 # ---------------------------------------------------------------------------
 
+def result_key(etype: str, name: str, komponist: str | None = None) -> tuple:
+    """Identity of a result. Works of the same title differ by composer."""
+    return (etype, name, komponist or None)
+
+
+def is_approved(entry: dict) -> bool:
+    """True for a match that a person has approved."""
+    return entry.get("manual_review") == "approved" or entry.get("match") == "manual"
+
+
 def load_previous_results() -> dict:
-    """Laedt vorhandene Reconciliation-Ergebnisse als Cache.
+    """Loads the stored results, addressable by type, name and composer.
 
-    Returns dict mit:
-      matched_keys: set of (type, name) Tupeln
-      unmatched_keys: set of (type, name) Tupeln
-      matched_data: dict (type, name) → vollstaendiger Match-Eintrag
+    Returns a dict with:
+      entries: section -> {key: entry}, an approved match wins over an open one
+      retryable: keys whose last query failed temporarily
+      approved: every approved match in file order
     """
-    empty = {"matched_keys": set(), "unmatched_keys": set(), "matched_data": {}}
+    result = {
+        "entries": {"matched": {}, "unmatched": {}, "skipped": {}},
+        "retryable": set(),
+        "approved": [],
+    }
     if not OUTPUT_FILE.exists():
-        return empty
-
+        return result
     with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    result = {
-        "matched_keys": set(),
-        "unmatched_keys": set(),
-        "matched_data": {},
+    for section, by_key in result["entries"].items():
+        for entry in data.get(section, []):
+            key = result_key(entry["type"], entry["name"], entry.get("komponist"))
+            if key not in by_key or not is_approved(by_key[key]):
+                by_key[key] = entry
+    result["approved"] = [m for m in data.get("matched", []) if is_approved(m)]
+    result["retryable"] = {
+        result_key(e.get("type"), e.get("name"), e.get("komponist"))
+        for e in data.get("errors", []) if e.get("retryable") is True
     }
-    for m in data.get("matched", []):
-        key = (m["type"], m["name"])
-        result["matched_keys"].add(key)
-        result["matched_data"][key] = m
-    for u in data.get("unmatched", []):
-        result["unmatched_keys"].add((u["type"], u["name"]))
-    retryable = {
-        (entry.get("type"), entry.get("name"))
-        for entry in data.get("errors", []) if entry.get("retryable") is True
-    }
-    result["matched_keys"].difference_update(retryable)
-    result["unmatched_keys"].difference_update(retryable)
-    for key in retryable:
-        result["matched_data"].pop(key, None)
-
     return result
+
+
+def find_previous(previous: dict, section: str, key: tuple,
+                  title_is_unique: bool) -> dict | None:
+    """Stored entry for a key.
+
+    Older entries carry no composer. They count only where the index holds the
+    title once, because otherwise the work they belong to is unknown.
+    """
+    by_key = previous["entries"][section]
+    entry = by_key.get(key)
+    if entry is None and title_is_unique:
+        entry = by_key.get((key[0], key[1], None))
+    return entry
 
 
 # ---------------------------------------------------------------------------
@@ -557,10 +575,7 @@ def run_reconciliation(entity_types: list, dry_run: bool = False,
                        min_confidence: int = FUZZY_LOW_THRESHOLD):
     """Fuehrt die Reconciliation durch."""
 
-    # Cache laden (ueberspringbare Namen)
-    cache = load_previous_results() if not force else {
-        "matched_keys": set(), "unmatched_keys": set(), "matched_data": {}
-    }
+    previous = load_previous_results()
     cached_count = 0
 
     results = {
@@ -580,7 +595,6 @@ def run_reconciliation(entity_types: list, dry_run: bool = False,
         "skipped": [],
         "errors": [],
     }
-    previous_by_key = {}
 
     # Keep every previous result until its selected index has been loaded and
     # can actually replace that entity type.
@@ -588,12 +602,7 @@ def run_reconciliation(entity_types: list, dry_run: bool = False,
         with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
             prev = json.load(f)
         for section in ("matched", "unmatched", "skipped", "errors"):
-            entries = prev.get(section, [])
-            results[section].extend(entries)
-            for entry in entries:
-                key = (entry.get("type"), entry.get("name"))
-                if section != "errors" or key not in previous_by_key:
-                    previous_by_key[key] = (section, entry)
+            results[section].extend(prev.get(section, []))
 
     for cfg in INDEX_CONFIG:
         etype = cfg["type"]
@@ -624,6 +633,7 @@ def run_reconciliation(entity_types: list, dry_run: bool = False,
         if etype == "location":
             known = {str(r.get(name_col, "")).strip().lower() for r in rows}
             rows += [{name_col: n} for n in verknuepfungen_place_names(known)]
+        name_counts = Counter(str(r.get(name_col, "")).strip() for r in rows)
 
         for row in rows:
             name = str(row.get(name_col, "")).strip()
@@ -637,6 +647,8 @@ def run_reconciliation(entity_types: list, dry_run: bool = False,
             for field in cfg["extra_fields"]:
                 val = str(row.get(field, "")).strip()
                 extra[field] = val if val != "nan" else None
+            key = result_key(etype, name, extra.get("komponist"))
+            unique = name_counts[name] == 1
 
             # Bereits im Index verknuepft: keine Suche, aber eine Pruefung
             # der vorhandenen Kennung
@@ -649,11 +661,13 @@ def run_reconciliation(entity_types: list, dry_run: bool = False,
                             existing_wd, cfg["expected_types"],
                             komponist=extra.get("komponist"))
                     except TransientRequestError as exc:
-                        previous = previous_by_key.get((etype, name))
-                        if previous and previous[0] != "errors":
-                            results[previous[0]].append(previous[1])
+                        for section in ("skipped", "matched", "unmatched"):
+                            stored = find_previous(previous, section, key, unique)
+                            if stored:
+                                results[section].append(stored)
+                                break
                         results["errors"].append({
-                            "type": etype, "name": name, "error": str(exc),
+                            "type": etype, "name": name, **extra, "error": str(exc),
                             "retryable": True,
                         })
                         print(f"  [WARN] {name} — {exc}")
@@ -676,17 +690,19 @@ def run_reconciliation(entity_types: list, dry_run: bool = False,
                 print(f"  [SKIP] {name} — zu kurz ({len(name)} Zeichen)")
                 continue
 
-            # Cache-Hit: bereits abgefragt, Ergebnis wiederverwenden
-            cache_key = (etype, name)
-            if cache_key in cache["matched_keys"]:
-                prev_match = cache["matched_data"].get(cache_key)
-                if prev_match:
-                    results["matched"].append(prev_match)
-                    cached_count += 1
-                    print(f"  [CACHE] {name} → {prev_match['qid']}")
-                    continue
-            if cache_key in cache["unmatched_keys"]:
-                results["unmatched"].append({"type": etype, "name": name})
+            # Reuse a stored result. An approved match is a human decision, so
+            # neither --force nor an earlier failed query replaces it.
+            stored_match = find_previous(previous, "matched", key, unique)
+            stored_unmatched = find_previous(previous, "unmatched", key, unique)
+            requery = (force or key in previous["retryable"]
+                       or (etype, name, None) in previous["retryable"])
+            if stored_match and (is_approved(stored_match) or not requery):
+                results["matched"].append(stored_match)
+                cached_count += 1
+                print(f"  [CACHE] {name} → {stored_match['qid']}")
+                continue
+            if stored_unmatched and not requery:
+                results["unmatched"].append(stored_unmatched)
                 cached_count += 1
                 print(f"  [CACHE] {name} → kein Match")
                 continue
@@ -705,11 +721,12 @@ def run_reconciliation(entity_types: list, dry_run: bool = False,
                 match = cfg["reconcile_fn"](
                     name, min_confidence=min_confidence, **extra)
             except TransientRequestError as exc:
-                previous = previous_by_key.get(cache_key)
-                if previous and previous[0] != "errors":
-                    results[previous[0]].append(previous[1])
+                if stored_match:
+                    results["matched"].append(stored_match)
+                elif stored_unmatched:
+                    results["unmatched"].append(stored_unmatched)
                 results["errors"].append({
-                    "type": etype, "name": name, "error": str(exc),
+                    "type": etype, "name": name, **extra, "error": str(exc),
                     "retryable": True,
                 })
                 print(f"→ [WARN] {exc}")
@@ -726,6 +743,13 @@ def run_reconciliation(entity_types: list, dry_run: bool = False,
                     entry.update(extra)
                 results["unmatched"].append(entry)
                 print("→ kein Match")
+
+        # An approval whose index row was renamed or removed stays on file.
+        for entry in previous["approved"]:
+            if entry["type"] == etype and entry not in results["matched"]:
+                results["matched"].append(entry)
+                print(f"  [WARN] Freigabe ohne passende Indexzeile behalten: "
+                      f"{entry['name']} → {entry['qid']}")
 
     # --- Ergebnis speichern (nicht im Dry-Run) ---
     if not dry_run:
@@ -772,7 +796,7 @@ def main() -> int:
     )
     parser.add_argument(
         "--force", action="store_true",
-        help="Cache ignorieren, alle Namen neu abfragen"
+        help="Cache ignorieren, alle Namen ohne Freigabe neu abfragen"
     )
     parser.add_argument(
         "--min-confidence", type=int, default=FUZZY_LOW_THRESHOLD,
