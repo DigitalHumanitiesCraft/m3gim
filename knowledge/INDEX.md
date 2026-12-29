@@ -36,6 +36,7 @@ This page is the entry point into the knowledge base of the project. It orders t
 | [data-model.md](data-model.md) | Declarative | Domain knowledge | How is the material formally modelled, and where does the model stop? | with a change to [`vocab/m3gim.ttl`](../vocab/m3gim.ttl), to the model or to the recording convention |
 | [recording-guide.md](recording-guide.md) | Action | Recording convention | How does the cataloguing team enter records, links, uncertainty and provenance? | with an agreed change to partner-side recording |
 | [research-framework.md](research-framework.md) | Declarative | Domain knowledge | Which theory, research questions, personas and use cases carry the project? | when research questions, personas or use cases are sharpened |
+| [test-sheet.md](test-sheet.md) | Action | Acceptance by a person | Which tasks does a person work through before accepting version 0.9? German, answers in [plan.md](plan.md#source-backed-task-samples) | with a change to the task set or to a view it names |
 | [architecture.md](architecture.md) | Declarative | Architecture | How does the data pipeline run, and how is the static SPA built? | with a change to `scripts/`, `docs/js/` or the data flow |
 | [design.md](design.md) | Declarative | Design | How does the application look, and how does it behave? | with a change to the design stance or the design system |
 | [testing.md](testing.md) | Action | Quality assurance | What is guaranteed, and how is it checked? | with a change to the test suite or the TDD workflow |

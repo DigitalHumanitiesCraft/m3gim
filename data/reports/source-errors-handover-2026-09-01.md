@@ -1,12 +1,24 @@
 # Quellbefunde und Korrekturprüfungen für die Erfassung
 
-Stand der ersten Prüfung 2026-09-01, gegen den Datenstand vom 2026-08-31 plus den CSV-Export vom 2026-09-01. Ergänzt am 29. Dezember 2026 um die Ergebnisse der [Gesamtprüfung](#gesamtprüfung-vom-29-dezember-2026), mit der die Bearbeitung beginnen sollte.
+Diese Liste nennt Stellen in den Erfassungstabellen, die zu prüfen oder zu berichtigen sind. Sie richtet sich an alle, die in den Tabellen erfassen. Programmierkenntnisse sind nicht nötig.
 
-Wirkungsangaben zur Pipeline wurden am 2026-09-09 gegen den E-301-Datenstand geprüft. Historische Bestandszahlen unten beziehen sich weiterhin auf den jeweils genannten älteren Datenstand. Korrekturen an Namen, Typen und Zuordnungen setzen einen Quellen- oder Identitätsbeleg voraus. Der aktuelle Datenstand bewahrt auch nicht modellierte Angaben als neutrale Aussagen, sofern ihre Signatur und ihr Folio ein vorhandenes Objekt auflösen.
+## So arbeiten Sie mit dieser Liste
 
-Diese Liste führt nur Fehler, die in den Erfassungstabellen selbst zu beheben sind. Fehler des automatischen Wikidata-Abgleichs stehen nicht hier, sie werden in einem eigenen Abgleichlauf korrigiert. Jeder Punkt nennt die Datei, die Fundstelle und das betroffene Feld sowie den Ist-Wert und was zu tun ist. Zeilennummern beziehen sich auf die Zeile der Tabelle einschließlich der Kopfzeile. In den Verknüpfungs-CSV wird über Signatur und Folio adressiert, weil das der Navigation in der Tabelle entspricht.
+Jeder Punkt nennt die Fundstelle, den heutigen Wert und das, was zu tun ist. Die Vorschläge beruhen auf einem Vergleich der Tabellen. Am Original entscheidet sich, ob sie stimmen. Wo die Vorlage selbst so schreibt, bleibt der Wert stehen, und ein kurzer Vermerk in der Anmerkung genügt.
 
-Reihenfolge nach Datei, damit ein Blatt am Stück durchgearbeitet werden kann. Die mit **[Kopfzeile]** markierten Punkte stehen zuerst, weil eine fehlende oder mit Daten überschriebene Kopfzeile die Pipeline zu dauerhaften Notbehelfen zwingt und zugleich echte Datenwerte verloren gehen.
+Die Zeilennummern zählen die Kopfzeile mit. In den Online-Tabellen können sie sich verschoben haben. Suchen Sie dort nach Signatur, Folio und dem heutigen Wert.
+
+Beginnen Sie mit diesen fünf Punkten, weil an ihnen die meisten Angaben hängen.
+
+1. Die Hefte 7 bis 11 in `UAKUG/NIM_137`. 271 Zeilen zu Bayreuth 1953 zeigen auf Folios, die in der Objekttabelle fehlen. Die Besetzungen erscheinen deshalb nicht in der Anwendung.
+2. Folio 11_62, Objekttabelle Zeile 725. Die Signatur fehlt. In Box 5 stehen 114 Zeilen zu `UAKUG/NIM_137` Folio 11_62. Ob Zeile 725 dieses Folio meint, zeigt nur das Original.
+3. Die Kennungen P286 bis P296 im Personenindex und W53 im Werkindex. Sie stehen jeweils bei mehreren Einträgen.
+4. Personen, die im Personenindex in mehreren Zeilen stehen, darunter Ira Malaniuk. Solange das so ist, bekommen sie in der Anwendung keine Angaben aus dem Index.
+5. Vier Signaturen, deren Datum mit dem der Zeile darüber übereinstimmt und ihrem Inhalt widerspricht, nämlich `UAKUG/NIM_050`, `NIM_064`, `NIM_092` und `NIM_131`.
+
+Die Einzelheiten zu diesen Punkten stehen unter [Gesamtprüfung](#gesamtprüfung-vom-29-dezember-2026), Folio 11_62 steht unter Objekttabelle. Danach lässt sich die Liste Tabelle für Tabelle durcharbeiten. Mit **[Kopfzeile]** markierte Punkte betreffen fehlende oder überschriebene Kopfzeilen und kommen innerhalb ihrer Tabelle zuerst.
+
+Ein Punkt ist erledigt, wenn der Wert in der Tabelle berichtigt oder am Original bestätigt ist. Ob die Berichtigung angekommen ist, zeigt sich nach dem nächsten Einlesen der Tabellen.
 
 ## Objekttabelle (`M3GIM-Objekte.csv`)
 
@@ -16,9 +28,9 @@ Reihenfolge nach Datei, damit ein Blatt am Stück durchgearbeitet werden kann. D
 | `UAKUG/NIM_004` Folio 5 | entstehungsdatum | `1963` | Prüfen, ob 1963 gemeint ist oder 1953. Es ist der einzige 196x-Wert im Konvolut. Betrifft eine Orpheus-Rezension der Süddeutschen Zeitung, nicht ein Bayreuth-Objekt |
 | `UAKUG/NIM/PL_07` | ganze Zeile | zwei Zeilen, die zweite bis auf die Signatur leer | Die leere Doppelzeile entfernen |
 | `UAKUG/NIM_138` | ganze Zeile | nur Signatur, sonst leer | Zeile befüllen oder entfernen |
-| Objekttabelle Zeile 725, Folio 11_62 | ganze Zeile | Die Zeile trägt nur die Folio-Nummer. Signatur, Titel und Typ fehlen. Daneben adressieren 114 Verknüpfungszeilen `UAKUG/NIM_137` Folio 11_62, ohne ein vorhandenes Objekt zu treffen | Ohne Signatur kann die Pipeline für Zeile 725 keinen Objekt-Identifier bilden. Anhand der Quelle prüfen, zu welcher Signatur das Folio gehört. Erst danach die Signatur und die übrigen belegten Felder nachtragen. Die Nachbarschaft zu den 114 Verknüpfungszeilen allein belegt die Zuordnung zu `UAKUG/NIM_137` nicht |
+| Objekttabelle Zeile 725, Folio 11_62 | ganze Zeile | Die Zeile trägt nur die Folio-Nummer. Signatur, Titel und Typ fehlen. Daneben adressieren 114 Verknüpfungszeilen `UAKUG/NIM_137` Folio 11_62, ohne ein vorhandenes Objekt zu treffen | Ohne Signatur kann die Anwendung Zeile 725 keinem Objekt zuordnen. Anhand der Quelle prüfen, zu welcher Signatur das Folio gehört. Erst danach die Signatur und die übrigen belegten Felder nachtragen. Die Nachbarschaft zu den 114 Verknüpfungszeilen allein belegt die Zuordnung zu `UAKUG/NIM_137` nicht |
 | Zeile 75, `UAKUG/NIM_004` Folio 34 | entstehungsdatum | `06-09` | Das Jahr fehlt. Am Original prüfen, sonst das Feld leeren und die Angabe in der Anmerkung festhalten |
-| `UAKUG/NIM_005` Folio-Zeile, Zeile 76 | folio nr | `folio` klein; die Objektverarbeitung bildet daraus den eigenen Record `UAKUG/NIM_005 folio`. Der Link-Resolver behandelt das Literal `Folio` dagegen als Verweis auf das Konvolut | An der Quelle prüfen, ob die Zeile das gesamte Konvolut oder ein eigenes Folio beschreibt. Die belegte Granularität einheitlich erfassen; Groß- und Kleinschreibung allein lösen den semantischen Unterschied nicht |
+| `UAKUG/NIM_005` Folio-Zeile, Zeile 76 | folio nr | `folio` klein; in der Objekttabelle entsteht daraus ein eigenes Objekt `UAKUG/NIM_005 folio`, in den Verknüpfungen gilt `Folio` dagegen als Verweis auf das ganze Konvolut | An der Quelle prüfen, ob die Zeile das gesamte Konvolut oder ein eigenes Folio beschreibt. Die belegte Granularität einheitlich erfassen; Groß- und Kleinschreibung allein lösen den semantischen Unterschied nicht |
 | `UAKUG/NIM_137` Folio 7 | titel | `... "das Reihngold" ...` | Tippfehler auf `Rheingold` korrigieren |
 | `UAKUG/NIM_137` Folio 9 | titel | `... "Siegfreid" ...` | Tippfehler auf `Siegfried` korrigieren |
 | `UAKUG/NIM_137` Folios 12_1 bis 12_11 (Zeilen 726 bis 736; 12_12 bis 12_42 haben nur Signatur und Folio) | dokumenttyp | `presse`; die Titel beschreiben Spielplan, Besetzungen und Personal eines Festivalhefts | Dokumenttyp am Original prüfen. Bei einem belegten Programmheft auf `programm` setzen; die Inhaltsbeschreibung allein entscheidet den Dokumenttyp nicht |
@@ -46,7 +58,7 @@ Mehrere Objekte haben als Titel nur eine Jahresangabe, darunter die Zeilen 523, 
 | Box 1, `UAKUG/NIM_007` Folio 20 | zielort | `Zürich` am Umschlag an die Deutsche Oper Berlin | Zielort prüfen, er widerspricht dem Titel |
 | Box 1, `UAKUG/NIM_007` Folio 16 | rolle | Sophokles trägt `Aufführung` | Sein Werk wurde aufgeführt, nicht er. Auf `Vorlage` oder `Verfasser` setzen |
 | Box 1, Signatur `UAKUG/NIM_11` | Signatur | 260 Zeilen mit zweistelliger Konvolutnummer `NIM_11` statt dreistellig `NIM_011` | Die Pipeline gleicht die Schreibung an und ordnet die Zeilen dem Konvolut `NIM_011` zu, es geht nichts verloren. Zur Einheitlichkeit die Signatur an der Quelle auf `UAKUG/NIM_011` korrigieren. Sollte inhaltlich ein anderes Konvolut gemeint sein, bitte melden, dann wäre die Angleichung falsch |
-| Box 1, `UAKUG/NIM_11` Folio 7, Tabellenzeile 3424 einschließlich Kopfzeile | Datum (Erstelldatum) | `1055-08-24` | Der Wert steht im ausgelieferten Datensatz als `rico:creationDate` und bleibt zugleich als eigene Quellaussage erhalten. Die Objekttabelle führt separat `rico:date` `1955-08-24`; keiner der Werte überschreibt den anderen. Das Original auf das gemeinte Jahrhundert prüfen und die Verknüpfungszeile nur bei Quellenbeleg korrigieren |
+| Box 1, `UAKUG/NIM_11` Folio 7, Tabellenzeile 3424 einschließlich Kopfzeile | Datum (Erstelldatum) | `1055-08-24` | Das Jahr 1055 erscheint so in der Chronik. Die Objekttabelle nennt für dasselbe Blatt `1955-08-24`. Das Original auf das gemeinte Jahrhundert prüfen und die Verknüpfungszeile nur bei Quellenbeleg korrigieren |
 | Box 1, `UAKUG/NIM_11` Folio 7 | rolle | Ausgabe `15,00 DM` trägt `interpret:in` | Eine Finanzrolle eintragen, keine Personenrolle |
 | Box 1, `UAKUG/NIM_005` Folio 16 | Datum | `1951-02-29` | 1951 ist kein Schaltjahr, korrektes Datum eintragen |
 | Box 1, `UAKUG/NIM_005` Folio 21 | Datum | `1959-31-08` | Tag und Monat vertauscht, auf `1959-08-31` |
@@ -290,11 +302,21 @@ LLM-Agenten haben alle Tabellen vollständig ausgezählt und die Fundstellen ver
 
 ## Als bearbeitet geführte Objekte ohne Verknüpfung (2026-09-03)
 
-Die Verknüpfung ist die Dokumentbasis der Anwendung. Ein Objekt gilt als verknüpft, sobald es eine der fünf Eigenschaften trägt, die das Frontend zählt, also einen beteiligten Akteur, einen Ort, ein genanntes Thema, eine Anmerkung oder eine Aufführung. Ein Objekt ohne jede davon erscheint in keiner Ansicht, auch dann nicht, wenn sein Bearbeitungsstand `abgeschlossen` oder `begonnen` lautet, und die Erfassung behauptet damit einen Stand, den die Anwendung nicht zeigt.
+Diese Objekte sind als `abgeschlossen` oder `begonnen` geführt, haben aber keine Verknüpfung. Die Anwendung zeigt nur verknüpfte Dokumente, deshalb fehlen sie in jeder Ansicht. Zu entscheiden ist je Signatur, ob Verknüpfungen nachzutragen sind oder der Bearbeitungsstand auf `zurueckgestellt` gehört. Stand der Liste ist der 29. Dezember 2026.
 
-Die Liste dieser Objekte steht nicht hier, sondern entsteht bei jedem Lauf neu. `tests/test_61_orphan_links.py` führt sie in `test_worked_on_records_carry_a_verknuepfung`, dessen Fehlermeldung die Signaturen mit ihrem Bearbeitungsstand nennt. Sie ist so als Arbeitsliste lesbar und veraltet hier nicht. Der Aufruf ist `pytest tests/test_61_orphan_links.py -m data_quality`.
-
-Zu tun ist je Signatur eine von zwei Entscheidungen, entweder die Verknüpfungen nachtragen oder den Bearbeitungsstand auf `zurueckgestellt` zurücksetzen.
+- `UAKUG/NIM_001` und `UAKUG/NIM_002`
+- `UAKUG/NIM_005` Zeile mit dem Folio-Wert `folio`
+- `UAKUG/NIM_007` Folio 5
+- `UAKUG/NIM_022` Folio 1_2
+- `UAKUG/NIM_023` Folios 1_2 und 1_3
+- `UAKUG/NIM_043` Folio 2
+- `UAKUG/NIM_073` Folio 30_2
+- `UAKUG/NIM_134` Folios 3, 4_31, 4_33 und 4_35
+- `UAKUG/NIM_135` Folios 2 und 100
+- `UAKUG/NIM_137` Folios 3, 12_2, 12_3 und 12_11
+- `UAKUG/NIM_137` Folios 7 bis 11. Hier gibt es Verknüpfungen, sie zeigen aber auf fehlende Unterfolios.
+- `UAKUG/NIM_139` Folio 109
+- `UAKUG/NIM_168` Folio 2. Auch hier zeigen die Verknüpfungen auf fehlende Unterfolios, nämlich 2_1 bis 2_3.
 
 ## Strukturelle Formatprüfungen (einmalig, betreffen die Tabellenstruktur)
 
@@ -321,3 +343,11 @@ Diese Punkte betreffen das Tabellenformat, nicht einzelne Fehlwerte. Jeder erled
 ## Nicht auf dieser Liste
 
 Fehler des automatischen Wikidata-Abgleichs werden nicht in der Erfassung behoben, sondern in einem Abgleichlauf. Behoben sind dort bereits New York als Stadt statt Bundesstaat, mehrere Personen-Fehlzuordnungen und die nullwertigen Datumsangaben. Offen bleiben dort unter anderem die Granularität bei Perchtoldsdorf und Madrid und Hindemiths Requiem, das auf die liturgische Gattung statt auf das Werk zeigt.
+
+## Zur Herkunft der Befunde
+
+Stand der ersten Prüfung 2026-09-01, gegen den Datenstand vom 2026-08-31 plus den CSV-Export vom 2026-09-01. Ergänzt am 29. Dezember 2026 um die Ergebnisse der [Gesamtprüfung](#gesamtprüfung-vom-29-dezember-2026).
+
+Wirkungsangaben zur Pipeline wurden am 2026-09-09 gegen den E-301-Datenstand geprüft. Historische Bestandszahlen in dieser Liste beziehen sich weiterhin auf den jeweils genannten älteren Datenstand. Korrekturen an Namen, Typen und Zuordnungen setzen einen Quellen- oder Identitätsbeleg voraus. Der aktuelle Datenstand bewahrt auch nicht modellierte Angaben als neutrale Aussagen, sofern ihre Signatur und ihr Folio ein vorhandenes Objekt auflösen.
+
+Diese Liste führt nur Fehler, die in den Erfassungstabellen selbst zu beheben sind. Fehler des automatischen Wikidata-Abgleichs stehen nicht hier, sie werden in einem eigenen Abgleichlauf korrigiert.

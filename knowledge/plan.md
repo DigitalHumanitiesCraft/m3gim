@@ -141,9 +141,34 @@ One row per task of [research-framework.md](research-framework.md#task-set), wit
 | T9 | `NIM_023_5` names Malaniuk as contracting party (Box 2 row 128), Fues as conductor (129), Wuppertal (134), two institutions (135, 136), Das Lied von der Erde (137), Mahler as composer (138) and Herminghaus as signatory (140). The network shows three persons and two institutions. | The creator of the fonds is left out of the network, and Wuppertal has no map point. | Needs splitting. It holds several questions and asks to separate document date and time anchor, which are the same since E-301. |
 | T10 | Object row 725, folio 11_62: cell B725 (signature) is empty, and 114 rows of Box 5 point to it*. | The intended signature needs the original. | Needs rewording. The list does not say who recorded a row, so "your own recording" cannot be answered. |
 
-For the five paired comparisons, two agent readings exist and no run by a person. The [independent exercise](journal.md#2026-12-12-dashboard-reading) covered the place pair and the A/B comparison. For the place pair, ask the reader to distinguish the role selection within the evidence list from applying a document filter. The other comparisons lack a sample and an expected answer.
+The German [test sheet](test-sheet.md) asks these tasks in a revised wording and adds the five paired comparisons as tasks 11 to 15. It asks for the roles in one letter where T5 asks for a relationship (task 5), for the earliest performance a letter names where T8 asks for a time anchor (task 8), splits T9, and names the row in T10. This wording is a proposal (agent, 2026-12-29) and becomes the task set once the project lead accepts it.
 
-Record success, wrong turns and stalls for every task and comparison. Ask for the counted unit, the overlap where there is one, the source row and the limit of the claim. The tasks exist in English only, while the interface is German; a German test sheet with test address, commit and starting view, and a separate answer key, are still to be written.
+Expected answers where the sheet asks more than the table above:
+
+| Task on the sheet | Expected answer |
+|---|---|
+| 2 | The holdings view shows documents, and its place facet counts every place in them. `NIM_007_4` names Lissabon also as destination and Stuttgart as place of origin. |
+| 4 | Nine documents, four without a date. `NIM_011_3` has Carl-Heinz Klebe as author and Malaniuk as addressee. The letter proves no joint performance. |
+| 8 | Dated 18 November 1968. The earliest performance named is 5 September 1959 (Box 1 row 3081). |
+| 10 | The signature. The row matches no object, and 114 link rows for `UAKUG/NIM_137` folio 11_62 stay without one. Whether row 725 is that folio is unproven. |
+| 11 | 44 documents name Tristan und Isolde. The largest cell is press with 17, contracts are four. The matrix counts documents. |
+| 12 | The 46 documents without a date stay in the selection and get no bar. 77 have an exact year, five an interval. |
+| 13 | 26 statements in eleven documents. Barcelona, Berlin, Brüssel, Salzburg and Stuttgart have no map point. The map shows every place named in the selected documents, so not every point is a guest performance. |
+| 14 | 106 documents. Most fall in 1952 (14), 1953 (14), 1954 (11) and 1956 (10). 34 have no exact year, 29 without a date and five with an interval. |
+| 15 | Bayreuth 49, Zürich 42, both 8. |
+
+Two LLM agents without access to these answers worked through all fifteen tasks in the interface on 2026-12-29 and reached them. An independent count of the graph gives the same figures for tasks 11, 12, 14 and 15. The runs show that the tasks can be solved, they say little about the time and patience a person needs. They led to the corrected year axis and to clearer wording on the sheet. These points stayed open and need a decision on the design:
+
+- The record detail lists the author of a letter under "Produktion" and the addressee under "Mitwirkende". A group for the parties of a document would be clearer.
+- Guest performance exists as a role of places and as a role of works. Someone filtering the places misses `NIM_011_3`, which has only the work role.
+- After a role is chosen, the dashboard map shows all places of the selected documents.
+- The network leaves out the creator of the fonds and says so only in a tooltip.
+- The comparison names its two sides only A and B, and it accepts a selection B that contains A.
+- A contract date appears as "Aufführung", although a contract proves the agreement only.
+
+For the five paired comparisons, two earlier agent readings exist and no run by a person. The [independent exercise](journal.md#2026-12-12-dashboard-reading) covered the place pair and the A/B comparison. For the place pair, ask the reader to distinguish the role selection within the evidence list from applying a document filter.
+
+Record success, wrong turns and stalls for every task and comparison. Ask for the counted unit, the overlap where there is one, the source row and the limit of the claim.
 
 ## Source and model limits requiring acceptance
 
