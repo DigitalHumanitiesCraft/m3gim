@@ -491,14 +491,14 @@ export function buildBibTeX(ids, storeRef) {
         const rolle = roleToken(a.role);
         return rolle === 'verfasser:in' || rolle === 'verfasser';
       })
-      .map(a => a.name || '')
-      .filter(Boolean)
+      .filter(a => a.name)
+      .map(a => bibtexName(a.name, ['rico:CorporateBody', 'rico:Group'].includes(a['@type'])))
       .join(' and ');
 
     if (!author) {
       const senderRel = (storeRef.agentRelations?.get(rid) || [])
         .find(rel => rel.type === 'agrelon:HasCorrespondent' && rel.objectName);
-      if (senderRel) author = senderRel.objectName;
+      if (senderRel) author = bibtexName(senderRel.objectName, storeRef.organizations?.has(senderRel.objectName));
     }
 
     // The note is the one free field a citation manager shows verbatim, so the
@@ -512,7 +512,7 @@ export function buildBibTeX(ids, storeRef) {
     ].filter(Boolean).join('. ');
 
     const fields = [];
-    if (author) fields.push(`  author    = {${bibtexEscape(author)}}`);
+    if (author) fields.push(`  author    = {${author}}`);
     fields.push(`  title     = {${bibtexEscape(title)}}`);
     if (year) fields.push(`  year      = {${year}}`);
     fields.push(`  note      = {${bibtexEscape(note)}}`);
@@ -540,6 +540,12 @@ const BIBTEX_ESCAPES = {
 
 function bibtexEscape(s) {
   return String(s ?? '').replace(/[\\&%$#_{}~^]/g, c => BIBTEX_ESCAPES[c]);
+}
+
+/** A name for an author field. The inner braces keep a corporate name whole,
+ *  so its commas and "und" are not parsed as parts of personal names. */
+function bibtexName(name, corporate) {
+  return corporate ? `{${bibtexEscape(name)}}` : bibtexEscape(name);
 }
 
 /* --- JSON-LD --- */

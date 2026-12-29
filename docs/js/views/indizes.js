@@ -9,6 +9,7 @@ import { logStamp } from '../utils/env.js';
 import { createSidebar, viewShell } from '../ui/sidebar.js';
 import { createSelectionDetail } from '../ui/selection-detail.js';
 import { buildHash } from '../ui/filter-url.js';
+import { lifeDates } from '../utils/date-parser.js';
 import { familyIcon } from '../ui/family-icons.js';
 import { getFilter } from '../ui/filter-state.js';
 import { recordsFor, yearBounds } from '../data/records-for.js';
@@ -47,7 +48,7 @@ const REGISTERS = Object.fromEntries(REGISTER_KEYS.map(key => [key, {
 }]));
 const LIST_ID = 'idx-register-list';
 
-export function expandEntry(registerKey, entityName) {
+function expandEntry(registerKey, entityName) {
   if (!REGISTERS[registerKey]) return;
   local.register = registerKey;
   local.expanded = entityName;
@@ -320,9 +321,7 @@ function personEnrichment(entry, { full = false } = {}) {
   if (occ.length > 0) parts.push(full ? occ.join(', ') : occ[0]);
   if (entry.voiceType) parts.push(entry.voiceType);
   if (entry.birthDate || entry.deathDate) {
-    const birth = entry.birthDate ? full ? entry.birthDate : entry.birthDate.slice(0, 4) : '?';
-    const death = entry.deathDate ? full ? entry.deathDate : entry.deathDate.slice(0, 4) : '';
-    parts.push(death ? `${birth}–${death}` : `*${birth}`);
+    parts.push(lifeDates(entry.birthDate, entry.deathDate, { full }));
   }
   if (parts.length === 0) return null;
   const qid = qidOf(entry);

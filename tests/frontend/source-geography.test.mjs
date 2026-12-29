@@ -49,8 +49,12 @@ test('a country on one statement does not enter a landless namesake into the fac
 
   assert.deepEqual([...recordsFor(store, { land: ['Österreich'] }).ids], ['r-source']);
   assert.deepEqual(facetInventory(store, 'land'), [
+    { value: '__missing__', label: 'Land nicht erfasst', count: 1 },
     { value: 'Österreich', label: 'Österreich', count: 1 },
   ]);
+  assert.deepEqual([...recordsFor(store, { land: ['__missing__'] }).ids], ['r-landless']);
+  const [gap] = facetMemberWitnesses(store, 'land', '__missing__', new Set(['r-source', 'r-landless']));
+  assert.deepEqual([gap.recordId, gap.value], ['r-landless', 'Land nicht erfasst']);
   assert.deepEqual(
     facetMemberWitnesses(store, 'land', 'Österreich', new Set(['r-landless'])),
     [],

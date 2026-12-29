@@ -1,5 +1,5 @@
 import { baseRecords, facetInventory, facetCounts, recordsFor } from '../data/records-for.js';
-import { matchesQuery, foldText } from '../utils/normalize.js';
+import { matchesQuery, equalsQuery } from '../utils/normalize.js';
 
 export const SEARCH_FAMILIES = Object.freeze({
   person: 'Person', institution: 'Institution', werk: 'Werk', ort: 'Ort', document: 'Dokument',
@@ -33,10 +33,10 @@ export function searchSuggestions(store, filter, draft = '') {
     found.push({ family: 'document', rawValue: id, label: signature,
       title, count: 1, key: JSON.stringify(['document', id]) });
   }
-  const q = foldText(draft.trim());
+  const q = draft.trim();
   return found.sort((a, b) => {
-    const exactA = q && foldText(a.label) === q ? 1 : 0;
-    const exactB = q && foldText(b.label) === q ? 1 : 0;
+    const exactA = q && equalsQuery(a.label, q) ? 1 : 0;
+    const exactB = q && equalsQuery(b.label, q) ? 1 : 0;
     return exactB - exactA || b.count - a.count
       || a.label.localeCompare(b.label, 'de') || a.family.localeCompare(b.family);
   });

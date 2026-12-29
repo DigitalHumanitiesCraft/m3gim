@@ -9,7 +9,9 @@
  * Sliderschritt keinen History-Eintrag erzeugt.
  */
 
-import { splitHash, buildHash, parseFilterQuery, viewParams, hasFilterQuery } from './filter-url.js';
+import {
+  splitHash, buildHash, parseFilterQuery, viewParams, hasFilterQuery, safeDecode,
+} from './filter-url.js';
 import { getFilter, replaceFilter, addFacetValue, subscribe as subscribeFilter } from './filter-state.js';
 import { initTabKeyboard, setRovingTabindex } from './tabs.js';
 
@@ -32,12 +34,10 @@ const savedViewParams = new Map();
 
 let onTabChange = null;
 let onRecordSelect = null;
-let onIndexNavigate = null;
 
-export function initRouter({ onTab, onRecord, onIndex } = {}) {
+export function initRouter({ onTab, onRecord } = {}) {
   onTabChange = onTab;
   onRecordSelect = onRecord;
-  onIndexNavigate = onIndex;
 
   // Set up tab click handlers
   for (const tab of TABS) {
@@ -81,15 +81,6 @@ export function selectRecord(recordId) {
   state.selectedRecord = recordId;
   updateHash();
   if (onRecordSelect) onRecordSelect(recordId);
-}
-
-export function navigateToIndex(gridType, entityName) {
-  state.activeTab = 'indizes';
-  state.selectedRecord = null;
-  if (INDEX_REGISTERS.includes(gridType)) state.indexRegister = gridType;
-  updateHash();
-  applyState();
-  if (onIndexNavigate) onIndexNavigate(gridType, entityName);
 }
 
 export function navigateToView(tab, context = {}) {
@@ -183,6 +174,9 @@ export function parseHash() {
   // in den neuen (Projektleitung, 2026-09-04).
   if (path) {
     const parts = path.split('/');
+    // An address is outside input: a malformed second part names nothing, and
+    // the view itself still opens.
+    const tail = parts[1] ? safeDecode(parts[1], null) : null;
     let t = parts[0];
     if (t === 'archiv') t = 'bestand'; // Legacy-Alias
     // Legacy-Alias: der Tab heisst jetzt 'karte'; alte mobilitaet/-atlas-Bookmarks
@@ -199,12 +193,11 @@ export function parseHash() {
     // der Datensatz (E-226); ein unbekanntes Register laesst das bisherige
     // stehen.
     if (t === 'indizes') {
-      const register = parts[1] ? decodeURIComponent(parts[1]) : '';
-      if (INDEX_REGISTERS.includes(register)) state.indexRegister = register;
+      if (INDEX_REGISTERS.includes(tail)) state.indexRegister = tail;
       state.selectedRecord = null;
     } else {
-      state.selectedRecord = (parts[1] && ALL_VIEWS.includes(parts[0]))
-        ? resolveRecordId(decodeURIComponent(parts[1]))
+      state.selectedRecord = (tail && ALL_VIEWS.includes(parts[0]))
+        ? resolveRecordId(tail)
         : null;
     }
   }

@@ -182,9 +182,10 @@ export function viewParams(query) {
   }).join('&');
 }
 
-/** Prozentkodierung aufloesen; eine kaputte Sequenz bleibt, wie sie steht. */
-function safeDecode(value) {
-  try { return decodeURIComponent(value); } catch { return value; }
+/** Decode a percent-encoded address part without throwing. A malformed
+ *  sequence yields `fallback`, by default the text as it stands. */
+export function safeDecode(value, fallback = value) {
+  try { return decodeURIComponent(value); } catch { return fallback; }
 }
 
 /** `1951-1953` als geordnetes Fenster; alles andere ist unbrauchbar. */

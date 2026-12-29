@@ -3,6 +3,9 @@
 import { el, clear, escapeHtml } from '../utils/dom.js';
 import { groupPlaces } from './karte-data.js';
 
+/** Smallest extent of a frame in projected units, about 17 degrees of longitude. */
+const MIN_SPAN = 45;
+
 let countries = null;
 export async function loadCountries() {
   if (countries) return countries;
@@ -19,6 +22,34 @@ export function fitTransform(bounds, { width, height, pad, minSpan, maxK }) {
   const cx = (bounds.x0 + bounds.x1) / 2;
   const cy = (bounds.y0 + bounds.y1) / 2;
   return { k, tx: width / 2 - k * cx, ty: height / 2 - k * cy };
+}
+
+const quantile = (sorted, q) => {
+  const at = (sorted.length - 1) * q;
+  const low = sorted[Math.floor(at)];
+  return low + (sorted[Math.ceil(at)] - low) * (at - Math.floor(at));
+};
+
+/**
+ * Bounds of the points the map opens on. A point far outside the others (three
+ * interquartile ranges, at least twice `minSpan`) does not widen the frame: two cities
+ * overseas would otherwise fill it with oceans and press the rest into a corner.
+ * The status line names the points left outside, the fit control shows all.
+ */
+export function openingBounds(points, minSpan) {
+  const near = axis => {
+    const sorted = points.map(point => point[axis]).sort((a, b) => a - b);
+    const low = quantile(sorted, 0.25), high = quantile(sorted, 0.75);
+    const reach = Math.max(3 * (high - low), 2 * minSpan);
+    return point => point[axis] >= low - reach && point[axis] <= high + reach;
+  };
+  const nearX = near('x'), nearY = near('y');
+  return pointBounds(points.filter(point => nearX(point) && nearY(point)));
+}
+
+function pointBounds(points) {
+  const xs = points.map(point => point.x), ys = points.map(point => point.y);
+  return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
 }
 
 /** Scale a city selection to a regional frame using the space the map actually has. */
@@ -48,7 +79,7 @@ export function buildMap(mapCell, countries, evidence, state, opts) {
   const tip = el('div', { className: 'mob-tip', 'aria-hidden': 'true' });
   const status = el('span', { className: 'mob-map-status', 'aria-live': 'polite' });
   mapCell.append(tip, status);
-  let width = 320, height = 320, nodes = [], active = 0, frameKey = '';
+  let width = 320, height = 320, nodes = [], active = 0, frameKey = null;
   let sized = false, keyboardActive = false;
   let transform = d3.zoomIdentity;
   const selected = node => state.selectedCities.some(city => city.toLowerCase() === node.key);
@@ -64,7 +95,8 @@ export function buildMap(mapCell, countries, evidence, state, opts) {
       const [x, y] = transform.apply([node.x, node.y]);
       return x >= 0 && y >= 0 && x <= width && y <= height;
     });
-    status.textContent = visible.length === nodes.length
+    if (!nodes.length) status.textContent = 'Kein Ort dieser Auswahl hat einen Kartenpunkt';
+    else status.textContent = visible.length === nodes.length
       ? `${nodes.length} ${nodes.length === 1 ? 'Kartenpunkt' : 'Kartenpunkte'} im Ausschnitt`
       : `${visible.length} von ${nodes.length} Kartenpunkten im Ausschnitt`;
     const highlighted = nodes[active];
@@ -98,11 +130,18 @@ export function buildMap(mapCell, countries, evidence, state, opts) {
     hideTip(); mark();
   });
   svg.call(zoom);
-  function fit() {
-    if (!nodes.length) return;
-    const bounds = { x0: Math.min(...nodes.map(n => n.x)), x1: Math.max(...nodes.map(n => n.x)),
-      y0: Math.min(...nodes.map(n => n.y)), y1: Math.max(...nodes.map(n => n.y)) };
-    const frame = fitTransform(bounds, { width, height, pad: 30, minSpan: 45, maxK: 12 });
+  // `evidence` is the whole located material; its frame also stands where the
+  // cut holds no point.
+  const material = groupPlaces(evidence).map(group => pointOf(group.evidence[0]));
+  function pointOf(statement) {
+    const [x, y] = projection([statement.placeLon, statement.placeLat]);
+    return { x, y };
+  }
+  function fit({ all = false } = {}) {
+    const points = nodes.length ? nodes : material;
+    if (!points.length) return;
+    const bounds = all && nodes.length ? pointBounds(points) : openingBounds(points, MIN_SPAN);
+    const frame = fitTransform(bounds, { width, height, pad: 30, minSpan: MIN_SPAN, maxK: 12 });
     svg.call(zoom.transform, d3.zoomIdentity.translate(frame.tx, frame.ty).scale(frame.k));
   }
   function centerCity(city) {
@@ -122,7 +161,7 @@ export function buildMap(mapCell, countries, evidence, state, opts) {
   for (const [text, label, click] of [
     ['+', 'Hineinzoomen', () => svg.call(zoom.scaleBy, 1.5)],
     ['−', 'Herauszoomen', () => svg.call(zoom.scaleBy, 1 / 1.5)],
-    ['↔', 'Alle Kartenpunkte zeigen', fit],
+    ['↔', 'Alle Kartenpunkte zeigen', () => fit({ all: true })],
   ]) controls.appendChild(el('button', { type: 'button', className: 'mob-zoomctl__btn',
     'aria-label': label, dataset: { tip: label }, onClick: click }, text));
   mapCell.appendChild(controls);
@@ -153,9 +192,7 @@ export function buildMap(mapCell, countries, evidence, state, opts) {
   });
   function draw() {
     nodes = groupPlaces(evidence.filter(opts.isEligible)).map(group => {
-      const o = group.evidence[0];
-      const [x, y] = projection([o.placeLon, o.placeLat]);
-      return { ...group, x, y, undated: new Set(group.evidence.filter(o => o.recordYear == null).map(o => o.recordId)).size };
+      return { ...group, ...pointOf(group.evidence[0]), undated: new Set(group.evidence.filter(o => o.recordYear == null).map(o => o.recordId)).size };
     });
     active = Math.min(active, Math.max(0, nodes.length - 1));
     const marks = points.selectAll('.mob-node').data(nodes, n => n.key).join(enter => {

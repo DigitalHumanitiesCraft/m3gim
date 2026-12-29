@@ -818,6 +818,11 @@ function exportDimensions(item) {
 }
 
 /** Rows shared by the dashboard CSV and source-reference downloads. */
+/**
+ * One row per witness of each mark. The document list of a mark stands on its
+ * first row only: repeated on every row it grew with documents times witnesses.
+ * `key` joins the other rows to it, and each names its own document.
+ */
 export function aggregateExportRows(aggregates, context = {}) {
   return (aggregates || []).flatMap(item => {
     const witnesses = item.witnesses || [];
@@ -831,10 +836,10 @@ export function aggregateExportRows(aggregates, context = {}) {
     const filterRows = (context.getFilterWitnesses?.(item) || []).map(value => ({
       witness: value, source: value.sourceRef || value.source, evidenceScope: 'filter',
     }));
-    return [...rows, ...filterRows].map(({ witness: value, source, evidenceScope = 'selection' }) => ({
+    return [...rows, ...filterRows].map(({ witness: value, source, evidenceScope = 'selection' }, index) => ({
       evidenceScope, filterSide: value?.filterSide || '',
       key: item.key, label: item.label, unit: item.unit || 'documents', numerator: item.count,
-      denominator: item.denominator, recordIds: (item.recordIds || []).join('|'),
+      denominator: item.denominator, recordIds: index === 0 ? (item.recordIds || []).join('|') : '',
       descriptor: JSON.stringify(item.descriptor || null),
       dimensions: JSON.stringify(exportDimensions(item)),
       filter: JSON.stringify(context.filter || {}),

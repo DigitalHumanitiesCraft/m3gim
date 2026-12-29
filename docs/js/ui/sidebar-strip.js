@@ -13,7 +13,7 @@ import { predicateLabel } from '../data/query-predicates.js';
 import { FACET_META, labelIn } from './sidebar-facets.js';
 
 /** Removable conditions remain grouped by facet to expose their OR/AND semantics. */
-export function filterStrip(inventories, localChips) {
+export function filterStrip(inventories, localChips, getUndatedKept = () => 0) {
   const element = el('div', { className: 'filter-strip' });
 
   function update() {
@@ -45,7 +45,7 @@ export function filterStrip(inventories, localChips) {
     if (deviating.has('zeitfenster') && Array.isArray(filter.zeitfenster)) {
       const [von, bis] = filter.zeitfenster;
       element.appendChild(stripGroup('Zeitraum',
-        [removeChip(`Zeitraum: ${von}–${bis}`, () => setFilter({ zeitfenster: null }))]));
+        [removeChip(windowLabel(von, bis, getUndatedKept()), () => setFilter({ zeitfenster: null }))]));
     }
     const q = (filter.search || '').trim();
     if (deviating.has('search') && q) {
@@ -106,6 +106,12 @@ export function filterStrip(inventories, localChips) {
 
   update();
   return { element, update };
+}
+
+/** The window with the undated documents it keeps (E-88), so the count of the
+ *  cut cannot be read as a count of documents from these years. */
+export function windowLabel(von, bis, undated) {
+  return `Zeitraum: ${von}–${bis}` + (undated > 0 ? ` (und ${undated} ohne Datum)` : '');
 }
 
 function isImpliedLinkKind(filter, key, value) {

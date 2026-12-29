@@ -94,7 +94,3 @@ function download(filename, type, content) {
   document.body.appendChild(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 0);
 }
-
-export function chartStatus(text) {
-  return el('p', { className: 'dashboard-chart-status', 'aria-live': 'polite' }, text);
-}

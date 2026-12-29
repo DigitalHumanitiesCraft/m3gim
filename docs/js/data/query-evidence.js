@@ -2,11 +2,15 @@
 
 import { createWitness, uniqueWitnesses } from './evidence.js';
 import {
-  ensureArray, cityOf, getDocTypeId, expandDftFilter, dftLabel, roleIdOf, roleToken,
+  ensureArray, cityNameOf, getDocTypeId, expandDftFilter, dftLabel, roleIdOf, roleToken,
 } from '../utils/format.js';
-import { foldText } from '../utils/normalize.js';
+import { textMatcher } from '../utils/normalize.js';
 
 export const MISSING_ROLE = '__missing__';
+
+/** Facet value and label for place statements without a recorded country. */
+export const MISSING_COUNTRY = '__missing__';
+export const MISSING_COUNTRY_LABEL = 'Land nicht erfasst';
 
 const AGENT_FAMILY = Object.freeze({
   'rico:CorporateBody': 'institution',
@@ -46,8 +50,9 @@ function entityValue(family, value) {
 
 function placeMatches(store, selected, observed) {
   if (selected === observed) return true;
-  // The place facet rolls an address up only when the raw city identity exists.
-  return store?.locations?.has(selected) && cityOf(observed) === selected;
+  // The place facet rolls an address or a case variant up only when the city
+  // itself is recorded.
+  return store?.locations?.has(selected) && cityNameOf(store, observed) === selected;
 }
 
 function entriesForRecord(store, record, family) {
@@ -159,7 +164,11 @@ export function facetMemberWitnesses(store, facet, value, candidateIds) {
     } else if (facet === 'land') {
       for (const item of entriesForRecord(store, record, 'ort')) {
         const country = item.entry?.['m3gim-ontology:country'] || item.country || null;
-        addEntry(item.entry, facet, country, item.role, item.kind, item.ordinal);
+        if (value === MISSING_COUNTRY) {
+          if (item.value && !country) out.push(createWitness({ recordId, dimension: facet,
+            value: MISSING_COUNTRY_LABEL, role: item.role, source: item.entry,
+            nodeId: item.nodeId, kind: item.kind, ordinal: item.ordinal }));
+        } else addEntry(item.entry, facet, country, item.role, item.kind, item.ordinal);
       }
     } else if (facet === 'verknuepfung') {
       const split = value.indexOf(':');
@@ -206,12 +215,9 @@ export function facetMemberWitnesses(store, facet, value, candidateIds) {
 export function searchMatchWitnesses(store, record, query) {
   if (!record) return [];
   const recordId = record['@id'];
-  const terms = foldText(query).split(/\s+/).filter(Boolean);
-  if (terms.length === 0) return [];
-  const contributes = value => {
-    const folded = foldText(value);
-    return terms.some(term => folded.includes(term));
-  };
+  const matcher = textMatcher(query);
+  if (matcher.empty) return [];
+  const contributes = matcher.some;
   const out = [];
   const recordValues = [
     record['rico:identifier'], record['rico:title'],

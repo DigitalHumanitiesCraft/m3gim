@@ -51,8 +51,9 @@ export function renderPlaceMap(host, context) {
   }
   loadCountries().then(countries => {
     if (destroyed) return;
-    map = buildMap(mapHost, countries, eligible, state, {
-      isEligible: hasGeo,
+    const drawn = new Set(eligible);
+    map = buildMap(mapHost, countries, context.placeStatements.filter(hasGeo), state, {
+      isEligible: statement => drawn.has(statement),
       onSelectCity(city, trigger) {
         const aggregate = byCity.get(city);
         if (aggregate) select(aggregate, trigger);

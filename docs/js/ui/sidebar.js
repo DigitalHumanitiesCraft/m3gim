@@ -5,7 +5,7 @@ import { familyIcon } from './family-icons.js';
 import { getFilter, setFilter, subscribe, buildFacetSelectionPatch } from './filter-state.js';
 import { createSearch } from './search.js';
 import {
-  facetInventory, docTypeGroups, linkGroups,
+  facetInventory, docTypeGroups, linkGroups, recordsFor,
 } from '../data/records-for.js';
 import {
   SHARED_FACETS, facetTreeControl, optionListControl,
@@ -100,7 +100,8 @@ export function createSidebar(store, {
   ];
 
   const built = buildColumn(specs.filter(Boolean));
-  const strip = filterStrip(inventories, localChips);
+  const strip = filterStrip(inventories, localChips,
+    () => recordsFor(store, getFilter()).undatedKept);
   const commonSearch = search === false ? null : createSearch(store, {
     selectFacet: (key, values) => setFilter(buildFacetSelectionPatch(getFilter(), key, values)),
   });

@@ -32,9 +32,31 @@ export function extractYear(dateStr) {
 // -- project lead decision 2026-09-01.
 const MONATE = ['J\u00e4nner', 'Februar', 'M\u00e4rz', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 
+/** Whether an ISO date lies before Christ, written with a leading minus. */
+const isBeforeChrist = iso => /^-\d+(?:-\d{2}){0,2}$/.test(iso);
+
+/** An authority date as supplied; only a year before Christ gets its German form. */
+export function authorityDate(value) {
+  const text = String(value ?? '').trim();
+  return isBeforeChrist(text) ? humanDate(text) : text;
+}
+
+/** Life dates of a person, as years or in the supplied precision. */
+export function lifeDates(birthDate, deathDate, { full = false } = {}) {
+  const part = value => (full || isBeforeChrist(value)
+    ? authorityDate(full ? value : value.match(/^-\d+/)[0]) : value.slice(0, 4));
+  const birth = birthDate ? part(birthDate) : '?';
+  return deathDate ? `${birth}–${part(deathDate)}` : `*${birth}`;
+}
+
 /** Format a single ISO date (YYYY, YYYY-MM, YYYY-MM-DD) to human-readable German. */
 function humanDate(iso) {
   if (!iso) return '';
+  if (isBeforeChrist(iso)) {
+    const [, year, rest] = iso.match(/^-0*(\d+)(.*)$/);
+    // The year always closes the German form.
+    return humanDate(year.padStart(4, '0') + rest).replace(/\d+$/, `${year} v. Chr.`);
+  }
   if (/^\d{4}$/.test(iso)) return iso;
   // Month-precise source values (1956-10) carry real precision, not a
   // truncated day date -- show as "Oktober 1956", not raw.

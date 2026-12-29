@@ -22,7 +22,8 @@ import {
   PREDICATE_TYPES, normalizePredicate, normalizePredicates, buildPredicateFacetPatch,
 } from './query-predicates.js';
 import {
-  MISSING_ROLE, boundEntityRoleWitnesses, facetMemberWitnesses, searchMatchWitnesses,
+  MISSING_ROLE, MISSING_COUNTRY, MISSING_COUNTRY_LABEL,
+  boundEntityRoleWitnesses, facetMemberWitnesses, searchMatchWitnesses,
 } from './query-evidence.js';
 import { matchesQuery } from '../utils/normalize.js';
 import {
@@ -179,6 +180,7 @@ export function facetInventory(store, key) {
     if (count === 0) continue;
     const label = needsVocabLabel ? vocabLabel(store, value)
       : isDocType ? dftLabel(store, value)
+      : key === 'land' && value === MISSING_COUNTRY ? MISSING_COUNTRY_LABEL
       : String(value);
     if (!label) continue;
     // Vocabulary facets carry only terms with a real display form (E-143). A
@@ -271,12 +273,14 @@ export function linkGroups(store) {
  * @param {Object} filter                 getFilter() result
  * @param {{base?: Set<string>}} [opts]   start set, default all records
  * @returns {{ids: Set<string>, weit: number, eng: number,
- *   undatiert: number, byFacet: Object<string, number>, witnesses: Object[],
+ *   undatiert: number, undatedKept: number, byFacet: Object<string, number>, witnesses: Object[],
  *   invalidPredicates: Object[], valid: boolean, evidence: Object}}
  *   `weit` is the size of the resulting set, `eng` the subset of it with
  *   spatiotemporal or performance evidence. The two are counted, never used to
  *   cut: the Schaerfegrad-Umschalter is gone (E-163), the difference stays a
- *   figure a view may name.
+ *   figure a view may name. `undatedKept` counts the documents a time window
+ *   keeps although they carry no usable date (E-88), 0 without a window;
+ *   `undatiert` also counts qualified dates and intervals.
  */
 export function recordsFor(store, filter, opts = {}) {
   const f = filter || {};
@@ -320,7 +324,6 @@ export function recordsFor(store, filter, opts = {}) {
     ids = kept;
   }
 
-  let undatiert = 0;
   if (Array.isArray(f.zeitfenster)) {
     const [von, bis] = f.zeitfenster;
     const lo = von == null ? -Infinity : von;
@@ -328,15 +331,13 @@ export function recordsFor(store, filter, opts = {}) {
     const kept = new Set();
     for (const id of ids) {
       const record = store.records?.get(id);
+      if (!hasDateBounds(record)) { kept.add(id); continue; }
       const bounds = documentDateBounds(record);
-      if (!bounds || (bounds.from == null && bounds.to == null)) { undatiert += 1; kept.add(id); continue; }
       const startsBeforeEnd = bounds.from == null || bounds.from <= hi;
       const endsAfterStart = bounds.to == null || bounds.to >= lo;
       if (startsBeforeEnd && endsAfterStart) kept.add(id);
     }
     ids = kept;
-  } else {
-    for (const id of ids) if (yearOfId(store, id) == null) undatiert += 1;
   }
 
   const invalidPredicates = [];
@@ -391,8 +392,12 @@ export function recordsFor(store, filter, opts = {}) {
     }
   }
 
-  undatiert = 0;
+  let undatiert = 0;
   for (const id of ids) if (yearOfId(store, id) == null) undatiert += 1;
+  let undatedKept = 0;
+  if (Array.isArray(f.zeitfenster)) {
+    for (const id of ids) if (!hasDateBounds(store.records?.get(id))) undatedKept += 1;
+  }
   const weit = ids.size;
   const anchored = engRecords(store);
   let eng = 0;
@@ -405,12 +410,18 @@ export function recordsFor(store, filter, opts = {}) {
     invalid: invalidPredicates,
   });
   return {
-    ids, weit, eng, undatiert, byFacet,
+    ids, weit, eng, undatiert, undatedKept, byFacet,
     witnesses: evidence.witnesses,
     invalidPredicates: evidence.invalidPredicates,
     valid: evidence.valid,
     evidence,
   };
+}
+
+/** Whether a record's own date limits it against a time window at all. */
+function hasDateBounds(record) {
+  const bounds = documentDateBounds(record);
+  return Boolean(bounds) && (bounds.from != null || bounds.to != null);
 }
 
 /** Values as a list without depending on the state module. */
@@ -710,15 +721,27 @@ export function countryByCity(store) {
 }
 
 /**
- * Country → records, only where that source statement carries the country.
+ * Country → records, only where that source statement carries the country. A
+ * place statement without one stands under MISSING_COUNTRY, so the gap is a
+ * value of the facet like a missing role.
  */
 function landIndex(store) {
   const out = new Map();
   const rows = placeRows(store);
-  for (const [id, , land] of rows) {
-    if (land) put(out, land, id);
+  for (const [id, name, land] of rows) {
+    if (land || name) put(out, land || MISSING_COUNTRY, id);
   }
   return out;
+}
+
+/** Documents of the cut that name places and carry no country at any of them.
+ *  The own choice of countries drops out, as in facetCounts. */
+export function countWithoutCountry(store, filter) {
+  const index = facetIndex(store, 'land');
+  const { ids } = recordsFor(store, { ...(filter || {}), land: [] });
+  const known = new Set([...index].filter(([land]) => land !== MISSING_COUNTRY)
+    .flatMap(([, records]) => [...records]));
+  return [...(index.get(MISSING_COUNTRY) || [])].filter(id => ids.has(id) && !known.has(id)).length;
 }
 
 /** Annotations of a record, tolerant of a fixture store that carries none.

@@ -67,6 +67,17 @@ describe('Pfad-Teil', () => {
     assert.equal(getState().activeTab, 'bestand');
   });
 
+  test('eine kaputte Prozentsequenz oeffnet die Ansicht ohne Datensatz oder Register', () => {
+    parse('#bestand/%E0%A4%A?ort=Bayreuth');
+    assert.equal(getState().activeTab, 'bestand');
+    assert.equal(getState().selectedRecord, null);
+    assert.deepEqual(getFilter().ort, ['Bayreuth']);
+    parse('#indizes/werke');
+    parse('#indizes/%E0%A4%A');
+    assert.equal(getState().activeTab, 'indizes');
+    assert.equal(getState().indexRegister, 'werke');
+  });
+
   test('ein leerer Hash aendert nichts', () => {
     parse('#chronik');
     parse('');

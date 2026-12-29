@@ -28,7 +28,8 @@
   /* Text: near-black plus two greys, warm like the surfaces they sit on. */
   --color-text-primary: #2C2825;
   --color-text-secondary: #5C5651;
-  --color-text-tertiary: #8A857E;
+  /* The lightest text tone that keeps 4.5:1 on every light surface it stands on. */
+  --color-text-tertiary: #69645E;
   --color-text-inverse: #FFFFFF;
   --color-absent: var(--color-text-tertiary);
 

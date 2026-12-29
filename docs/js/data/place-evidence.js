@@ -1,5 +1,5 @@
 /** Source-backed place statements, independent of map rendering. */
-import { ensureArray, cityOf, roleIdOf, roleToken, roleLabel, asWikidataId } from '../utils/format.js';
+import { ensureArray, cityOf, cityKey, cityNameOf, roleIdOf, roleToken, roleLabel, asWikidataId } from '../utils/format.js';
 import { extractXlsxSource } from '../utils/provenance.js';
 import { extractYear } from '../utils/date-parser.js';
 import { primaryYear } from './loader.js';
@@ -137,7 +137,11 @@ export function buildOccurrences(store) {
     }
     return false;
   });
-  return assignPlacePlacement([...uniqueLocations, ...annotations]);
+  const statements = [...uniqueLocations, ...annotations];
+  // The group name comes from the store, so a cut that holds only a rare case
+  // variant still names the city the place filter knows.
+  for (const statement of statements) statement.city = cityNameOf(store, statement.place);
+  return assignPlacePlacement(statements);
 }
 
 /** Select place statements by the shared document cut and legacy place roles. */
@@ -174,8 +178,8 @@ export function sortOcc(occurrences) {
 export function groupPlaces(occurrences) {
   const groups = new Map();
   for (const statement of occurrences) {
-    const city = cityOf(statement.place);
-    const key = city.toLowerCase();
+    const city = statement.city || cityOf(statement.place);
+    const key = cityKey(city);
     if (!groups.has(key)) groups.set(key, { key, city, evidence: [], records: new Set() });
     const group = groups.get(key);
     group.evidence.push(statement);

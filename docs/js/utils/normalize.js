@@ -20,14 +20,22 @@ function foldChar(ch) {
   return lower === 'ß' ? 'ss' : lower;
 }
 
+const UMLAUTS = Object.freeze({ ä: 'ae', ö: 'oe', ü: 'ue' });
+
+/** The other German replacement form: an umlaut as two letters. */
+function expandChar(ch) {
+  return UMLAUTS[ch.toLowerCase()] || foldChar(ch);
+}
+
 /**
  * Folded form of a text, for comparison only.
  * @param {string} value
+ * @param {(ch: string) => string} [fold]
  * @returns {string}
  */
-export function foldText(value) {
+export function foldText(value, fold = foldChar) {
   let out = '';
-  for (const ch of String(value == null ? '' : value)) out += foldChar(ch);
+  for (const ch of String(value == null ? '' : value)) out += fold(ch);
   return out;
 }
 
@@ -37,21 +45,49 @@ export function foldText(value) {
  * @param {string} value
  * @returns {{folded: string, map: number[], chars: string[]}}
  */
-function foldWithMap(value) {
+function foldWithMap(value, fold) {
   const chars = [...String(value == null ? '' : value)];
   const map = [];
   let folded = '';
   chars.forEach((ch, i) => {
-    const f = foldChar(ch);
+    const f = fold(ch);
     for (let k = 0; k < f.length; k += 1) map.push(i);
     folded += f;
   });
   return { folded, map, chars };
 }
 
-/** The query as its whitespace-separated, folded words. */
+/** The query as its whitespace-separated words, each in both folded forms. */
 function queryTerms(query) {
-  return foldText(query).split(/\s+/).filter(Boolean);
+  return String(query == null ? '' : query).split(/\s+/).filter(Boolean)
+    .map(word => [...new Set([foldText(word), foldText(word, expandChar)])])
+    .filter(forms => forms[0]);
+}
+
+/**
+ * One query against many texts. Both sides are compared in both folded forms,
+ * so "Bohm", "Boehm" and "Böhm" reach each other.
+ * @param {string} query
+ * @returns {{empty: boolean, every: (text: string) => boolean,
+ *   some: (text: string) => boolean}}
+ */
+export function textMatcher(query) {
+  const terms = queryTerms(query);
+  const test = text => {
+    const hays = [foldText(text), foldText(text, expandChar)];
+    return forms => forms.some(form => hays.some(hay => hay.includes(form)));
+  };
+  return {
+    empty: terms.length === 0,
+    every: text => terms.every(test(text)),
+    some: text => terms.some(test(text)),
+  };
+}
+
+/** Is the whole text the query, in one of the folded forms? */
+export function equalsQuery(text, query) {
+  return foldText(text) === foldText(query)
+    || foldText(text, expandChar) === foldText(query, expandChar);
 }
 
 /**
@@ -62,10 +98,7 @@ function queryTerms(query) {
  * @returns {boolean}
  */
 export function matchesQuery(label, query) {
-  const terms = queryTerms(query);
-  if (terms.length === 0) return true;
-  const hay = foldText(label);
-  return terms.every(t => hay.includes(t));
+  return textMatcher(query).every(label);
 }
 
 /**
@@ -79,18 +112,20 @@ export function matchesQuery(label, query) {
 export function matchRanges(label, query) {
   const terms = queryTerms(query);
   if (terms.length === 0) return [];
-  const { folded, map, chars } = foldWithMap(label);
   const spans = [];
-  for (const term of terms) {
-    let at = folded.indexOf(term);
-    while (at !== -1) {
-      const start = map[at];
-      // The end is the source character after the last folded one; a folded
-      // expansion ("ss" from one Eszett) must not cut the source character.
-      const lastFolded = at + term.length - 1;
-      const end = lastFolded < map.length ? map[lastFolded] + 1 : chars.length;
-      if (start != null) spans.push([start, end]);
-      at = folded.indexOf(term, at + 1);
+  for (const fold of [foldChar, expandChar]) {
+    const { folded, map, chars } = foldWithMap(label, fold);
+    for (const term of terms.flat()) {
+      let at = folded.indexOf(term);
+      while (at !== -1) {
+        const start = map[at];
+        // The end is the source character after the last folded one; a folded
+        // expansion ("ss" from one Eszett) must not cut the source character.
+        const lastFolded = at + term.length - 1;
+        const end = lastFolded < map.length ? map[lastFolded] + 1 : chars.length;
+        if (start != null) spans.push([start, end]);
+        at = folded.indexOf(term, at + 1);
+      }
     }
   }
   spans.sort((a, b) => a[0] - b[0] || a[1] - b[1]);

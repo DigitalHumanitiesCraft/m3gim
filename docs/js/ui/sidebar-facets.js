@@ -9,7 +9,7 @@
 
 import { el, clear } from '../utils/dom.js';
 import { getFilter, setFilter, facetValues, facetSelectionValues, buildFacetSelectionPatch } from './filter-state.js';
-import { facetInventory, facetCounts } from '../data/records-for.js';
+import { facetInventory, facetCounts, countWithoutCountry } from '../data/records-for.js';
 import { optionRow, groupRow } from './sidebar-options.js';
 
 /**
@@ -54,19 +54,24 @@ export function countTip(hasSelection) {
 const startsFolded = { collapsible: true, collapsed: () => true };
 
 /**
- * The country as a closed value set in the row form of the tree. It counts the
- * documents whose places are geocoded to that country, every place role
- * included; the head names that rule, because the Karte's own reach list, which
- * counted evidence of presence only (E-224), is gone with it.
+ * The country as a closed value set in the row form of the tree. It counts
+ * documents by the country recorded at their place statements, every place role
+ * included. Many statements carry none, so the head names the rule and the
+ * extent of the gap, and the missing country is a value of its own.
  */
 export function landSection(store, inventory) {
   const entries = inventory || [];
   const selected = () => facetValues(getFilter(), 'land');
   return {
     title: FACET_META.land.title,
-    tip: () => 'Dokumente, deren Orte in diesem Land liegen. Jede Ortsrolle zählt, '
-      + 'Nennung wie Aufenthalt, und ein adressgenauer Ort erbt das Land seiner '
-      + 'Stadt.\n' + countTip(selected().length > 0),
+    tip: () => {
+      const without = countWithoutCountry(store, getFilter());
+      return 'Gezählt werden nur Ortsangaben mit geprüftem Land. Jede Ortsrolle zählt, '
+        + 'Nennung wie Aufenthalt. Ein Land kann öfter vorkommen, als seine Zahl zeigt.\n'
+        + '„Land nicht erfasst“: Mindestens einer Ortsangabe des Dokuments fehlt das Land.'
+        + (without ? ` Bei ${without} ${without === 1 ? 'Dokument' : 'Dokumenten'} fehlt es allen.` : '')
+        + '\n' + countTip(selected().length > 0);
+    },
     titleActive: () => selected().length > 0,
     ...startsFolded,
     controls: [{

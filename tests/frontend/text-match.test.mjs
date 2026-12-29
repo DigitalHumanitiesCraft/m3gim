@@ -35,6 +35,15 @@ describe('matchesQuery', () => {
     assert.ok(matchesQuery('Böhm, Karl', 'böhm'));
   });
 
+  test('ae, oe, ue und ss stehen fuer Umlaut und Eszett, in beide Richtungen', () => {
+    assert.ok(matchesQuery('Böhm, Karl', 'boehm'));
+    assert.ok(matchesQuery('Zürich', 'Zuerich'));
+    assert.ok(matchesQuery('Zürich', 'Zurich'));
+    assert.ok(matchesQuery('Boehm, Karl', 'Böhm'));
+    assert.ok(matchesQuery('Großmann, Käthe', 'kaethe grossmann'));
+    assert.ok(!matchesQuery('Bohm, David', 'boehm'), 'ein Name ohne Umlaut wird nicht umgedeutet');
+  });
+
   test('ein Teilwort trifft an jeder Stelle des Labels', () => {
     assert.ok(matchesQuery('Bayreuther Festspiele', 'reuth'));
   });
@@ -49,6 +58,11 @@ describe('matchRanges', () => {
     assert.deepEqual(matchRanges('Böhm, Karl', 'bohm'), [[0, 4]]);
     assert.deepEqual(matchRanges('Karajan, Herbert von', 'herbert karajan'),
       [[0, 7], [9, 16]]);
+  });
+
+  test('die Ersatzform markiert den Umlaut im Original', () => {
+    assert.deepEqual(matchRanges('Böhm, Karl', 'boehm'), [[0, 4]]);
+    assert.deepEqual(matchRanges('Zürich', 'zuer'), [[0, 3]]);
   });
 
   test('eine Faltung, die den Text verlaengert, schneidet kein Zeichen an', () => {

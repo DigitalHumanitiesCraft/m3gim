@@ -7,6 +7,7 @@
  */
 
 import { ensureArray, roleToken, asWikidataId } from '../utils/format.js';
+import { authorityDate } from '../utils/date-parser.js';
 import { extractXlsxSource, propertySources, compactPropertySource } from '../utils/provenance.js';
 import { sectionForRole, DATING_SCOPE } from '../data/constants.js';
 import { datingsOf, datingsByScope } from '../data/loader.js';
@@ -255,16 +256,16 @@ export function workComposer(work) {
 }
 
 /** "Label: Wert" from a node field, arrays joined; null when the field is absent. */
-function fieldLine(node, key, label) {
+function fieldLine(node, key, label, format = String) {
   const raw = node[key];
   if (raw === undefined || raw === null || raw === '') return null;
-  const value = Array.isArray(raw) ? raw.filter(Boolean).join(', ') : String(raw);
+  const value = Array.isArray(raw) ? raw.filter(Boolean).map(format).join(', ') : format(raw);
   return value ? `${label}: ${value}` : null;
 }
 
 /** Date and place of a life event as one line, either half alone as well. */
 function lifeEventLine(node, dateKey, placeKey, label) {
-  const parts = [node[dateKey], node[placeKey]].filter(Boolean).map(String);
+  const parts = [authorityDate(node[dateKey]), node[placeKey]].filter(Boolean).map(String);
   return parts.length ? `${label}: ${parts.join(', ')}` : null;
 }
 
@@ -302,9 +303,9 @@ export function nodeTipLines(node) {
     lifeEventLine(node, 'schema:deathDate', 'schema:deathPlace', 'Tod'),
     fieldLine(node, 'm3gim-ontology:wdComposer', 'Komponist'),
     fieldLine(node, 'm3gim-ontology:wdGenre', 'Gattung'),
-    fieldLine(node, 'm3gim-ontology:wdPremiereDate', 'Uraufführung'),
-    fieldLine(node, 'm3gim-ontology:wdPublicationDate', 'Publikationsdatum'),
-    fieldLine(node, 'm3gim-ontology:wdInception', 'Gegründet'),
+    fieldLine(node, 'm3gim-ontology:wdPremiereDate', 'Uraufführung', authorityDate),
+    fieldLine(node, 'm3gim-ontology:wdPublicationDate', 'Publikationsdatum', authorityDate),
+    fieldLine(node, 'm3gim-ontology:wdInception', 'Gegründet', authorityDate),
     fieldLine(node, 'm3gim-ontology:wdLocation', 'Sitz'),
     fieldLine(node, 'm3gim-ontology:country', 'Land'),
     coordinateLine(node),

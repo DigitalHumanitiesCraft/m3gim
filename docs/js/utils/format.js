@@ -87,6 +87,20 @@ export function cityOf(name) {
   return (i === -1 ? s : s.slice(0, i)).trim();
 }
 
+/** Grouping key of a place: its city level, regardless of letter case. */
+export function cityKey(name) {
+  return String(cityOf(name) || '').toLowerCase();
+}
+
+/**
+ * The one city name a place statement is grouped and filtered under. The loader
+ * chooses it among the recorded case variants (`Wien`, `wien`); without that
+ * index the city level of the recorded wording stands.
+ */
+export function cityNameOf(store, name) {
+  return store?.cityNames?.get(cityKey(name)) || cityOf(name);
+}
+
 /** Folio number of a child under its Konvolut head ("UAKUG/NIM_003 1_1" → "1.1");
  *  the head and the indent carry the context, so no prefix (Projektleitung, 2026-09-03). */
 export function formatChildSignatur(identifier, parentIdentifier) {

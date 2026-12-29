@@ -5,7 +5,7 @@
 
 import { extractYear, splitQualifier } from '../utils/date-parser.js';
 import {
-  ensureArray, getDocTypeId, countLinks, cityOf, roleIdOf, roleToken, roleLabel, asWikidataId,
+  ensureArray, getDocTypeId, countLinks, cityOf, cityKey, cityNameOf, roleIdOf, roleToken, roleLabel, asWikidataId,
 } from '../utils/format.js';
 import { extractXlsxSource } from '../utils/provenance.js';
 import {
@@ -134,6 +134,7 @@ function buildStore(jsonld) {
     persons: new Map(),
     organizations: new Map(),
     locations: new Map(),
+    cityNames: new Map(),      // city key -> recorded name the city is grouped under
     works: new Map(),
     konvolutChildren: new Map(),
     recordCount: jsonld['m3gim-ontology:recordCount'] || 0,
@@ -258,7 +259,8 @@ function buildStore(jsonld) {
   // additively up to the city entry, provided the city exists on its own.
   // Closes the recall gap in the place filter (filter "Zürich" otherwise missed
   // records recorded only address-precise) and consolidates the place index.
-  // The address entries stay for address-precise research.
+  // The address entries stay for address-precise research. Case variants of a
+  // city follow the same rule.
   consolidateCityLocations(store);
 
   // Pass 2.5: resolve AgRelOn relations backwards onto the person index. For
@@ -613,14 +615,19 @@ function indexLocations(store, record) {
 }
 
 /**
- * Roll address-precise places additively under their city. Conservative: only
- * when cityOf(name) != name (i.e. address-precise) AND the city already exists
- * as its own place (no new city entries created, no false merge). Address
- * entries stay unchanged.
+ * Roll address-precise places and case variants additively under their city.
+ * Conservative: only when the city already exists as its own place (no new city
+ * entries created, no false merge). The city name is the case variant with the
+ * most documents. Every other recorded wording keeps its own unchanged entry.
  */
 function consolidateCityLocations(store) {
+  for (const [name, entry] of store.locations) {
+    if (cityOf(name) !== name) continue;
+    const known = store.locations.get(store.cityNames.get(cityKey(name)));
+    if (!known || entry.records.size > known.records.size) store.cityNames.set(cityKey(name), name);
+  }
   for (const [name, entry] of [...store.locations]) {
-    const city = cityOf(name);
+    const city = cityNameOf(store, name);
     if (city === name) continue;
     const cityEntry = store.locations.get(city);
     if (!cityEntry) continue;

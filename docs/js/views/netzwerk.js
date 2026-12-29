@@ -24,7 +24,7 @@ import { el, clear } from '../utils/dom.js';
 import { formatSignatur } from '../utils/format.js';
 import { logStamp, IS_DEV } from '../utils/env.js';
 import { navigateToView } from '../ui/router.js';
-import { splitHash } from '../ui/filter-url.js';
+import { splitHash, safeDecode } from '../ui/filter-url.js';
 import { familyIcon } from '../ui/family-icons.js';
 import { buildRoleChip } from './record-chips.js';
 import { AGRELON_LABELS, WIKIDATA_ICON_SVG } from '../data/constants.js';
@@ -294,7 +294,7 @@ function selectionFromHash() {
     // separator is one, everything behind it is the value.
     if (eq > 0 && part.slice(0, eq) === SELECTION_PARAM) {
       const value = part.slice(eq + 1);
-      if (value) return { kind: 'node', id: decodeURIComponent(value) };
+      if (value) return { kind: 'node', id: safeDecode(value) };
     }
   }
   return null;
