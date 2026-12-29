@@ -6,6 +6,10 @@ Zeilennummern zählen die Kopfzeile mit. „Neu“ heißt, dass eine Suche in Ü
 
 Kennbuchstaben: D Fehler in den erfassten Daten (Erschließungsteam der Kunstuniversität Graz), C Fehler in Pipeline und Werkzeugen, O Fehler in der Oberfläche, Q Tests, W Wissensdokumente und Webtexte, R Redundanzen, V Verbesserungen.
 
+## Nachtrag zum Stand der Behebung
+
+Die Abschnitte unten beschreiben den geprüften Stand und bleiben unverändert. Mit `461b0e9` sind behoben: C2, C3, C4, C6, C7, aus C5 der Komponist `Q254` und aus C10 die Zählung und die Kodierung. Offen bleiben C1, C9 und das Geburtsjahr von Sophokles, weil sie Skripte mit einer Mailadresse betreffen, und C8, das eine Entscheidung über das Datenmodell braucht. Die Daten sind neu erzeugt. Schubert, Bruckner und Kmett haben ihre geprüften Angaben zurück. Richard Holm hat sie verloren, weil er zweimal im Index steht (D8).
+
 ## Was zuverlässig funktioniert
 
 - Ein neuer Lauf der Pipeline ergibt bis auf den Zeitstempel dieselbe Datei wie die ausgelieferte. `data/output/m3gim.jsonld` und `docs/data/m3gim.jsonld` sind bytegleich.
