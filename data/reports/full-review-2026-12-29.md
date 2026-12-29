@@ -295,6 +295,47 @@ Die Befunde beschreiben den geprüften Stand `0ad766f`. Punkte aus Abschnitt W u
 5. T1 bis T10 als deutsches Prüfblatt mit Startansicht und getrennter Lösung fassen, danach der Durchlauf.
 6. V1 mit den vier verbundenen Verträgen beginnen, danach V3.
 
+## Zweite Prüfung: Daten, Verarbeitung und Modell
+
+Auf Nachfrage der Projektleitung haben drei LLM-Agenten am 29. Dezember 2026 jede Quellzelle, die Indizes und das Modell geprüft. Ein vierter Durchgang verglich die Online-Tabellen mit den Exporten im Repository. Die Befunde an Code und Daten wurden nachgezählt. Originale lagen nicht vor.
+
+### Verbleib der Quellzellen
+
+Kein Wert einer Verknüpfungszeile geht verloren, wenn die Zeile ein Objekt findet. Verloren sind die 400 bekannten Zeilen ohne Objekt und eine Zelle der Objektzeile 725 ohne Signatur. Kein Wert steht am falschen Dokument. Umgekehrt hat jede Aussage im Datensatz eine Quellzelle, eine Indexzeile, eine Normdatenangabe oder eine beschriebene Ableitung. Nur der Titel des Teilnachlasses steht fest im Code.
+
+### Online-Tabellen
+
+Die Online-Verknüpfungen sind älter als die CSV-Dateien. Box 2 gleicht dem Export vom 22. Juni 2026 vollständig, Box 1 und 5 bis auf sechs Zeilen, die in den CSV-Dateien schon enthalten sind. Der ältere Vergleich vom 12. Dezember zählte die überholten Fassungen als eigene Online-Zeilen. Vermutlich fehlt eine spätere Lieferung zu den Zürcher Junifestwochen 1949, die Belege stehen in der Übergabeliste.
+
+### Behoben
+
+- **P1. Werke in Zeilen mit Datum und Werk ohne Indexangaben.** 61 Aufführungen haben jetzt den Komponisten, 38 die Partie und 29 die Anmerkung aus dem Werkindex. Zwei Mitwirkende haben ihre Indexanmerkung.
+- **P2. Exportangaben neben `@graph`.** Ein normgerechtes Programm hätte den ganzen Datensatz in einen namenlosen Teilgraphen gelegt. Die Angaben haben jetzt einen eigenen Knoten.
+- **P3. Nennungen als Annotationen.** Das Vokabular erklärte erwähnte Personen, Orte und Werke mittelbar zu Annotationen. Die Festlegung ist entfernt.
+- **P4. Belegte Eigenschaft als Text.** `sourceProperty` verweist jetzt auf die Eigenschaft.
+- **P5. Schlummernde Fehler ohne heutigen Fall.** Beträge über sechs Stellen wurden gerundet, `12.50 DM` als 1250 gelesen, ein Bereich wie `500-600 DM` als 500, ein Ort wie `1010 Wien` verworfen, eine Objektzeile nur mit Bearbeitungsstand übergangen und eine Zelle mit dem Text `None` oder `NA` geleert.
+- **P6. Platzhalter `folio` in Kleinschreibung.** Die Zeile zu NIM_005 zählt nicht mehr als Dokument.
+
+Die Rolle `Aufführung` an zehn reinen Ortszeilen bleibt ohne typisierte Rolle. Das Dashboard hält diese Fälle bewusst getrennt und zeigt den Wortlaut. Die Regel fehlte in `knowledge/data.md` und steht jetzt dort.
+
+### Offen, Entscheidung der Projektleitung
+
+- **M1. Orte am Dokument.** 629 Ortsangaben hängen an `rico:hasOrHadLocation`. Nach RiC-O heißt das, das Dokument befinde sich dort. Vorschlag: erwähnte Orte an `rico:hasOrHadSubject`, die übrigen an eine neutrale Eigenschaft des Projekts.
+- **M2. Umgekehrte Namen.** In Zeilen mit Partie und Mitwirkenden steht der Vorname zuerst. Rund 60 Personen erscheinen dadurch doppelt, auch Ira Malaniuk mit 15 Dokumenten. Der Zeilentyp nennt diese Reihenfolge meist ausdrücklich (`Vorname Nachname Sänger*in`). Vorschlag: den Index auch in dieser Reihenfolge abfragen, bei eindeutigem Treffer dieselbe Person zuordnen und den Wortlaut behalten.
+- **M3. Auftritt als eigener Knoten.** Kein Knoten verbindet Partie und Werk oder Partie und Datum. 36 Zeilengruppen in elf Dokumenten halten den Zusammenhang aber schon fest. Für Bayreuth 1953 ergeben die Gagen über elf Termine genau die erfasste Gesamtsumme von 8.600 DM. Vorschlag: ein Knoten je Gruppe mit der Angabe vereinbart, angekündigt, berichtet oder nicht erfüllt. Er ist dem vorbereiteten Modell v2 vorzuziehen, weil v2 auch den nicht erfüllten Vertrag von Lausanne als stattgefundene Aktivität ausweisen würde und neue Erfassung braucht.
+
+### Offen, technisch
+
+- 379 Orte stehen doppelt im Datensatz, einmal am Dokument und einmal ohne Klasse an der Annotation.
+- 1.412 Aufführungs- und Detailknoten haben anders als die übrigen Annotationen keinen Herkunftsverweis über AgRelOn. Die Quellzelle ist vorhanden.
+- Zu den im Index eingetragenen Wikidata-Kennungen, darunter Bayreuther Festspiele und Wolfgang Wagner, fehlen die Normdaten. Der Abruf hängt an C1.
+- Ensembles werden nicht im Organisationsindex gesucht, das betrifft zehn Nennungen.
+- Stuttgart erscheint wegen der doppelten Indexzeile nicht auf der Karte. Mit Freigaben für Zürich, Brüssel, Salzburg, Graz, Paris, Berlin und Hamburg stiege die Zahl der verorteten Dokumente von 118 auf 135.
+
+### Forschungsfragen
+
+Vollständig abfragbar sind T1, T2 und T4, teilweise T3 und die Frage nach Mobilität. Die Übertragung von Partien zwischen Häusern (FF3) zeigt sich nur als gemeinsames Vorkommen im selben Dokument, dafür fehlt M3. Für Graz (FF1), die ästhetische Frage (FF2) und Beziehungen zwischen Personen (T5) reichen die erfassten Daten nicht.
+
 ## Verworfen und nicht geprüft
 
 Verworfen wurde die Meldung, 62 Sängerinnen und Sänger hätten zu niedrige Zahlen im Register. Die Nachzählung ergab sechs Namen mit je einem Dokument, fünf davon wegen abweichender Schreibung.

@@ -68,6 +68,8 @@ The current vocabulary retains one internal subproperty edge, from `m3gim-ontolo
 
 Three value-form deviations remain open. The term conformance test checks that an external term exists, not that the value fits its range, and three object properties receive a value form their range excludes. Language and extent expect an individual of a RiC-O class and receive a string, and the documentary form type expects a RiC-O individual and receives a concept typed only as `skos:Concept`.
 
+A fourth deviation concerns meaning. Every recorded place hangs on `rico:hasOrHadLocation`, which RiC-O defines as the place where the described thing itself is or was. A place a letter merely mentions is thereby stated as a location of the letter. The role on the place carries the distinction, a generic RiC-O query does not see it. The repair is a decision of the project lead, see the [review report](../data/reports/full-review-2026-12-29.md#zweite-prüfung-daten-verarbeitung-und-modell).
+
 RiC-O carries more than the project uses. The roles for author, addressee, sender, receiver and publisher each have their own object property in RiC-O 1.1, while the project carries them as role values on the collecting property `m3gim-ontology:hasAssociatedAgent`, which therefore deliberately stands without a subproperty edge, because a collecting edge cannot correctly specialize any one of them. RiC-O also offers an activity class as a subclass of event, which is the anchor the target model below reaches for.
 
 ## Why these classes
@@ -172,7 +174,7 @@ The embedded node preserves the role and source reference in the context of the 
 
 On conversion to RDF, the local blank node retains the role and source-cell context of its mention. The Wikidata reference does not merge that node with other mentions of the same entity. This prevents document-specific roles from becoming global assertions about a person or city (E-301).
 
-Two further shape decisions are worth knowing. The alias `name` stands for the RiC-O name property and `role` for the role property in the emitted context, so the serialization reads shorter than the term names suggest. And the figures describing the export sit on the root node of the serialization, which carries no type, so no domain can be given for them and they are not addressable. A node for the dataset itself would make them so.
+Two further shape decisions are worth knowing. The alias `name` stands for the RiC-O name property and `role` for the role property in the emitted context, so the serialization reads shorter than the term names suggest. And the figures describing the export sit on a node of their own, `m3gim-data:dataset` of type `schema:Dataset`. Nothing stands beside `@graph`, because JSON-LD 1.1 reads any further key there as the description of a named graph and would leave the default graph without the data.
 
 A person recorded as `erwähnt` appears under `rico:hasOrHadSubject`. Institutions and ensembles with the same role remain under `m3gim-ontology:hasAssociatedAgent`. Read the recorded role on both paths to distinguish a mention from an unspecified role.
 

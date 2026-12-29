@@ -8,13 +8,14 @@ Jeder Punkt nennt die Fundstelle, den heutigen Wert und das, was zu tun ist. Die
 
 Die Zeilennummern zählen die Kopfzeile mit. In den Online-Tabellen können sie sich verschoben haben. Suchen Sie dort nach Signatur, Folio und dem heutigen Wert.
 
-Beginnen Sie mit diesen fünf Punkten, weil an ihnen die meisten Angaben hängen.
+Beginnen Sie mit diesen sechs Punkten, weil an ihnen die meisten Angaben hängen.
 
 1. Die Hefte 7 bis 11 in `UAKUG/NIM_137`. 271 Zeilen zu Bayreuth 1953 zeigen auf Folios, die in der Objekttabelle fehlen. In zwei dieser Zeilen (Box 5 Zeilen 500 und 501) fehlt auch die Signatur. Die Besetzungen erscheinen deshalb nicht in der Anwendung.
 2. Folio 11_62, Objekttabelle Zeile 725. Die Signatur fehlt. In Box 5 stehen 114 Zeilen zu `UAKUG/NIM_137` Folio 11_62. Ob Zeile 725 dieses Folio meint, zeigt nur das Original.
 3. Die Kennungen P286 bis P296 im Personenindex und W53 im Werkindex. Sie stehen jeweils bei mehreren Einträgen.
 4. Personen, die im Personenindex in mehreren Zeilen stehen, darunter Ira Malaniuk. Solange das so ist, bekommen sie in der Anwendung keine Angaben aus dem Index.
 5. Vier Signaturen mit demselben Datum wie die Zeile darüber, obwohl Titel oder Beschreibung einen anderen oder genaueren Tag nennen, nämlich `UAKUG/NIM_050`, `NIM_064`, `NIM_092` und `NIM_131`.
+6. Die Verknüpfungen zu drei Besetzungslisten der Zürcher Junifestwochen 1949, `UAKUG/NIM_134` Folios 4_31, 4_33 und 4_35. Online sind sie als erledigt geführt, in keiner vorliegenden Tabelle stehen Zeilen dazu.
 
 Die Einzelheiten stehen unter [Gesamtprüfung](#gesamtprüfung-vom-29-dezember-2026). Folio 11_62 steht unter Objekttabelle, die beiden Zeilen zu Ira Malaniuk stehen unter Personenindex. Danach lässt sich die Liste Tabelle für Tabelle durcharbeiten. Mit **[Kopfzeile]** markierte Punkte betreffen fehlende oder überschriebene Kopfzeilen und kommen innerhalb ihrer Tabelle zuerst.
 
@@ -262,6 +263,9 @@ LLM-Agenten haben alle Tabellen vollständig ausgezählt und die Fundstellen ver
 
 | Fundstelle | Feld | Ist-Wert | Zu tun |
 |---|---|---|---|
+| Verknüpfungen zu `UAKUG/NIM_134` Folios 4_31, 4_33, 4_35 | ganze Zeilen | Die Online-Objekttabelle führt die drei Folios seit dem Herbst 2026 samt Verknüpfungen als `erledigt`. Weder die Online-Verknüpfungen noch die gelieferten CSV-Dateien enthalten Zeilen dazu. Der Online-Personenindex hat 47 neue Einträge, die in keiner Verknüpfung vorkommen, viele davon Mitwirkende dieser Festwochen | Die Tabelle suchen, in der diese Zeilen erfasst wurden, und liefern |
+| Online-Tabelle `M3GIM-Verknüpfungen` | Fassung | Box 1, 2 und 5 zeigen im Wesentlichen den Stand vom Juni 2026. Die CSV-Dateien vom August und September sind neuer und umfangreicher | Festlegen, in welcher Tabelle künftig erfasst wird |
+| Ortsindex Zeilen 27 und 28, `Stuttgart` | Zeile | Zweimal eingetragen (L26 und L27) | Eine Zeile behalten. Solange beide stehen, erscheint Stuttgart nicht auf der Karte, auch wenn die Wikidata-Zuordnung freigegeben ist |
 | Box 5, Zeilen 441 bis 711, `UAKUG/NIM_137` Folios 7_1, 7_29, 8_1, 8_30, 9_1, 9_27, 10_1, 10_27, 11_1, 11_21 | Folio | 271 Zeilen zu Bayreuth 1953, überwiegend Besetzungen. Die Objekttabelle führt nur die Hefte 7 bis 11 (Zeilen 720 bis 724) | Prüfen, ob die Folios eigene Objektzeilen brauchen oder die Verknüpfungen auf die Hefte zeigen sollen, und danach ergänzen oder berichtigen. Bis dahin fehlen die Besetzungen in der Anwendung |
 | Personenindex, Kennungen P286 bis P296 | m3gim_id | Jede Kennung steht bei zwei oder drei Einträgen. P286 Zeilen 173, 435. P287 Zeilen 112, 436. P288 Zeilen 54, 438. P289 Zeilen 47, 167, 302. P290 Zeilen 32, 126, 198. P291 Zeilen 103, 175, 351. P292 Zeilen 160, 241. P293 Zeilen 30, 39, 181. P294 Zeilen 114, 171, 187. P295 Zeilen 46, 229, 325. P296 Zeilen 116, 261 | Jeder Person eine eigene Kennung geben |
 | Werkindex, Zeilen 64 und 69 | m3gim_id | W53 zweimal, `Le chant de la Terre` und `Lied von der Erde`. Zeile 70 führt `Lieder von der Erde` als W126 | Prüfen, ob dasselbe Werk gemeint ist, dann eine Zeile behalten |
