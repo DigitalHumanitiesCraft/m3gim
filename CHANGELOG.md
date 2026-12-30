@@ -15,7 +15,7 @@ Status: built, on `main` and published with the site. No version number is assig
 
 Checked: Node unit suite, Python invariants and a fresh pipeline run against the shipped data. Known source defects stay red in the data quality tests. Unchecked: scholarly validation of any view.
 
-Not on `main`: the branches `ui-variant*` hold interface drafts that were not accepted. The branches `0.9.1a`, `0.9.1b` and `0.9.1c` hold three new implementations under construction, started from `0.9.1-basis`.
+Not on `main`: several interface drafts of November and December 2026 were not accepted and their branches are removed. Their lessons stand in the [specification](knowledge/specification.md#requirements-for-a-new-interface).
 
 ## Knowledge curation, 2026-11-15
 
@@ -25,7 +25,7 @@ No version. The knowledge base was curated against code, data and the current Pr
 
 Status: reviewed for the tagged commit. Three independent agents and the root agent audited the published revision, their findings were corrected (E-303, E-304) and checked again. The project lead accepted the designation as partner-review prerelease (E-305). Scholarly validation of the research tasks T1 to T10 is open.
 
-A one-commit repair of the phone tab list waits on the branch `hotfix-phone-tabs` for the user's decision to publish it.
+A one-commit repair of the phone tab list followed on `main` in `6e250ad`.
 
 The site served from `main` since 2026-10-02 also carries the untagged commit `3f75a46`, which keeps the preview badge visible at every width. That commit is built only, and on phones it collapses the tab list, which the unreleased change above repairs.
 

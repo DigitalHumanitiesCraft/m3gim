@@ -263,6 +263,95 @@ All research views use the shared document cut. The common toolbar and sidebar o
 
 Cataloguing status remains available in record details. Source correction uses the pipeline's cataloguing artefacts. The common coverage display names the selected records against the linked application basis and provides the data timestamp; it does not measure completeness of the entire fonds.
 
+## Requirements for a new interface
+
+Between November and December 2026 eight interface versions were built beside the application on `main`, two revisions of the old one and six new drafts. None was accepted, and their branches were removed on 2026-12-30. This section holds what they taught. The [journal](journal.md#2026-12-30-the-lessons-are-curated-and-the-branches-removed) records the rejections, and the [engagement report](../data/reports/activity-lists-2026-12-30.md) holds the findings on single performances.
+
+### The question it answers
+
+The application on `main` answers which documents mention something. The central research question is another one, where she sang what, when and for which house ([research-framework.md](research-framework.md#research-epics)). Work, part, place and date stand side by side at a document there, and the reader assembles the performance. Its views show the same documents in different forms, and none starts from what a musicologist asks. A new interface therefore starts from the performance and leads to the papers behind it.
+
+### What the technical lead asked for
+
+The words of December 2026 were relayed by the coordinating session. The items of November 2026 are its paraphrase of complaints about other projects, which he declared valid here as well. The last column is the requirement read from them.
+
+| Date | Wording or paraphrase | Requirement |
+|---|---|---|
+| 2026-12-30 | „fidn cih nciht gut!“, on the last draft, without a reason | The idea for the picture is settled with him before anything is built. |
+| 2026-12-30 | „Es ist immer noch zu dicht, es soll schön verteilt sein“ | One main thing per page, evenly spread over the area. |
+| 2026-12-30 | „viel zu inübersichtlich und ai slop ui bei m3gim“ | No invented notation, no collection of small charts, no legend that has to be studied first. |
+| 2026-11-15 | A main figure uses the available area (paraphrase) | The figure fills the width of the work area. |
+| 2026-11-15 | No explanatory sentence above a figure, counts as a number with a tooltip (paraphrase) | The picture stands at the top. |
+| 2026-11-15 | Every number and every connection leads to the data behind it (paraphrase) | Every mark opens its papers. |
+| 2026-11-15 | The provenance of a statement is visible (paraphrase) | Recorded, enriched and inferred values can be told apart. |
+| 2026-09-06 to 2026-09-08 | Full title at the head of a document, no repeated title or line of totals, one place for search, Zürich found reliably (paraphrase) | These hold for every version. |
+
+A picture that answers comes before search, menu and steps, and a table with bars is no view. The interface uses German everyday words. Archival signatures are shown, sheets, rows and model identifiers are not (E-285). Pictures from the estate stay out while their rights are unresolved, and generated pictures of real persons are excluded.
+
+### Why the drafts failed
+
+| Draft | Idea | Why it failed | Worth keeping |
+|---|---|---|---|
+| 0.9.1a, the evening | every year as a staff of five lines, one for each kind of paper | an invented notation and mostly empty lines | comparing one evening paper by paper, with "nicht genannt" where a paper is silent |
+| 0.9.1b, the career | years to the right, one row for each place, house or part | two legend rows, hatching and insertions before the picture can be read | the change of parts and houses over the whole career |
+| 0.9.1c, the question | eight research questions with a small picture each | eight charts, none of them the main thing | the dossier of one case, which gathers all papers on Bayreuth 1953 |
+| list of years | thirty years as text | too dense | |
+| map | one circle for each town | most circles crowd between Cologne, Zurich and Munich, important towns lack coordinates, the fixed engagements are missing | |
+| towns as large names | the towns of her fixed engagements placed at the year they begin | rejected without a reason | clear sentences on how well an entry is supported |
+
+The reasons for the first five are readings of the coordinating session and the agent. For the last one the session suspects that a picture of the career is missing, because start, towns and years consist almost only of words and links.
+
+### What a picture of the career can show
+
+- Her fixed engagements cover the years 1939 to 1969 with house, place and function.
+- Guest performances, concerts, recordings and training add nearly three hundred entries, most with place and time and many with work and part.
+- The papers do not record the way from one place to the next. No line between two places may claim a journey.
+- A geographic map needs coordinates for Zürich, Stuttgart, Graz, Paris and Brussels first.
+- Work, part, place or house is missing at many entries. The gap is part of the finding and is shown as such.
+
+### Rules for evidence
+
+- A paper proves no more than its kind allows. A contract shows an agreement, a programme an announcement, a receipt a settlement, a review a report, and a letter a mention. A press paper dated before the evening announces it. A contract that was not fulfilled proves no appearance.
+- Papers that contradict each other stand side by side, and the interface decides for none of them. For 24 July and 2 August 1953 in Bayreuth the contract names Tristan und Isolde (`NIM_023_1_1`), the printed flyer Parsifal (`NIM_073_30_1`).
+- A date and a work joined only because they stand in the same paper are an inference and are marked as one. They never raise a contradiction. On 12 August 1953 this rule joined Beethoven's Ninth Symphony to an evening for which the contract names Götterdämmerung. The rule goes beyond E-301 and needs the consent of the project partners (proposal, agent, 2026-12-29).
+- A performance is hers where a paper ties it to her. Where the tie is missing the question is open, and she is not reported as absent.
+- A doubt is said in a plain sentence wherever the statement appears, down to the single bar in a picture. Impossible dates are shown as recorded and never corrected.
+- An entry with one source says that no second paper was found among those recorded in detail, because many folders are catalogued only as a whole.
+
+### Reading the activity lists
+
+Her own lists (`NIM_005_15` to `NIM_005_28`) are the richest source for the career. They are recorded row by row without a number that says which rows belong together, so every entry rests on the order of the rows. These rules produced the [engagement report](../data/reports/activity-lists-2026-12-30.md). They are a proposal of the agent until the musicologists confirm them (2026-12-30).
+
+1. A new entry starts where a date follows a row of another kind.
+2. Two dates are read as beginning and end, although they can also mean two evenings.
+3. A second place in one block starts a second entry with the same dates.
+4. A missing place is taken from other rows that name the same house, if they agree on one place.
+5. A post as opera singer, or more than half a year at one house, is a fixed engagement. Guest contracts are excepted.
+6. Seasons at one house without a gap in the years form one engagement.
+7. A date the calendar lacks and an end before the beginning are marked as doubtful.
+
+The supplement `NIM_005_29` is ordered by work and names no houses, and the handwritten folios 2 to 14 are not evaluated. A common number for each engagement in the recording table would replace most of this inference.
+
+Further papers are assigned to an entry where place, work and days agree. The pipeline does not yet do this. A paper that names her only as singer stays unconnected to the performance it reports.
+
+### Building and testing
+
+- The idea comes first. He sees one picture with real data and judges it before pages, navigation or checks are built.
+- The density check, contrast, keyboard and overlap checks find defects. All six new drafts were rejected, among them drafts that passed the density check, so passing says nothing about whether a view is clear.
+- Readers without prior knowledge show whether a view is understood. They found names under the wrong bar, doubts stated only on the last page and evidence called good that rested on a contradiction. Four rounds of approval still did not predict his judgement, because no reader was asked whether the idea convinces.
+- Statements on performances are compared with the recording row by row, since each round found errors the scripts had passed.
+- No researcher has tested any of the drafts.
+
+### Corrections to the present application worth taking over
+
+None of these stands on `main`.
+
+- The browser back button leads to the previous tab, register or record.
+- One function prepares recorded values for the reader. It writes ISO dates as German dates and removes cataloguing markers and repeated labels, while data and exports keep the recorded wording.
+- The filter column starts folded at every width. The technical lead chose this on 2026-12-09, together with limits per view that replace the general density limits at 1280 by 800 pixels: Bestand 110 text elements and 12 text styles, registers 110 text elements and 50 controls, Chronik 100 and 12 styles, Orte 12 styles, Dashboard 160 text elements, 95 controls and 4 selection fields, Korb 40 text elements and 8 styles.
+- A name written given name first in a row for part and performer is joined with its index heading, if exactly one heading reverses to it. About sixty persons, Ira Malaniuk among them, otherwise appear twice ([review](../data/reports/full-review-2026-12-29.md)). The recorded wording stays.
+- A recorded place hangs on a neutral property of the m3gim extension with its role, because `rico:hasOrHadLocation` states that the document itself is or was at the place ([data-model.md](data-model.md#anchoring-in-rico-o)).
+
 ## Open decisions
 
 This is the single address for decisions that are open. [journal.md](journal.md) carries the decisions that fell. The model extensions below concern further development and recording; the accepted document-centred stabilisation scope is defined above.
@@ -294,8 +383,8 @@ This is the single address for decisions that are open. [journal.md](journal.md)
 
 ### Interface and operation
 
-- The picture a new interface starts from. The technical lead rejected every draft so far, the last one in `drafts/opening/` on `0.9.1-basis`. The idea is settled with him before anything is built.
-- `ui-variant-r2`. The branch holds an unaccepted interface round and falls further behind `main`. Recommended is to take over its usable parts singly where they are still missing (browser back button, interface text checks) and to close it.
+- The picture a new interface starts from. Every draft so far was rejected ([requirements](#requirements-for-a-new-interface)). The idea is settled with the technical lead before anything is built.
+- Which of the [corrections to the present application](#corrections-to-the-present-application-worth-taking-over) are taken over on `main`.
 - The KUG logo in the footer, taken from the press area of the institution, whose use on the project page is to be confirmed with it.
 
 ### Repository
