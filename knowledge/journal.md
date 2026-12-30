@@ -29,7 +29,7 @@ This journal records decision provenance and substantive transitions. Its rows r
 This section carries what the next session needs. Accepted future work lives in [plan.md](plan.md), decisions that wait on the project lead in [specification.md](specification.md) § Open decisions, source findings in [`../data/reports/source-errors-handover-2026-09-01.md`](../data/reports/source-errors-handover-2026-09-01.md) and authority findings in [`../data/reports/reconciliation-register.md`](../data/reports/reconciliation-register.md).
 
 - The project lead still needs to assess the [corrected M12 candidate](#2026-12-12-m12-finish) in an unaided [T1–T10 and A12 run](plan.md#remaining-acceptance). The cataloguing team owns the [unresolved targets](#recording-decisions).
-- The technical lead compares `0.9.1a`, `0.9.1b` and `0.9.1c` and decides which one [continues](plan.md#current-state-and-next-action).
+- The technical lead chooses one of two drafts for the opening view on `0.9.1-basis`, or neither. Nothing is built before the choice ([plan](plan.md#current-state-and-next-action)).
 - `ui-variant` and `ui-variant-r2` remain unaccepted, the latter after the fifth reading of `c4e2480` on 2026-12-09. Whether they are still needed beside the three new implementations is a [decision on the interface](specification.md#interface-and-operation). Their findings on free text, quality flags, undated place labels, the 1953 place grouping and the T6 examples stay useful for the new variants.
 - The release label still identifies `0.9-rc.1` on a later code base. The user controls tags and publication.
 - Settle the scope of the recording sheets before any replacement. Confirm the role discrepancy at NIM_139 folio 104. The BibTeX count for a location and its dating on one row remains undecided. AF-11 remains open for rounded publication dates without cached precision beyond the [corrected Q731927 case](#2026-12-12-grouping-identifiers).
@@ -37,6 +37,15 @@ This section carries what the next session needs. Accepted future work lives in 
 ## Entries
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register. The full wording of condensed entries stands in [journal-archive.md](journal-archive.md).
+
+### 2026-12-30 The interfaces of the three new implementations are rejected
+
+- Trigger: the technical lead saw the opening pages of `0.9.1a`, `0.9.1b` and `0.9.1c` as pictures. His wording, relayed by the coordinating session: „viel zu inübersichtlich und ai slop ui bei m3gim“.
+- Found: the reasons are the coordinating session's reading and not his words. `0.9.1c` shows eight small charts of eight forms with nine legend signs, and none is the main thing. `0.9.1b` needs two legend rows, hatching and insertions before the picture can be read. `0.9.1a` asks the reader to learn an invented notation and consists mostly of empty lines. The opening views consist of signs and show nothing of the singer or her papers. All three had passed the density check, so passing it says nothing about whether a view is clear.
+- Decided: none of the three continues, and the agent's recommendation of `0.9.1c` is void. The next opening view answers one question, where she sang what, when and for which house. It has one picture, at most three kinds of signs and hardly any legend, and everything else follows a click. A reader without prior knowledge describes it before he sees it. Two drafts are compared before anything is built.
+- Rejected: pictures from the estate in the drafts, since their rights are unresolved, and generated pictures of real persons.
+- Changed: `drafts/start-view/` and the reading of her activity lists on `0.9.1-basis`. The three branches stay as they are.
+- Evidence: `knowledge/rebuild.md` and `tests/test_78_activity_lists.py` on `0.9.1-basis`.
 
 ### 2026-12-30 First states of the three new implementations
 
