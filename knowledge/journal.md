@@ -29,14 +29,21 @@ This journal records decision provenance and substantive transitions. Its rows r
 This section carries what the next session needs. Accepted future work lives in [plan.md](plan.md), decisions that wait on the project lead in [specification.md](specification.md) § Open decisions, source findings in [`../data/reports/source-errors-handover-2026-09-01.md`](../data/reports/source-errors-handover-2026-09-01.md) and authority findings in [`../data/reports/reconciliation-register.md`](../data/reports/reconciliation-register.md).
 
 - The project lead still needs to assess the [corrected M12 candidate](#2026-12-12-m12-finish) in an unaided [T1–T10 and A12 run](plan.md#remaining-acceptance). The cataloguing team owns the [unresolved targets](#recording-decisions).
-- The [new interface](#2026-12-30-one-interface-is-worked-out-and-tested) on `0.9.1-basis` waits for the judgement of the technical lead, then for the decision how it and the application on `main` come together ([plan](plan.md#current-state-and-next-action)).
-- `ui-variant` and `ui-variant-r2` remain unaccepted, the latter after the fifth reading of `c4e2480` on 2026-12-09. Whether they are still needed beside the new interface is a [decision on the interface](specification.md#interface-and-operation). Their findings on free text, quality flags, undated place labels, the 1953 place grouping and the T6 examples stay useful when the interfaces are joined.
+- The [worked-out interface is rejected](#2026-12-30-the-worked-out-interface-is-rejected). The idea for the picture has to be settled with the technical lead before a new draft begins ([plan](plan.md#current-state-and-next-action)).
+- `ui-variant` and `ui-variant-r2` remain unaccepted, the latter after the fifth reading of `c4e2480` on 2026-12-09. Whether they are still needed beside a new interface is a [decision on the interface](specification.md#interface-and-operation). Their findings on free text, quality flags, undated place labels, the 1953 place grouping and the T6 examples stay useful when the interfaces are joined.
 - The release label still identifies `0.9-rc.1` on a later code base. The user controls tags and publication.
 - Settle the scope of the recording sheets before any replacement. Confirm the role discrepancy at NIM_139 folio 104. The BibTeX count for a location and its dating on one row remains undecided. AF-11 remains open for rounded publication dates without cached precision beyond the [corrected Q731927 case](#2026-12-12-grouping-identifiers).
 
 ## Entries
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register. The full wording of condensed entries stands in [journal-archive.md](journal-archive.md).
+
+### 2026-12-30 The worked-out interface is rejected
+
+- Trigger: the technical lead saw the interface in the browser. His wording, relayed by the coordinating session: „fidn cih nciht gut!“ He gave no reason.
+- Found: the coordinating session reads it this way, and these are not his words: start, towns and years consist almost only of words and links, and a picture of the career is missing. Four rounds of checkers had not raised this. They were asked about calm, clarity and correctness, so their approval says nothing about whether the idea convinces him.
+- Decided: nothing in `drafts/opening/` continues, nothing is joined with the application on `main`, and no new draft begins before the idea for the picture is settled with him. Nothing is deleted.
+- Kept: the reading of the activity lists, the comparison with further papers and the contradictions found.
 
 ### 2026-12-30 One interface is worked out and tested
 

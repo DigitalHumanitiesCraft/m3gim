@@ -61,7 +61,7 @@ The data findings live operationally under `data/reports/`. The errors that can 
 - Understanding or changing the data model: [data.md](data.md) → [data-model.md](data-model.md) → [journal.md](journal.md) § Decision register. First the source material, then its formalization. The model change is anchored in [data.md](data.md), and vocabulary, pipeline, tests and frontend follow.
 - Working with the generated dataset without knowing the pipeline: [data-model.md](data-model.md) → [`data/reports/reconciliation-register.md`](../data/reports/reconciliation-register.md).
 - Running or debugging the pipeline: [`../CLAUDE.md`](../CLAUDE.md) § Core commands → [architecture.md](architecture.md) § Pipeline → [testing.md](testing.md).
-- Continuing the new interface: [plan.md](plan.md#current-state-and-next-action) → branch `0.9.1-basis`, `knowledge/rebuild.md` and `drafts/opening/`.
+- Resuming work on a new interface, after the idea for the picture is settled: [plan.md](plan.md#current-state-and-next-action) → branch `0.9.1-basis`, `knowledge/rebuild.md` and `drafts/opening/`.
 - Adapting the frontend: [architecture.md](architecture.md) § Frontend → [design.md](design.md).
 - Stabilising the reviewed application: [specification.md](specification.md) → [plan.md](plan.md) → [research-framework.md](research-framework.md) § Evaluation. The plan distinguishes implemented behaviour, observed checks and human acceptance.
 - Comparing place roles in the dashboard and checking excluded rows: [source coverage](journal.md#2026-12-12-source-coverage) and [human checks](plan.md#source-backed-task-samples).

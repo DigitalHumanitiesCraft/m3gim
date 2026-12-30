@@ -294,8 +294,8 @@ This is the single address for decisions that are open. [journal.md](journal.md)
 
 ### Interface and operation
 
-- The new interface in `drafts/opening/` on `0.9.1-basis`. The technical lead decides whether it becomes the way into the application, and then how it connects with the search and the document pages on `main`.
-- `ui-variant-r2`. The branch holds an unaccepted interface round and falls further behind `main`. With the new interface it has no use of its own any more. Recommended is to take over its usable parts singly where they are still missing (browser back button, interface text checks) and to close it.
+- The picture a new interface starts from. The technical lead rejected every draft so far, the last one in `drafts/opening/` on `0.9.1-basis`. The idea is settled with him before anything is built.
+- `ui-variant-r2`. The branch holds an unaccepted interface round and falls further behind `main`. Recommended is to take over its usable parts singly where they are still missing (browser back button, interface text checks) and to close it.
 - The KUG logo in the footer, taken from the press area of the institution, whose use on the project page is to be confirmed with it.
 
 ### Repository
