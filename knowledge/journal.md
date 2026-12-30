@@ -29,7 +29,7 @@ This journal records decision provenance and substantive transitions. Its rows r
 This section carries what the next session needs. Accepted future work lives in [plan.md](plan.md), decisions that wait on the project lead in [specification.md](specification.md) § Open decisions, source findings in [`../data/reports/source-errors-handover-2026-09-01.md`](../data/reports/source-errors-handover-2026-09-01.md) and authority findings in [`../data/reports/reconciliation-register.md`](../data/reports/reconciliation-register.md).
 
 - The project lead still needs to assess the [corrected M12 candidate](#2026-12-12-m12-finish) in an unaided [T1–T10 and A12 run](plan.md#remaining-acceptance). The cataloguing team owns the [unresolved targets](#recording-decisions).
-- The technical lead chooses one of two drafts for the opening view on `0.9.1-basis`, or neither. Nothing is built before the choice ([plan](plan.md#current-state-and-next-action)).
+- The opening view is being worked out anew on `0.9.1-basis` after the technical lead found both drafts too dense. It waits for his judgement afterwards ([plan](plan.md#current-state-and-next-action)).
 - `ui-variant` and `ui-variant-r2` remain unaccepted, the latter after the fifth reading of `c4e2480` on 2026-12-09. Whether they are still needed beside the three new implementations is a [decision on the interface](specification.md#interface-and-operation). Their findings on free text, quality flags, undated place labels, the 1953 place grouping and the T6 examples stay useful for the new variants.
 - The release label still identifies `0.9-rc.1` on a later code base. The user controls tags and publication.
 - Settle the scope of the recording sheets before any replacement. Confirm the role discrepancy at NIM_139 folio 104. The BibTeX count for a location and its dating on one row remains undecided. AF-11 remains open for rounded publication dates without cached precision beyond the [corrected Q731927 case](#2026-12-12-grouping-identifiers).
@@ -37,6 +37,13 @@ This section carries what the next session needs. Accepted future work lives in 
 ## Entries
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register. The full wording of condensed entries stands in [journal-archive.md](journal-archive.md).
+
+### 2026-12-30 The two drafts of the opening view are still too dense
+
+- Trigger: the technical lead saw the list of years, the map and the map after a click. His wording, dictated and relayed by the coordinating session: „Beim M3GEM kann man sich noch mal deutlich überlegen, ein besseres User Interface und Design zu machen. Es ist immer noch zu dicht, es soll schön verteilt sein. Also mach es wirklich deutlich besser, arbeite das aus, verwende Subagents zum Evaluieren, Testen und Reviewen.“ He made no choice between list and map.
+- Found: the reasons are the coordinating session's reading and not his words. A geographic map crowds two thirds of the circles between Cologne, Zurich and Munich and leaves large areas empty, so names cannot be matched to circles. Her fixed engagements are missing from the picture, and Lemberg is a tiny dot. After a click, map, bars and detail compete for the same space. No sentence says what M³GIM is.
+- Decided: one design is worked out from three independent sketches, with one main thing per screen, and is tested by readers and reviewers with fresh context before he sees it.
+- Changed: `drafts/opening/` and `drafts/sketches/` on `0.9.1-basis`. The two drafts in `drafts/start-view/` stay as they are.
 
 ### 2026-12-30 The interfaces of the three new implementations are rejected
 
