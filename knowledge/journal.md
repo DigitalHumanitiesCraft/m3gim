@@ -7,7 +7,7 @@ status: active
 language: en
 version: 0.9
 created: 2026-02-19
-updated: 2026-12-29
+updated: 2026-12-30
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -37,6 +37,15 @@ This section carries what the next session needs. Accepted future work lives in 
 ## Entries
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register. The full wording of condensed entries stands in [journal-archive.md](journal-archive.md).
+
+### 2026-12-30 First states of the three new implementations
+
+- Trigger: the three variants reported their first state.
+- Found: the shared appearances hold nothing from her activity lists, although these are evaluated and give dates for every year from 1939 to 1969. `0.9.1b` had therefore stated that papers for the early years are missing or unread. Two browser tests typed while a view was still changing and failed when repeated.
+- Corrected: the statement in `0.9.1b`, its opened evening, which had moved the header out of view, and both tests. The findings on shared data stand in `knowledge/rebuild.md` on `0.9.1-basis`.
+- Decided: nothing on the choice of a variant, which waits for the technical lead.
+- Evidence: test runs on all three branches with the six known source findings as the only failures; `8d52a36` on `0.9.1b`, `e188853` on `0.9.1a`, `6e250ff` on `0.9.1c`.
+- Kind of curation: against the project. Not grounded against outside sources, and the interpretation is not validated by the musicologists.
 
 ### 2026-12-29 Full review and release of main
 
