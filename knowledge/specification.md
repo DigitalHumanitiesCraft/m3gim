@@ -7,7 +7,7 @@ status: reviewed
 language: en
 version: 0.9
 created: 2026-06-17
-updated: 2026-12-29
+updated: 2026-12-30
 authors: [Christopher Pollin]
 generated-with: Codex
 method:
@@ -294,7 +294,8 @@ This is the single address for decisions that are open. [journal.md](journal.md)
 
 ### Interface and operation
 
-- `ui-variant-r2`. The branch holds an unaccepted interface round and falls further behind `main`. It is either brought up to date and reviewed again, or its usable parts (browser back button, phone tab strip, interface text checks) are taken over singly and the branch is closed.
+- The new interface in `drafts/opening/` on `0.9.1-basis`. The technical lead decides whether it becomes the way into the application, and then how it connects with the search and the document pages on `main`.
+- `ui-variant-r2`. The branch holds an unaccepted interface round and falls further behind `main`. With the new interface it has no use of its own any more. Recommended is to take over its usable parts singly where they are still missing (browser back button, interface text checks) and to close it.
 - The KUG logo in the footer, taken from the press area of the institution, whose use on the project page is to be confirmed with it.
 
 ### Repository

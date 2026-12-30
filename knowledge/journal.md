@@ -29,14 +29,23 @@ This journal records decision provenance and substantive transitions. Its rows r
 This section carries what the next session needs. Accepted future work lives in [plan.md](plan.md), decisions that wait on the project lead in [specification.md](specification.md) § Open decisions, source findings in [`../data/reports/source-errors-handover-2026-09-01.md`](../data/reports/source-errors-handover-2026-09-01.md) and authority findings in [`../data/reports/reconciliation-register.md`](../data/reports/reconciliation-register.md).
 
 - The project lead still needs to assess the [corrected M12 candidate](#2026-12-12-m12-finish) in an unaided [T1–T10 and A12 run](plan.md#remaining-acceptance). The cataloguing team owns the [unresolved targets](#recording-decisions).
-- The opening view is being worked out anew on `0.9.1-basis` after the technical lead found both drafts too dense. It waits for his judgement afterwards ([plan](plan.md#current-state-and-next-action)).
-- `ui-variant` and `ui-variant-r2` remain unaccepted, the latter after the fifth reading of `c4e2480` on 2026-12-09. Whether they are still needed beside the three new implementations is a [decision on the interface](specification.md#interface-and-operation). Their findings on free text, quality flags, undated place labels, the 1953 place grouping and the T6 examples stay useful for the new variants.
+- The [new interface](#2026-12-30-one-interface-is-worked-out-and-tested) on `0.9.1-basis` waits for the judgement of the technical lead, then for the decision how it and the application on `main` come together ([plan](plan.md#current-state-and-next-action)).
+- `ui-variant` and `ui-variant-r2` remain unaccepted, the latter after the fifth reading of `c4e2480` on 2026-12-09. Whether they are still needed beside the new interface is a [decision on the interface](specification.md#interface-and-operation). Their findings on free text, quality flags, undated place labels, the 1953 place grouping and the T6 examples stay useful when the interfaces are joined.
 - The release label still identifies `0.9-rc.1` on a later code base. The user controls tags and publication.
 - Settle the scope of the recording sheets before any replacement. Confirm the role discrepancy at NIM_139 folio 104. The BibTeX count for a location and its dating on one row remains undecided. AF-11 remains open for rounded publication dates without cached precision beyond the [corrected Q731927 case](#2026-12-12-grouping-identifiers).
 
 ## Entries
 
 Entries stand newest first. The register of decisions with their reasons follows under § Decision register. The full wording of condensed entries stands in [journal-archive.md](journal-archive.md).
+
+### 2026-12-30 One interface is worked out and tested
+
+- Trigger: the order of the technical lead to work out a clearly better design and to test it with subagents.
+- Found: the towns of her fixed engagements, set as large names at the year they begin, answer the question at first sight and need no legend. Checkers with fresh context found in each round what the measurements had passed: names under the wrong bar, doubts said only on the last page, second papers overlooked, and evidence called good that rested on a contradiction.
+- Decided: sketch A became the start, the size field of sketch B the page of a year, and sketch C was rejected. Contradictions stand where the statement stands, down to the bar for Munich, which is hollow from 1957. The four allowed rounds are used up. The corrections of the last one were checked by script and by their author only.
+- Rejected: a geographic map, a town page that begins with other towns, and the wording that no second paper exists.
+- Changed: `drafts/opening/`, `drafts/sketches/` and `knowledge/rebuild.md` on `0.9.1-basis`.
+- Evidence: `drafts/opening/check.py` over all pages in three widths without a finding, `drafts/opening/test_keyboard.py`, and the section on testing in `knowledge/rebuild.md`.
 
 ### 2026-12-30 The two drafts of the opening view are still too dense
 
@@ -83,134 +92,64 @@ Entries stand newest first. The register of decisions with their reasons follows
 
 The stories in the [specification](specification.md#epics-and-user-stories) now show the identifiers US1.1 to US7.4 that the [plan](plan.md#story-coverage-and-acceptance) had assigned by position. Each has a benefit, an acceptance criterion, a status, its state today and a derivation. The seven epics are unchanged. The status names the partner run of the task set as the occasion for adoption, because no source records a researcher confirming a story. The specification no longer presents the epics as documented questions of the partners. The state today was read from the code, and no test was run.
 
-### 2026-12-12 Documentation review
+### 2026-12-12 The M12 dashboard and the recording basis
 
-Checked the versioned tables, loader, graph and browser assertions at `b91cd26`. The [source description](data.md) now distinguishes header repair from row recovery. The [test notes](testing.md#frontend-checks) separate the automated leaf check from the parent comparison. The [acceptance plan](plan.md#remaining-acceptance) keeps all five A12 comparisons with the unaided tasks. No change to the candidate or recording authority.
+The twelve entries of this day are condensed below. Headings that other documents cite are kept. Their full wording with rows, counts and checks stands in [journal-archive.md](journal-archive.md#condensed-on-2026-12-30).
 
 ### 2026-12-12 M12 finish
 
-The [review](#2026-12-12-dashboard-review) at `3821a50` reproduced the failures on the application from `d5d0b57`. The revision introducing this entry changes the dashboard, leaving the [M12 graph and source coverage](#2026-12-12-m12-handoff) intact. Run the [regressions](testing.md#frontend-checks) and open `#statistik` with `Ortsrollen + Karte`.
-
-- A7. The new union and download checks failed against the baseline before the change. All 91 map and diagram pairs now retain their original rows across 628 statements. Bayreuth returns 64 instead of 128, in 49 documents. Wuppertal returns two. An independent reviewer identified a further comparison key mismatch. The corrected B selection and map give twelve Bayreuth witnesses in eight shared documents.
-- A11. With the Bayreuth filter, only `Presse (direkt)` (`press:direct`) gives 13 document-type witnesses and 15 place-filter witnesses in the downloaded CSV and JSON. The operator rechecked the monitor finding against `ea28199` and the versioned CSV rows. All 13 objects have type `presse`. Box 5 rows 260 and 264 refer to one document, as do rows 827 and 828. The parent `press` includes five reviews and one music periodical as well, giving 19 documents and 21 filter witnesses. For Bayreuth A and Zürich B the overlap retains twelve A and thirteen B filter witnesses. Browser downloads and independent in-memory checks agree. The [export contract](architecture.md#frontend) distinguishes per-mark CSV membership from the union.
-- Independent reading at 360 and 1280 pixels recovered Box 1 row 160 after returning to the dashboard. The city picker left the full export available. Ambiguous repeated labels prompted panel names in the union. The mobile browser test extends the selection, resumes it, opens NIM_023 5 and returns to the combined evidence.
-- The person, institution and work intersection yields 72 records on the exact-year axis, five with intervals and 29 undated. The complete time list recovers all 106 IDs once. The graph still supplies no formal T5 relationship or derived T8 year. The 400 unmatched rows still address fifteen keys. No reassignment or change of recording authority.
-- Local preview on port 8196 intermittently refused individual module requests. Reload succeeded. The automated browser suite uses its own threaded loopback server. Human acceptance remains open.
+- Found: the [dashboard review](#2026-12-12-dashboard-review) had failed A7 and A11 on `d5d0b57`.
+- Corrected: map and diagram marks now form a union that keeps each source row once, and the CSV and JSON downloads name the filter witnesses. The [export contract](architecture.md#frontend) distinguishes the two.
+- Evidence: all 91 pairs of map and diagram keep their rows across 628 statements; [regressions](testing.md#frontend-checks). Human acceptance stays open.
 
 ### 2026-12-12 Dashboard review
 
-Project comparison and independent agent review of `d5d0b57`. The operator reproduced the findings in Chromium against the served graph. The earlier passing tests remain historical results. They did not cover these cases.
-
-- A7 fails. Across all 91 city pairs in the unfiltered value lists, combining map and Sankey doubled the witness rows. Wuppertal showed four witnesses for two source rows, Bayreuth 128 for 64. Document counts stayed at two and 49 respectively. The two projections populate different keys in `mergeMarks`. Box 5 row 198 reads `Aufführung` in the source. The map showed `Ohne Rolle` and the diagram retained the wording under `Ohne Zuordnung`. Neither establishes a realized appearance.
-- In the single Bayreuth mark, selecting `Aufführungsort` left 13 visible rows. Source JSON retained all 64 witnesses in 49 documents. The picker controls the list only.
-- A11 is partial. In the Bayreuth cut, the `Presse (direkt)` mark (`press:direct`) showed 15 filter witnesses for 13 documents. The downloaded selection CSV contained 13 document-type rows from Objekte. The JSON contained the same witness kind. Neither download distinguished the filter witnesses. Code inspection found the same limitation in the panel CSV path.
-- Corrected the acceptance status, source display and [test scope](testing.md#frontend-checks). The operator also checked the two NIM_137 identifiers against the shipped graph, distinguished the annotation identifier paths in [data-model.md](data-model.md#identifiers) and separated the September snapshot from the candidate evidence. Application, graph, source tables and human decisions remain unchanged.
+- Found on `d5d0b57`: combining map and diagram doubled the witness rows in every city pair, and the downloads did not distinguish the filter witnesses. The earlier tests had passed without covering either case.
+- Corrected: acceptance status, source display and [test scope](testing.md#frontend-checks), and the [annotation identifier paths](data-model.md#identifiers).
 
 ### 2026-12-12 M12 handoff
 
-The local candidate keeps the application at `2be7ab2` and adds checks only. The served and pipeline graphs share SHA-256 `2583bb752779c0815542a2dd59c48cca84f916267f63641a44cf1693ae892a0b`. Use the commit introducing this entry for the tests. Start at `#statistik` with the [local server](../CLAUDE.md) and [task samples](plan.md#source-backed-task-samples).
+The candidate is `2be7ab2`, served and pipeline graph are identical. T5 and T8 have no positive example in the data under E-301. The [task samples](plan.md#source-backed-task-samples) name the start.
 
 #### Recording decisions
 
-The 400 unresolved rows address fifteen keys. All match the corresponding versioned workbook rows. Comparing displayed values with the eleven-tab read of 12 December, ignoring trailing empty cells, confirms all 399 rows in Boxes 5 and 9 at the same positions. Matching the text does not establish a target.
+400 link rows find no object row. They address fifteen keys and wait for the cataloguing team. Matching text does not establish a target.
 
-- Box 5, 441–711. The 271 rows address ten subfolios of NIM_137. The [nine Bayreuth entries](#2026-12-12-source-coverage) are a subset. Keep programme rows 720–724 distinct from their individual items. The cataloguing team must verify whether the numbered parts need their own records or corrected references.
-- Box 5, 712–825. Another 114 rows address NIM_137 11_62. Verify the blank B725 against the original. C725 alone cannot establish that identity.
-- Box 9, 2–15. Fourteen rows refer to NIM_168 2_3, 2_1 and 2_2. Object row 1003 describes folio 2. Verify each component before assigning any row to the parent.
-- Box 1, 875. The untyped Tätigkeitslisten entry references NIM_005 1-29. Neither that key nor 1_29 matches. The online tab lacks this entry. Verify the notation and [recording authority](#2026-12-12-recording-authority) before considering a replacement import.
-
-#### Technical review
-
-- T1–T4 reproduced the [document cut](plan.md#source-backed-task-samples), guest roles, nine country facets and the nine-record intersection. Warsaw, Copenhagen and Belgrade in the sample lack admitted country values. T5 showed separate source roles. T6 retained independent parts in both records. T7 now reopens page two at 360 pixels after reload. T8 found no derived year across the loader. T9 showed three persons, two institutions and the document in the two-mode network for NIM_023 5. The fonds creator remains excluded there. T10 points to B725. The positive examples requested in T5 and T8 remain unavailable under E-301.
-- A12 checks cover the five [paired tasks](plan.md), including the exact return of all 106 selected documents through the time buckets after a three-way intersection. The plotted years alone cover a proper subset. The role and source path is documented [below](#2026-12-12-source-coverage). Independent review and unaided human acceptance remain separate.
-- Restart with `python -m pytest tests -m "not data_quality"` and `node --test tests/frontend/*.test.mjs` in the project environment with Chromium. Run `python -m pytest tests -m data_quality --tb=short` separately. The source checks still flag unresolved keys, missing signature and its graph omission, 26 worked-on records without links, role and type vocabulary discrepancies and missing types. The orphan test prints exact row ranges and parent context without changing any assignment.
+- Box 5, 441–711. 271 rows address ten subfolios of NIM_137, among them the [nine Bayreuth entries](#2026-12-12-source-coverage). Programme rows 720–724 are something else.
+- Box 5, 712–825. 114 rows address NIM_137 11_62, and object row 725 has no signature. Its folio alone does not identify it.
+- Box 9, 2–15. Fourteen rows address NIM_168 2_1, 2_2 and 2_3, the object table knows only folio 2.
+- Box 1, 875. One untyped row addresses NIM_005 1-29, which exists in neither spelling and is missing online.
 
 ### 2026-12-12 Source coverage
 
-- Rechecked the eleven worksheet tabs against the [recording comparison](#2026-12-12-recording-authority). The versioned import remains the basis. Of 5,714 populated link rows, 5,268 resolve directly and 46 through existing folio normalization. The 400 unmatched rows comprise 385 in Box 5, fourteen in Box 9 and one in Box 1. Object row 725 lacks a signature in both versions. Its folio 11_62 alone cannot identify the target of 114 links.
-- Both Box 5 versions give Bayreuth at rows 445, 501, 505, 565, 567, 607, 611, 666 and 670. The corresponding NIM_137 folios are 7_29, 8_1, 8_30, 9_1, 9_27, 10_1, 10_27, 11_1 and 11_21. Row 501 continues the signature at 499. Object rows 720–724 describe parent programmes 7–11. None of the nine specific keys exists. The exclusion precedes frontend filtering. The team must resolve the intended object level before any reassignment.
-- Compared with `827c1ef`, nineteen rows now reach only the collective Record at object row 710. Its wrapper lost duplicate links and nine redundant annotation nodes disappeared. Box 1 row 644 still belongs to the NIM_004 RecordSet. The row test in `test_70_source_fidelity.py` and an independent read reproduced one target per resolved row. Pipeline and served JSON-LD agree. Of 1,007 Records, three folio metadata records fall outside the loader and 816 unlinked documents outside the 188-document cut.
-- Dashboard, map and comparison now use the same 91 place groups for 628 statements in 144 documents. Bayreuth has 64 statements in 49 documents, including eleven mentions, eight contract places in five documents, thirteen performance places and four dated performance entries. The role picker narrows the evidence list alone. Applying the Wuppertal document selection includes all eighteen place statements of its two documents. Box 2 row 134 supplies no date. The date at row 132 is a separate assertion.
-- An independent browser reading at 1280 and 360 pixels found the units and reopened NIM_004 7 at Box 1 row 160. It identified small phone lettering and uncertainty between performance and performance place. The follow-up enlarged labels, explained those roles on selection and suppressed repeated role labels. The position check holds Wuppertal through opening and closing. Return uses the Dashboard tab. T1–T10 and A12 still require [human review](plan.md#source-backed-task-samples).
+- Found: of 5,714 link rows, 5,268 resolve directly and 46 through folio normalisation. The missing nine Bayreuth dates (Box 5 rows 445, 501, 505, 565, 567, 607, 611, 666, 670) belong to subfolios without an object row, so they are lost before the interface.
+- Decided: the versioned import stays the basis, and nothing is reassigned before the team has settled the object level.
+- Evidence: `tests/test_70_source_fidelity.py`. Dashboard, map and comparison share 91 place groups for 628 statements in 144 documents.
 
 ### 2026-12-12 Place role frequencies
 
-Historical internal diagnostic. The dashboard comparison above replaces these figures in the review workflow.
-
-Does the distribution of places in the linked documents change when the recorded role and the density of cataloguing are taken into account?
-
-- The [offline generator](architecture.md#scripts-outside-the-run) uses `7deeb04` and graph SHA-256 prefix `b62a74714b95`. Of 1,004 records, 188 enter the linked cut and 144 supply 628 distinct place rows. The four selected roles account for 410 rows in 88 documents. A document can appear in several cities and roles. The five city groups follow distinct document counts over all roles. Spelling follows the dashboard, including the separate form `Bayeuth` in Box 5 row 44.
-- Munich and Bayreuth each have eleven documents explicitly mentioning them. Bayreuth has thirteen documents with a performance-place role against seven for Munich. Compare Box 1 rows 64, 1150 and 160 for different Bayreuth roles. The Zurich group has 42 documents across all roles and none with a performance-place role.
-- The period axis uses the document year. Of 188 documents, 133 have a single year, nine have intervals and 46 lack a usable year. The 1950–54 and 1955–59 cuts have 75 and 36 documents. Restricting the denominator to documents with any place gives 22 of 58 versus four of 28 with a performance place. None of the 46 performance-place statements has its own date.
-- Repetition matters. The 229 contract-place statements fall to eleven after excluding the sixteen linked records under `NIM_005`. The 218 excluded statements come from folios 15–24 without a usable document year (Box 1 rows 903–2451, filtered to contract places). The number of documents naming a contract place falls from nineteen to nine. The 41 documents naming a performance place remain. The [recording discrepancy](#2026-12-12-recording-authority) affects interpretation of this concentration.
-- The separate dated performance role comprises eight statements in seven records. Five specify a day and three a year. Box 1 rows 515–516 give two years in one review. Row 3569 concerns an enquiry. The label cannot establish that a performance took place or that someone travelled. Of 57 rows without a mapped place role, 48 have a blank role and nine retain the raw term `Aufführung`. Nine additional dated Bayreuth entries in Box 5 (445, 501, 505, 565, 567, 607, 611, 666, 670) lack a graph witness. No missing value was imputed.
-- Independent read-only checks reproduced the counts from the versioned exports. A blind PNG reading at desktop and phone widths prompted explicit scales and clearer column headings. The rereading at 1280 and 360 pixels found the values legible, with tight spacing between the final headings on phones. Repeated rendering produced identical PNGs. The disputed online workbooks and the A12 application were unchanged.
+- Found: the count of a place depends on the recorded role and on how densely a paper was catalogued. Of 229 contract places, 218 come from the activity lists NIM_005 15–24. Bayreuth has more performance places than Munich, although both are named equally often as mentions.
+- Limit: no performance place carries its own date, and neither role proves that an evening took place or that she travelled.
 
 ### 2026-12-12 Dashboard reading
 
-Two independent agents used the visible interface without a route or expected results. Project rules supplied general source criticism. The first read `bd49bcf` at 1280 × 800. The second checked the changed interface after reload at that width and by touch at 360 × 740. The recording cut stayed fixed (graph SHA-256 prefix `b62a74714b95`). Both reached catalogue entries through the place selection, evidence disclosure and signature.
-
-- The diagram counts 628 place statements and the map refers to 144 documents. Zürich has 63 statements in 42 documents. The review `NIM_004 2` mentions Zürich (Box 1 row 65). Wuppertal has two statements in two documents. `NIM_005 17` gives a contract place (Box 1 row 1205) and `NIM_023 5` a performance place (Box 2 row 134). Neither statement has a bound date. These findings do not establish travel.
-- The first reader found the A/B totals below the plot. The full linked cut and Zürich share 42 documents. Zürich and Wuppertal share none. The second reader independently checked the intersection using the place filter and opened the Zürich review on the phone. The return path ends at the catalogue entry. The row references above were checked separately against the export.
-- Before a reference was pinned, the empty panel reported zero coverage. Adjacent A/B labels overlapped. The amended chart uses the existing coverage line for both denominators and overlap, suppresses the premature count and fits the plot to the panel. The browser regression in `tests/frontend/test_dashboard_coverage.py` checks both widths, reference creation and clearing, changed B, overlap and number bounds.
-- Both readers reported losing sight of the selected place as the detail opened. The second used text search to find Wuppertal low in the diagram. Parallel loads initially failed, individual loads after refresh succeeded. These observations remain for the team run. The exercise excludes original documents, the other paired tasks and academic acceptance.
+- Found: two readers without a route reached the source rows through place, evidence and signature. Both lost sight of the chosen place when the detail opened, and the second found Wuppertal only by text search.
+- Corrected: the empty panel no longer reports a coverage of zero, and the labels of A and B no longer overlap (`tests/frontend/test_dashboard_coverage.py`).
 
 ### 2026-12-12 Recording authority
 
-The [worksheet comparison](#2026-12-12-recording-sheets-and-chronology) uses the displayed Google Sheets values read on 12 December and the exports retained in `bd49bcf`. For repeated names, a second check compared role frequencies within equal-sized groups sharing signature, folio, type and name. Cancelling matching roles gives a minimum difference of 71 out of 1,661 grouped rows in Box 1 and 61 out of 139 in Box 2. These figures overlap the worksheet comparison. They identify differences in distributions, without pairing repeated rows or inferring the direction of revision.
-
-- Mobility. In Box 1, `NIM_005 15` accounts for 68 of the 71 differences across types. Both versions have the same 20 place statements by name and multiplicity. The export records 19 contract places and one residence. The online version marks all 20 as mentions. Zürich occurs five times (export rows 985, 991, 997, 1008, 1020). Neither reading proves five visits. In Box 2, `NIM_023 5` retains Wuppertal as a performance place. The change from `Probenbeginn` to `probe` concerns a separate date. The Wuppertal contract-place witness in Box 1 row 1205 has no matching online row for `NIM_005 17`. The two-document result applies to this cut.
-- Performance evidence. Box 2 records six stage-role rows as `Aufführung` locally and `Aufnahme` online (99, 100, 158, 171, 181, 194). For `NIM_023 11`, both object titles say the contract was unfulfilled. Local notes preserve this qualification alongside separate roles. The online role column reads `nicht eingehalten` for seven comparable rows (200, 202–207). The listed May dates cannot establish that the performances took place.
-- Coverage. All five changed object statuses read `begonnen` locally and `erledigt` online. Two of these folios, `NIM_134 4_3` and `4_29`, have 33 and two local links respectively and none under the same key online in Box 5. Completion flags cannot establish that an export is complete.
-
-The cataloguing team needs to identify the authoritative export for each disputed sheet and whether changes encode a revised role vocabulary, a source correction or partial coverage. Keep the existing cut until the scope and the treatment of repeated witnesses are confirmed. The [acceptance plan](plan.md#source-backed-task-samples) uses that cut.
+- Found: the online sheets and the versioned exports disagree in roles. In `NIM_005 15` the export has contract places where the sheet has mentions. In `NIM_023 11` both titles say the contract was not fulfilled. Folios marked as finished can lack their links online, so a completion mark proves nothing about an export.
+- Open: the cataloguing team names the valid version of each disputed sheet. Until then the versioned export stays the basis.
 
 ### 2026-12-12 Grouping identifiers
 
-- Baseline `f9c7288`. Rebuilt both graphs from the same versioned recording exports. The [model](data-model.md) now preserves grouping identifiers as text. All 172 references agree with their 151 source rows. This corrects the collapse reported below for 93 references across 75 rows. The set of RDF identifiers is unchanged. The only other content change removes the unsupported publication year and its provenance for Q731927 under [AF-11](../data/reports/reconciliation-register.md). No other cache entry changed.
-- Independent review found four undated T4 documents. The browser test now checks all nine results. [The acceptance examples](plan.md#source-backed-task-samples) distinguish the Zürich city group from a literal name and the 1968 dispatch from the two 1959 statements.
-- Separate review of `c4e2480` confirmed the Bayreuth split and the inferred T6 role groupings. The undated place chip omits the date and the detail distinguishes both dates. Index notes can retain tentative wording. No populated quality flag was available to verify that display. The separate working tree remains outside this check.
-
-### 2026-12-12 Acceptance checks
-
-Rechecked the six workbooks against the unchanged inputs on `ff391d3`. The displayed rows reproduce the [worksheet comparison](#2026-12-12-recording-sheets-and-chronology). No reimport. The following differences affect interpretation.
-
-- Object workflow flags affect coverage assessments. The work changes affect repertoire and part searches, the person and organisation rows affect identity matching. All 39 place entries agree. The indices alone establish no journeys.
-- Box 1 row 903 (Warsaw, NIM_005 15) reads `vertragsort` locally and `erwähnt` online. Neither establishes travel. The Copenhagen witness at row 2485 has no matching live row. The three T2 guest-role examples agree. Box 2 retains the Wuppertal role at row 134 online but lacks the pair of author and addressee rows used for T5. Rows 22–24 retain the works without the local grouping values. Treat T3, T5 and T6 as specific to this cut.
-- Box 5 has 60 unmatched local rows for NIM_134 folios 3_1, 3_4, 4_3 and 4_29. These cover 24 dates, 19 persons, ten works, four institutions, two events and one place. A replacement could change chronology, repertoire and networks. Box 6 row 2 (NIM_139 104) reads `Komponist:in` locally and `sänger:in` online, affecting role counts. Boxes 4 and 9 agree.
-- Among tabs absent online, local Box 7 contains 29 populated type/name links including seven places and five dates. Boxes 3 and 8 are scaffolds. Typ-Rolle supplies the local validation list. Missing tabs leave both coverage and validation scope open.
-- In `scripts/transform.py`, `int(float(dp_raw))` collapses 12 Box 1 and 63 Box 2 rows with dotted identifiers such as `01.02` and `1.3` to `dataPointId` 1. Verified against JSON-LD. The original source rows survive. Shared values cannot establish a shared performance.
-- E-301 follow-up on main. The detail and basket grouped roles by matching part name or sole work. Removed that inference and its obsolete tests. At 360 and 1280 pixels the two T6 examples now show all three and eighteen roles independently. The graph and source files stayed unchanged.
-- Isolated R2 archive `c4e2480` passed 723 JavaScript tests but its timeline still separates Bayreuth by authority and name keys. The technical check leaves the 2026-12-09 verdict unchanged. This check excludes the separate checkout's uncommitted changes.
-
-### 2026-12-12 Place evidence in the dashboard
-
-- A click on a place label could select the band underneath it. Opening the place showed repeated names and signatures without the recorded roles. The dashboard now keeps the role and statement date with each witness. The source and role identifiers remain available for export. The paired map counts documents, the bands count place statements.
-- Verified on the shipped cut. The treemap leaves contain each of 188 document IDs exactly once. Matrix cells count distinct documents within a combination and can overlap across cells. The 628 place statements concern 144 documents. Zürich has 63 statements in 42 documents, seven explicitly marked as mentions and none assigned the performance-place role. This is a result about the recording.
-- Reused the house density measurement on main at 1280 × 800, 360 × 740 and 390 × 844. The default dashboard showed 142, 31 and 32 text elements with 85, 17 and 22 controls respectively. The place pair showed 106, 28 and 31 with 43, 17 and 20 controls. Both stayed within the approved dashboard limits. The R2 checkout remains separate.
-- Regression checks in `tests/frontend/dashboard-data.test.mjs` and `tests/frontend/test_dashboard_coverage.py` cover the partition, the role distinction and label activation at desktop and phone widths.
+- Corrected: grouping identifiers such as `01.02` had been cut to a number and merged 93 references. They are now kept as text, and the publication year of Q731927 was removed as unsupported ([AF-11](../data/reports/reconciliation-register.md)).
 
 ### 2026-12-12 Recording sheets and chronology
 
-- Compared the six live recording workbooks with the actual inputs at `8503560` (last input change `5826d69`). The June copies are in a separate folder. The v2 workbook contains only an example. The form response tab has a header only. The KUG exchange area lists a 2025 inventory workbook and scans in the primary source folder. These listings establish no later complete set of recording exports.
-- Compared displayed values after normalising line endings and empty trailing cells. Excluded headers and empty rows. Cancelled identical rows one for one, preserving multiplicity. Paired remaining rows only where the key occurred once on either side. Keys were signature and folio for objects, local ID for indices, signature, folio, type and name for links. Link pairs are comparison candidates because grouping IDs are sparse and mutable. Unpaired rows do not establish additions or deletions.
-- Objects have the same keys. Of 1,007 populated rows, 45 differ in workflow fields. Processing status differs five times and the link and four index status columns each differ 43 times. The work index differs at W133 and W134 in composer and part, with one title and one note difference. The person index differs at P299 and has 47 additional unnumbered rows and a changed name header. The organisation index has one additional unnumbered row. The place index matches.
-- Link rows by sheet, with field differences counted within candidate pairs. Box 6 lacks the local empty grouping column, aligned by header. Boxes 3, 7, 8 and Typ-Rolle have no matching live tab.
-
-| Box | Identical | Paired differences | Local unpaired | Live unpaired | Grouping ID | Role | Note |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1608 | 41 | 1948 | 80 | 8 | 33 | 1 |
-| 2 | 60 | 78 | 247 | 70 | 56 | 59 | 7 |
-| 4 | 350 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 5 | 1037 | 0 | 60 | 0 | 0 | 0 | 0 |
-| 6 | 364 | 1 | 0 | 0 | 0 | 1 | 0 |
-| 9 | 14 | 0 | 0 | 0 | 0 | 0 | 0 |
-
-- Kept the tracked inputs. The record set NIM_005 lacks its own title. Object row 76 assigns the title to a record whose folio reads `folio`. The existing handover asks the team to resolve the intended level. The reported Vienna dash was absent as a literal in the import.
-- The user chose folded filters at all widths on 2026-12-09 (`2ad9243` on `ui-variant-r2`). The accepted density limits stay in force. The phone repair is present on main. The uncommitted changes in the separate R2 checkout were left untouched.
-- The transformation dispatches unmodelled types directly to the neutral annotation handler. Removed unused diagnostic formatting that suggested a dropped row. The original source fields remain attached.
-- The chronology now resolves authority references through the shared helper and drops an unused entry map. The 1953 calendar regression reproduced the split and now retains all 16 pieces of evidence under one place key. The separately recorded institution stays separate.
-- Regenerated the graph and model page after making the German role spelling preferred. The graph diff is limited to the export timestamp, the concept and reference labels and the recorded spelling on 82 references. The source date remains unchanged. The calendar and vocabulary regressions both failed before their respective corrections.
+- Found: the six online workbooks have the same objects as the exports. Boxes 4 and 9 agree fully, Box 6 differs in one role, Box 5 lacks 60 rows online, and Boxes 1 and 2 differ in roles and rows. Boxes 3, 7, 8 and Typ-Rolle have no sheet online.
+- Decided: no new import. The accepted density limits and the folded filters stay in force (`2ad9243`).
+- Corrected: the chronology keeps the 1953 Bayreuth evidence under one place, and the German spelling of a role is the preferred one.
 
 ### 2026-11-18–2026-12-09 Interface rounds `ui-variant` and `ui-variant-r2`
 
